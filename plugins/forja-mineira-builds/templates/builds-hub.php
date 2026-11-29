@@ -12,6 +12,8 @@ $build_url = ! empty( $hub_build_url )
     : home_url( '/voldemort-dnd-5e-build-bruxo/' );
 
 $doom_build_url = ! empty( $hub_doom_url ) ? esc_url( $hub_doom_url ) : '';
+$duncan_build_url = ! empty( $hub_duncan_url ) ? esc_url( $hub_duncan_url ) : '';
+$duncan_image = FMB_URL . 'assets/images/duncan-art-level-09-escudo-arvore-v1-aprovada.webp?ver=' . FMB_VERSION;
 $guides_url = home_url( '/guias/' );
 $tools_url = home_url( '/ferramentas/' );
 $vote_url = home_url( '/#votacao-proxima-build' );
@@ -23,7 +25,7 @@ $icon_guides = FMB_URL . 'assets/images/forja-bussola-institucional.webp?ver=' .
 $icon_tools = FMB_URL . 'assets/images/regras.webp?ver=' . FMB_VERSION;
 $icon_builds = FMB_URL . 'assets/images/builds.webp?ver=' . FMB_VERSION;
 ?>
-<div class="fmb-hub fmb-hub--doom" id="forja-builds">
+<div class="fmb-hub fmb-hub--doom<?php if ( $duncan_build_url ) : ?> fmb-hub--duncan<?php endif; ?>" id="forja-builds">
   <section class="fmb-hub-intro">
     <div>
       <span class="fmb-hub-eyebrow">FORJA MINEIRA D20 · BUILDS</span>
@@ -35,6 +37,27 @@ $icon_builds = FMB_URL . 'assets/images/builds.webp?ver=' . FMB_VERSION;
     </div>
   </section>
 
+  <?php if ( $duncan_build_url ) : ?>
+  <section class="fmb-doom-hero fmb-duncan-hero" aria-labelledby="fmb-featured-title">
+    <img class="fmb-doom-hero__art" src="<?php echo esc_url( $duncan_image ); ?>" width="1122" height="1402" fetchpriority="high" alt="Duncan, o Alto, com o escudo da árvore e armadura de cavaleiro">
+    <span class="fmb-doom-hero__veil" aria-hidden="true"></span>
+    <span class="fmb-doom-hero__glow" aria-hidden="true"></span>
+    <div class="fmb-doom-hero__counter"><span>NOVA BUILD</span><strong>03</strong></div>
+    <div class="fmb-doom-hero__content">
+      <span class="fmb-doom-hero__eyebrow">BUILD EM DESTAQUE</span>
+      <h2 class="fmb-doom-hero__title" id="fmb-featured-title">Duncan, o Alto</h2>
+      <p class="fmb-doom-hero__subtitle">A honra de um cavaleiro que protege a linha.</p>
+      <p class="fmb-doom-hero__lead">Do jovem escudeiro ao cavaleiro consagrado: espada, escudo, manobras táticas e proteção dos companheiros em uma jornada completa.</p>
+      <p class="fmb-doom-hero__meta">GUERREIRO (FIGHTER) · MESTRE DE BATALHA (BATTLE MASTER) · NÍVEIS 1–20 · REGRAS 2024</p>
+      <div class="fmb-doom-hero__tags" aria-label="Características da build"><span>Proteção</span><span>Controle marcial</span><span>Espada e escudo</span></div>
+      <div class="fmb-doom-hero__buttons">
+        <a class="fmb-doom-btn fmb-doom-btn--primary" href="<?php echo esc_url( $duncan_build_url ); ?>">Explorar build <span aria-hidden="true">→</span></a>
+        <a class="fmb-doom-btn fmb-doom-btn--ghost" href="#fmb-catalog-title">Ver outras builds <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <span class="fmb-doom-hero__art-caption">O GUARDIÃO DA ESTRADA</span>
+  </section>
+  <?php else : ?>
   <section class="fmb-doom-hero" aria-labelledby="fmb-featured-title">
     <img class="fmb-doom-hero__art" src="<?php echo esc_url( $hero_image ); ?>" width="1942" height="809" fetchpriority="high" alt="Cinco facetas da ascensão de Victor von Doom, do jovem inventor ao Doutor Destino mascarado com magia esmeralda">
     <span class="fmb-doom-hero__veil" aria-hidden="true"></span>
@@ -61,17 +84,36 @@ $icon_builds = FMB_URL . 'assets/images/builds.webp?ver=' . FMB_VERSION;
     <span class="fmb-doom-hero__art-caption">A ASCENSÃO DO DOUTOR DESTINO</span>
   </section>
 
+  <?php endif; ?>
+
   <section class="fmb-build-catalog" aria-labelledby="fmb-catalog-title">
     <header class="fmb-catalog-head">
       <div><span class="fmb-hub-eyebrow">CATÁLOGO</span><h2 id="fmb-catalog-title">Todas as Builds</h2></div>
-      <p>Duas lendas. Dois caminhos de poder. Encontre a progressão temática que combina com seu estilo.</p>
+      <p><?php if ( $duncan_build_url ) : ?>Três lendas. Três caminhos de poder.<?php else : ?>Duas lendas. Dois caminhos de poder.<?php endif; ?> Encontre a progressão temática que combina com seu estilo.</p>
     </header>
     <div class="fmb-build-grid">
+      <?php if ( $duncan_build_url ) : ?>
+      <article class="fmb-build-card" data-class="guerreiro" data-rules="2024" data-role="protecao controle marcial">
+        <a class="fmb-build-card-link" href="<?php echo esc_url( $duncan_build_url ); ?>">
+          <div class="fmb-build-card-art fmb-build-card-art--duncan">
+            <img src="<?php echo esc_url( $duncan_image ); ?>" alt="Duncan, o Alto, com o escudo da árvore" loading="lazy" decoding="async">
+            <span class="fmb-card-badge">NOVA BUILD</span>
+          </div>
+          <div class="fmb-build-card-body">
+            <div class="fmb-build-card-meta">GUERREIRO (FIGHTER) · 2024 · NÍVEL 1–20</div>
+            <h3>Duncan, o Alto</h3>
+            <p>Espada e escudo, manobras e proteção tática: do escudeiro ao cavaleiro consagrado.</p>
+            <div class="fmb-card-tags"><span>Proteção</span><span>Mestre de Batalha</span><span>Marcial</span></div>
+            <div class="fmb-card-cta">Explorar build <span aria-hidden="true">→</span></div>
+          </div>
+        </a>
+      </article>
+      <?php endif; ?>
       <article class="fmb-build-card" data-class="artifice mago" data-rules="2024 2025" data-role="controle tecnomagia">
         <?php if ( $doom_build_url ) : ?><a class="fmb-build-card-link" href="<?php echo esc_url( $doom_build_url ); ?>"><?php else : ?><div class="fmb-build-card-link" aria-label="Doutor Destino: URL canônica pendente"><?php endif; ?>
           <div class="fmb-build-card-art fmb-build-card-art--doom">
             <img src="<?php echo esc_url( $doom_card_image ); ?>" alt="Doutor Destino com máscara, armadura e magia esmeralda" loading="lazy" decoding="async">
-            <span class="fmb-card-badge">NOVA BUILD</span>
+            <span class="fmb-card-badge"><?php if ( $duncan_build_url ) : ?>PUBLICADA<?php else : ?>NOVA BUILD<?php endif; ?></span>
           </div>
           <div class="fmb-build-card-body">
             <div class="fmb-build-card-meta">ARTÍFICE / MAGO · 2024 + 2025 · NÍVEL 1–20</div>

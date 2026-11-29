@@ -31,3 +31,7 @@ A nomenclatura interna `TESTE` em alguns arquivos e no cabeçalho foi mantida pa
 ## Publicação
 
 Código/documentação sincronizados no GitHub. **WordPress não modificado**; instalar/publicar requer etapa separada de QA e autorização.
+
+## Publicacao 29/11/2026 — FORJA-DUNCAN-08
+
+Publicado no WordPress, pagina 426, URL https://forjamineirad20.com.br/duncan-o-alto-dnd-5e-build-guerreiro/. ZIP inalterado; 20/20 niveis no desktop e amostras responsivas aprovadas. A reconstrucao foi validada byte a byte; .gitattributes protege os fragmentos contra conversao de fim de linha.

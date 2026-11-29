@@ -1,3 +1,7 @@
+2.3.33 — FORJA-DUNCAN-05 (candidato; não instalado)
+- Hub: Duncan em destaque e catálogo de três builds somente após página 426 pública.
+- Arte nível 9 aprovada; fallback Doutor Destino preservado.
+
 = 2.3.32 — DOOM-PROD-01 — 2026-11-20 =
 * Promove o ZIP consolidado DOOM-FINAL-01 para produção, com autorização expressa do responsável.
 * Libera os níveis 11–20 por manifesto de release com hashes; revisão permanece disponível separadamente.

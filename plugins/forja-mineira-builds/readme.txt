@@ -4,7 +4,7 @@ Tags: dnd, dungeons-and-dragons, build, warlock, rpg
 Requires at least: 6.0
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 2.3.32
+Stable tag: 2.3.33
 License: GPLv2 or later
 
 Builds temáticas da Forja Mineira D20: Voldemort e Doutor Destino 1–20. Release estável 2.3.32, autorizada em DOOM-PROD-01. Dados históricos de revisão mantidos intactos; a autorização de produção é definida por data/doom-release.json e verificada contra seus hashes.

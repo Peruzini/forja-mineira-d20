@@ -1,0 +1,63 @@
+{
+  "release": "FORJA-DUNCAN-08",
+  "date": "2026-11-29",
+  "status": "publicado e homologado",
+  "base_main": "bb8d075442736430111bb1dd8db3c8d433c9e649",
+  "branch": "release/forja-duncan-08-20261129",
+  "packages": [
+    {
+      "plugin": "Duncan",
+      "version": "0.1.12",
+      "filename": "forja-mineira-duncan-v0.1.12-FINAL.zip",
+      "sha256": "a876a970607e906b125d542a1964f63d4320f7c35318e0c606f8effaa5aedce3",
+      "bytes": 8095374,
+      "files": 25
+    },
+    {
+      "plugin": "Builds",
+      "version": "2.3.33",
+      "filename": "forja-mineira-builds-v2.3.33-DUNCAN-CANDIDATA.zip",
+      "sha256": "f098aee73a1c6e8ae2385202eb69bdc8cfde5536318261c9764786e8315d492a",
+      "bytes": 11513609,
+      "files": 132
+    },
+    {
+      "plugin": "Home B5",
+      "version": "1.0.2",
+      "filename": "forja-home-b5-votacao-02-v1.0.2-CANDIDATA.zip",
+      "sha256": "2a5c49f0ca3496e4185cf312ba76884323dee941b60589eda7d57a81115c3f99",
+      "bytes": 3311412,
+      "files": 11
+    },
+    {
+      "plugin": "Clusters",
+      "version": "1.0.7-CANDIDATA",
+      "filename": "forja-mineira-clusters-v1.0.7-CANDIDATA-Talentos-Duncan.zip",
+      "sha256": "c6d756e6ac95e1e13db80c04637fc1b8b46b3be2c81f0efba95ebf5b2cf384dd",
+      "bytes": 180008,
+      "files": 19
+    }
+  ],
+  "wordpress": {
+    "duncan_page_id": 426,
+    "home_b5_page_id": 426,
+    "poll_02_open": true,
+    "talentos_page_id": 318,
+    "doom_page_id": 351,
+    "hub_page_id": 74
+  },
+  "qa": {
+    "browser_cases": "21/21",
+    "navigation": "32/32",
+    "seo_public": "11/11",
+    "sitemap_urls": 48,
+    "indexing_duncan": "solicitada; indexacao efetiva pendente"
+  },
+  "notes": [
+    "Home B5 1.0.2 corrige prioridade do admin_menu; frontend preservado.",
+    "Clusters e main divergem: branch registra exatamente o pacote implantado; merge depende de reconciliacao.",
+    "Duncan: fragmentos Git eram corretos; conversao CRLF no Windows alterava checkout.",
+    "Rollback por pacotes existentes, conforme decisao do responsavel; nao equivale a backup integral de banco/servidor.",
+    "Sem votos reais em QA; sem mudancas adicionais no WordPress."
+  ]
+}

@@ -129,6 +129,23 @@ final class FMB_Build_Shortcode {
         return '';
     }
 
+    /**
+     * Duncan is shown only when the existing canonical page is public
+     * and contains the dedicated build shortcode. Never link to a draft.
+     */
+    private static function find_published_duncan_url() {
+        $page = get_post( 426 );
+        if ( ! $page || 'page' !== $page->post_type || 'publish' !== $page->post_status
+            || 'duncan-o-alto-dnd-5e-build-guerreiro' !== $page->post_name
+            || ! empty( $page->post_password )
+            || ! has_shortcode( $page->post_content, 'forja_build_duncan' )
+            || ! shortcode_exists( 'forja_build_duncan' ) ) {
+            return '';
+        }
+        $url = get_permalink( $page );
+        return $url ? esc_url_raw( $url ) : '';
+    }
+
     public static function render_hub( $atts ) {
         $atts = shortcode_atts(
             array(
@@ -153,6 +170,8 @@ final class FMB_Build_Shortcode {
         $hub_doom_url = ! empty( $atts['doom_url'] )
             ? esc_url_raw( $atts['doom_url'] )
             : self::find_published_doom_url();
+
+        $hub_duncan_url = self::find_published_duncan_url();
 
         $doom_hub_css = FMB_PATH . 'assets/css/doom-hub.css';
         if ( file_exists( $doom_hub_css ) ) {

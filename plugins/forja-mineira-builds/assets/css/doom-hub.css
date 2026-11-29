@@ -46,3 +46,26 @@
 }
 @media(max-width:360px){.fmb-hub.fmb-hub--doom .fmb-doom-hero{padding-top:270px}.fmb-hub.fmb-hub--doom .fmb-doom-hero__art{height:332px}.fmb-hub.fmb-hub--doom .fmb-doom-hero__title{font-size:48px}}
 @media(prefers-reduced-motion:reduce){.fmb-hub.fmb-hub--doom .fmb-doom-btn{transition:none}}
+
+
+/* 2.3.33: only the published-Duncan Hub. Existing Doom fallback unchanged. */
+.fmb-hub.fmb-hub--duncan .fmb-duncan-hero{min-height:590px}
+.fmb-hub.fmb-hub--duncan .fmb-duncan-hero .fmb-doom-hero__art{left:auto;right:0;width:56%;object-position:center top;object-fit:cover}
+.fmb-hub.fmb-hub--duncan .fmb-duncan-hero .fmb-doom-hero__veil{background:linear-gradient(90deg,#081510 0%,#081510 39%,rgba(8,21,16,.94) 44%,rgba(8,21,16,.36) 57%,transparent 75%)}
+.fmb-hub.fmb-hub--duncan .fmb-duncan-hero .fmb-doom-hero__title{font-size:clamp(52px,5.1vw,83px)}
+.fmb-hub.fmb-hub--duncan .fmb-build-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fmb-hub.fmb-hub--duncan .fmb-build-card-link{grid-template-columns:1fr;grid-template-rows:260px 1fr;min-height:100%}
+.fmb-hub.fmb-hub--duncan .fmb-build-card-art{height:260px}
+.fmb-hub.fmb-hub--duncan .fmb-build-card-art--duncan img{object-position:center top}
+.fmb-hub.fmb-hub--duncan .fmb-build-card-body{padding:23px 24px;justify-content:flex-start}
+.fmb-hub.fmb-hub--duncan .fmb-build-card-body .fmb-card-cta{margin-top:auto;padding-top:18px}
+@media(max-width:1100px){.fmb-hub.fmb-hub--duncan .fmb-build-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .fmb-hub.fmb-hub--duncan .fmb-build-grid{grid-template-columns:1fr}
+ .fmb-hub.fmb-hub--duncan .fmb-duncan-hero{min-height:0;padding-top:300px}
+ .fmb-hub.fmb-hub--duncan .fmb-duncan-hero .fmb-doom-hero__art{width:100%;height:360px;object-position:center top}
+ .fmb-hub.fmb-hub--duncan .fmb-duncan-hero .fmb-doom-hero__veil{background:linear-gradient(0deg,#081510 0%,#081510 47%,rgba(8,21,16,.75) 58%,transparent 78%)}
+ .fmb-hub.fmb-hub--duncan .fmb-duncan-hero .fmb-doom-hero__title{font-size:clamp(43px,11vw,65px)}
+ .fmb-hub.fmb-hub--duncan .fmb-build-card-link{grid-template-rows:280px 1fr}
+ .fmb-hub.fmb-hub--duncan .fmb-build-card-art{height:280px}
+}

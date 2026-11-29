@@ -42,7 +42,7 @@ final class FMC_Audit {
             <table class="widefat striped" style="max-width:1100px;margin-bottom:32px">
               <thead><tr><th>Origem</th><th>Destinos estruturais</th><th>Validação</th></tr></thead>
               <tbody>
-              <?php foreach ( $cluster['relations'] as $source => $targets ) :
+              <?php foreach ( FMC_Relations::effective_matrix( $cluster_id ) as $source => $targets ) :
                   $valid = ! in_array( $source, $targets, true );
               ?>
                 <tr>
