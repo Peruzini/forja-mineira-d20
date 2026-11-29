@@ -1,0 +1,18 @@
+{
+  "home_http": 200,
+  "b5": true,
+  "duncan": true,
+  "doom": true,
+  "candidates": [
+    "Link",
+    "Sauron",
+    "Percy Jackson"
+  ],
+  "radar": true,
+  "api_http": 200,
+  "api": {
+    "poll_id": 2,
+    "open": true,
+    "has_voted": false
+  }
+}

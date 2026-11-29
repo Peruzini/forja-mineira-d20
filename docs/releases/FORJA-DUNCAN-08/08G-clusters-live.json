@@ -1,0 +1,62 @@
+[
+  {
+    "path": "melhores-magias-para-bruxo-dd-5e-2024",
+    "http": 200,
+    "cards": [
+      "invocacoes",
+      "voldemort",
+      "talentos"
+    ],
+    "expected": [
+      "invocacoes",
+      "voldemort",
+      "talentos"
+    ],
+    "passed": true
+  },
+  {
+    "path": "voldemort-dnd-5e-build-bruxo",
+    "http": 200,
+    "cards": [
+      "magias",
+      "talentos",
+      "itens"
+    ],
+    "expected": [
+      "magias",
+      "talentos",
+      "itens"
+    ],
+    "passed": true
+  },
+  {
+    "path": "melhores-invocacoes-para-bruxo-dnd-2024",
+    "http": 200,
+    "cards": [
+      "magias",
+      "voldemort",
+      "itens"
+    ],
+    "expected": [
+      "magias",
+      "voldemort",
+      "itens"
+    ],
+    "passed": true
+  },
+  {
+    "path": "melhores-itens-para-bruxo-dnd-5e",
+    "http": 200,
+    "cards": [
+      "magias",
+      "voldemort",
+      "invocacoes"
+    ],
+    "expected": [
+      "magias",
+      "voldemort",
+      "invocacoes"
+    ],
+    "passed": true
+  }
+]

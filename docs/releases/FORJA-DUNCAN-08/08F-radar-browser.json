@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1440,
+    "rootWidth": 1384,
+    "overflow": false,
+    "image": 1672,
+    "news": "https://forjamineirad20.com.br/ysgard-dnd-2024-bariaur-talentos-armas/",
+    "cta": "https://forjamineirad20.com.br/radar-dnd/",
+    "count": 1,
+    "ctaColor": "rgb(24, 41, 30)",
+    "ctaBackground": "rgb(214, 181, 116)",
+    "guide": true,
+    "http": 200,
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "rootWidth": 968,
+    "overflow": false,
+    "image": 1672,
+    "news": "https://forjamineirad20.com.br/ysgard-dnd-2024-bariaur-talentos-armas/",
+    "cta": "https://forjamineirad20.com.br/radar-dnd/",
+    "count": 1,
+    "ctaColor": "rgb(24, 41, 30)",
+    "ctaBackground": "rgb(214, 181, 116)",
+    "guide": true,
+    "http": 200,
+    "pass": true
+  },
+  {
+    "width": 390,
+    "rootWidth": 366,
+    "overflow": false,
+    "image": 1672,
+    "news": "https://forjamineirad20.com.br/ysgard-dnd-2024-bariaur-talentos-armas/",
+    "cta": "https://forjamineirad20.com.br/radar-dnd/",
+    "count": 1,
+    "ctaColor": "rgb(24, 41, 30)",
+    "ctaBackground": "rgb(214, 181, 116)",
+    "guide": true,
+    "http": 200,
+    "pass": true
+  }
+]

@@ -1,0 +1,34 @@
+﻿{
+    "timestamp":  "2026-11-29T16:41:29.1265620-03:00",
+    "property":  "sc-domain:forjamineirad20.com.br",
+    "overview":  {
+                     "indexed":  38,
+                     "not_indexed":  19
+                 },
+    "sitemaps":  [
+                     {
+                         "url":  "https://forjamineirad20.com.br/sitemap_index.xml",
+                         "status":  "Processado",
+                         "last_read":  "2026-11-28",
+                         "discovered":  47
+                     },
+                     {
+                         "url":  "https://forjamineirad20.com.br/wp-sitemap.xml",
+                         "status":  "Processado",
+                         "last_read":  "2026-11-28",
+                         "discovered":  47,
+                         "redirect_to":  "https://forjamineirad20.com.br/sitemap_index.xml"
+                     }
+                 ],
+    "duncan":  {
+                   "previous_status":  "URL desconhecido pelo Google",
+                   "live_test":  "PASS",
+                   "indexing_requested":  true,
+                   "confirmation":  [
+                                        "https://forjamineirad20.com.br/duncan-o-alto-dnd-5e-build-guerreiro/",
+                                        "O URL está disponível para o Google",
+                                        "Indexação solicitada",
+                                        "Disponibilidade da página É possível indexar a página"
+                                    ]
+               }
+}

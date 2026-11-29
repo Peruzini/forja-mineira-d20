@@ -1,0 +1,48 @@
+[
+  {
+    "path": "melhores-talentos-para-bruxo-dnd-2024",
+    "http": 200,
+    "nodes": [
+      "magias",
+      "voldemort",
+      "invocacoes"
+    ],
+    "expected": [
+      "magias",
+      "voldemort",
+      "invocacoes"
+    ],
+    "links": [
+      [
+        "magias",
+        "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/"
+      ],
+      [
+        "voldemort",
+        "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/"
+      ],
+      [
+        "invocacoes",
+        "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "path": "doutor-destino-dnd-5e-build",
+    "http": 200,
+    "nodes": [
+      "itens_conjuradores"
+    ],
+    "expected": [
+      "itens_conjuradores"
+    ],
+    "links": [
+      [
+        "itens_conjuradores",
+        "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/"
+      ]
+    ],
+    "passed": true
+  }
+]

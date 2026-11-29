@@ -1,3 +1,9 @@
 
 # Preserve release source bytes: production manifest verifies SHA256.
 plugins/forja-mineira-builds/** -text
+
+plugins/forja-mineira-duncan/** -text
+
+plugins/forja-home-b5-votacao-02/** -text
+
+plugins/forja-mineira-clusters/** -text

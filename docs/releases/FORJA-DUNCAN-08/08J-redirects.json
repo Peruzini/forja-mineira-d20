@@ -1,0 +1,28 @@
+[
+  {
+    "path": "/wp-sitemap.xml",
+    "http": 200,
+    "final": "https://forjamineirad20.com.br/sitemap_index.xml",
+    "type": "text/xml; charset=UTF-8"
+  },
+  {
+    "path": "/sitemap_index.xml",
+    "http": 200,
+    "final": "https://forjamineirad20.com.br/sitemap_index.xml",
+    "type": "text/xml; charset=UTF-8"
+  },
+  {
+    "path": "/?page_id=426",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "/ducan/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "/duncan-o-alto-dnd-5e-build-guerreiro/",
+    "http": 200,
+    "final": "https://forjamineirad20.com.br/duncan-o-alto-dnd-5e-build-guerreiro/",
+    "type": "text/html; charset=UTF-8"
+  }
+]

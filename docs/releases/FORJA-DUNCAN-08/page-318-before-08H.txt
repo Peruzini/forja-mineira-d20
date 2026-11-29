@@ -1,0 +1,7 @@
+<!-- wp:shortcode -->
+[forja_guia_talentos_bruxo_2024]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->

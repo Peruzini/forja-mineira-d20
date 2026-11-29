@@ -1,0 +1,214 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/",
+      "canonical": [
+        "https://forjamineirad20.com.br/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 0,
+      "h1": 2,
+      "title": [
+        "Inicio &#045; forjamineirad20.com.br"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/builds/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/builds/",
+      "canonical": [
+        "https://forjamineirad20.com.br/builds/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 2,
+      "title": [
+        "Builds &#045; forjamineirad20.com.br"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/duncan-o-alto-dnd-5e-build-guerreiro/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/duncan-o-alto-dnd-5e-build-guerreiro/",
+      "canonical": [
+        "https://forjamineirad20.com.br/duncan-o-alto-dnd-5e-build-guerreiro/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 21,
+      "title": [
+        "Duncan, o Alto D&amp;D 5e: Build de Guerreiro 1-20"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/doutor-destino-dnd-5e-build/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/doutor-destino-dnd-5e-build/",
+      "canonical": [
+        "https://forjamineirad20.com.br/doutor-destino-dnd-5e-build/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 2,
+      "h1": 2,
+      "title": [
+        "Build Doutor Destino D&amp;D 5e: Artífice 3 / Mago 17"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/voldemort-dnd-5e-build-bruxo/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "canonical": [
+        "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 22,
+      "title": [
+        "Voldemort D&amp;D 5e: Build de Bruxo 1–20 &#045; forjamineirad20.com.br"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/melhores-talentos-para-bruxo-dnd-2024/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/",
+      "canonical": [
+        "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 2,
+      "title": [
+        "Melhores Talentos para Bruxo D&amp;D 5e 2024 | Guia"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/melhores-magias-para-bruxo-dd-5e-2024/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "canonical": [
+        "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 2,
+      "title": [
+        "Melhores Magias para Bruxo D&amp;D 5e 2024 &#045; forjamineirad20.com.br"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/melhores-invocacoes-para-bruxo-dnd-2024/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/",
+      "canonical": [
+        "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 2,
+      "title": [
+        "Melhores Invocações Místicas para Bruxo D&amp;D 5e 2024 &#045; forjamineirad20.com.br"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/melhores-itens-para-bruxo-dnd-5e/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/",
+      "canonical": [
+        "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 2,
+      "title": [
+        "Melhores Itens para Bruxo D&amp;D 5e 2024: Níveis 1–5"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/itens-magicos-conjuradores-dnd-2024/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/",
+      "canonical": [
+        "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 1,
+      "h1": 2,
+      "title": [
+        "10 Melhores Itens Mágicos para Conjuradores D&amp;D 5e 2024"
+      ],
+      "sitemap_count": 1
+    },
+    {
+      "path": "/radar-dnd/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/radar-dnd/",
+      "canonical": [
+        "https://forjamineirad20.com.br/radar-dnd/"
+      ],
+      "robots": [
+        "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+      ],
+      "xrobots": null,
+      "descriptions": 0,
+      "h1": 1,
+      "title": [
+        "Radar D&amp;D &#045; forjamineirad20.com.br"
+      ],
+      "sitemap_count": 1
+    }
+  ],
+  "robots": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://forjamineirad20.com.br/sitemap_index.xml\n",
+  "sitemap_index": [
+    "https://forjamineirad20.com.br/post-sitemap.xml",
+    "https://forjamineirad20.com.br/page-sitemap.xml",
+    "https://forjamineirad20.com.br/category-sitemap.xml",
+    "https://forjamineirad20.com.br/author-sitemap.xml"
+  ],
+  "sitemap_total": 48,
+  "duplicate_urls": 0,
+  "duncan_variants": [
+    "https://forjamineirad20.com.br/duncan-o-alto-dnd-5e-build-guerreiro/"
+  ]
+}

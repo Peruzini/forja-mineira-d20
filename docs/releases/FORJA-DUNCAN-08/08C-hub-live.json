@@ -1,0 +1,48 @@
+[
+  {
+    "path": "/builds/",
+    "status": 200,
+    "bytes": 50129,
+    "duncan": true,
+    "doom": true,
+    "voldemort": true,
+    "candidate_marker": true,
+    "assets": [
+      "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-builds/assets/css/builds.css?ver=1795980087"
+    ]
+  },
+  {
+    "path": "/duncan-o-alto-dnd-5e-build-guerreiro/",
+    "status": 200,
+    "bytes": 4100580,
+    "duncan": true,
+    "doom": false,
+    "voldemort": false,
+    "candidate_marker": false,
+    "assets": []
+  },
+  {
+    "path": "/doutor-destino-dnd-5e-build/",
+    "status": 200,
+    "bytes": 130680,
+    "duncan": false,
+    "doom": true,
+    "voldemort": false,
+    "candidate_marker": false,
+    "assets": [
+      "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-builds/assets/css/builds.css?ver=1795980087"
+    ]
+  },
+  {
+    "path": "/voldemort-dnd-5e-build-bruxo/",
+    "status": 200,
+    "bytes": 190729,
+    "duncan": false,
+    "doom": false,
+    "voldemort": true,
+    "candidate_marker": false,
+    "assets": [
+      "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-builds/assets/css/builds.css?ver=1795980087"
+    ]
+  }
+]

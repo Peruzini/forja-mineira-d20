@@ -51,6 +51,18 @@ return array(
             'icon' => 'builds.webp',
             'fallback_path' => '/voldemort-dnd-5e-build-bruxo/',
         ),
+        'talentos' => array(
+            'title' => 'Melhores Talentos para Bruxo D&D 5e 2024',
+            'label' => 'Talentos',
+            'role' => 'guide',
+            'variant' => 'guide',
+            'eyebrow' => 'GUIA DE TALENTOS',
+            'description' => 'Compare talentos Core 2024 e suplementos por nível, pré-requisitos e sinergia com sua build.',
+            'cta' => 'Explorar guia de talentos →',
+            'icon' => 'bruxo-warlock.webp',
+            // Sem fallback de busca ou URL não aprovada. Page ID 318 define a identidade.
+            'page_id' => 318,
+        ),
         'guias' => array(
             'title' => 'Mais Guias da Forja',
             'label' => 'Guias',
@@ -69,5 +81,14 @@ return array(
         'invocacoes' => array( 'magias', 'voldemort', 'itens' ),
         'itens' => array( 'magias', 'voldemort', 'invocacoes' ),
         'voldemort' => array( 'magias', 'invocacoes', 'itens' ),
+    ),
+    // Após a publicação de Talentos (WP 318), ativar exatamente a matriz homologada em 10/10.
+    // Enquanto Talentos estiver draft/privado, a matriz de produção acima não deve mudar.
+    'relations_after_talentos_published' => array(
+        'magias' => array( 'invocacoes', 'voldemort', 'talentos' ),
+        'invocacoes' => array( 'magias', 'voldemort', 'itens' ),
+        'itens' => array( 'magias', 'voldemort', 'invocacoes' ),
+        'voldemort' => array( 'magias', 'talentos', 'itens' ),
+        'talentos' => array( 'magias', 'voldemort', 'invocacoes' ),
     ),
 );

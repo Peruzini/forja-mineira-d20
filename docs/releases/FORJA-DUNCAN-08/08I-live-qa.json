@@ -1,0 +1,559 @@
+[
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [],
+    "title": "Inicio - forjamineirad20.com.br",
+    "name": "home",
+    "http": 200,
+    "errors": [],
+    "blocked": 3,
+    "home": {
+      "choices": [
+        "Link",
+        "Sauron",
+        "Percy Jackson"
+      ],
+      "initialDisabled": true,
+      "duncan": true,
+      "radar": true,
+      "guide": true,
+      "selection": true
+    },
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [],
+    "title": "Builds - forjamineirad20.com.br",
+    "name": "hub",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "hub": {
+      "cards": [
+        "Duncan, o Alto",
+        "Doutor Destino",
+        "Voldemort"
+      ],
+      "hero": "Duncan, o Alto"
+    },
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [],
+    "title": "Duncan, o Alto D&D 5e: Build de Guerreiro 1-20",
+    "name": "duncan",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "nav": [
+      {
+        "n": 1,
+        "active": "1",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 2,
+        "active": "2",
+        "top": 56,
+        "visible": true
+      },
+      {
+        "n": 3,
+        "active": "3",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 4,
+        "active": "4",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 5,
+        "active": "5",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 6,
+        "active": "6",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 7,
+        "active": "7",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 8,
+        "active": "8",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 9,
+        "active": "9",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 10,
+        "active": "10",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 11,
+        "active": "11",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 12,
+        "active": "12",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 13,
+        "active": "13",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 14,
+        "active": "14",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 15,
+        "active": "15",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 16,
+        "active": "16",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 17,
+        "active": "17",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 18,
+        "active": "18",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 19,
+        "active": "19",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 20,
+        "active": "20",
+        "top": 52,
+        "visible": true
+      }
+    ],
+    "levels": 20,
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/"
+    ],
+    "title": "Build Doutor Destino D&D 5e: Artífice 3 / Mago 17",
+    "name": "doom",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+    ],
+    "title": "Melhores Talentos para Bruxo D&D 5e 2024 | Guia",
+    "name": "talentos",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/",
+      "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/"
+    ],
+    "title": "Voldemort D&D 5e: Build de Bruxo 1–20 - forjamineirad20.com.br",
+    "name": "voldemort",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/"
+    ],
+    "title": "Melhores Magias para Bruxo D&D 5e 2024 - forjamineirad20.com.br",
+    "name": "magias",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/"
+    ],
+    "title": "Melhores Invocações Místicas para Bruxo D&D 5e 2024 - forjamineirad20.com.br",
+    "name": "invocacoes",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+    ],
+    "title": "Melhores Itens para Bruxo D&D 5e 2024: Níveis 1–5",
+    "name": "itens",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 1024,
+    "scroll": 1024,
+    "broken": [],
+    "cards": [],
+    "title": "Inicio - forjamineirad20.com.br",
+    "name": "home",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "home": {
+      "choices": [
+        "Link",
+        "Sauron",
+        "Percy Jackson"
+      ],
+      "initialDisabled": true,
+      "duncan": true,
+      "radar": true,
+      "guide": true,
+      "selection": true
+    },
+    "pass": true
+  },
+  {
+    "w": 1024,
+    "scroll": 1024,
+    "broken": [],
+    "cards": [],
+    "title": "Builds - forjamineirad20.com.br",
+    "name": "hub",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "hub": {
+      "cards": [
+        "Duncan, o Alto",
+        "Doutor Destino",
+        "Voldemort"
+      ],
+      "hero": "Duncan, o Alto"
+    },
+    "pass": true
+  },
+  {
+    "w": 1024,
+    "scroll": 1024,
+    "broken": [],
+    "cards": [],
+    "title": "Duncan, o Alto D&D 5e: Build de Guerreiro 1-20",
+    "name": "duncan",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "nav": [
+      {
+        "n": 1,
+        "active": "1",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 5,
+        "active": "5",
+        "top": 266,
+        "visible": true
+      },
+      {
+        "n": 9,
+        "active": "9",
+        "top": 258,
+        "visible": true
+      },
+      {
+        "n": 13,
+        "active": "13",
+        "top": 256,
+        "visible": true
+      },
+      {
+        "n": 17,
+        "active": "17",
+        "top": 260,
+        "visible": true
+      },
+      {
+        "n": 20,
+        "active": "20",
+        "top": 282,
+        "visible": true
+      }
+    ],
+    "levels": 20,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [],
+    "title": "Inicio - forjamineirad20.com.br",
+    "name": "home",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "home": {
+      "choices": [
+        "Link",
+        "Sauron",
+        "Percy Jackson"
+      ],
+      "initialDisabled": true,
+      "duncan": true,
+      "radar": true,
+      "guide": true,
+      "selection": true
+    },
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [],
+    "title": "Builds - forjamineirad20.com.br",
+    "name": "hub",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "hub": {
+      "cards": [
+        "Duncan, o Alto",
+        "Doutor Destino",
+        "Voldemort"
+      ],
+      "hero": "Duncan, o Alto"
+    },
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [],
+    "title": "Duncan, o Alto D&D 5e: Build de Guerreiro 1-20",
+    "name": "duncan",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "nav": [
+      {
+        "n": 1,
+        "active": "1",
+        "top": 52,
+        "visible": true
+      },
+      {
+        "n": 5,
+        "active": "5",
+        "top": 257,
+        "visible": true
+      },
+      {
+        "n": 9,
+        "active": "9",
+        "top": 254,
+        "visible": true
+      },
+      {
+        "n": 13,
+        "active": "13",
+        "top": 270,
+        "visible": true
+      },
+      {
+        "n": 17,
+        "active": "17",
+        "top": 271,
+        "visible": true
+      },
+      {
+        "n": 20,
+        "active": "20",
+        "top": 217,
+        "visible": true
+      }
+    ],
+    "levels": 20,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/"
+    ],
+    "title": "Build Doutor Destino D&D 5e: Artífice 3 / Mago 17",
+    "name": "doom",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+    ],
+    "title": "Melhores Talentos para Bruxo D&D 5e 2024 | Guia",
+    "name": "talentos",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/",
+      "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/"
+    ],
+    "title": "Voldemort D&D 5e: Build de Bruxo 1–20 - forjamineirad20.com.br",
+    "name": "voldemort",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/"
+    ],
+    "title": "Melhores Magias para Bruxo D&D 5e 2024 - forjamineirad20.com.br",
+    "name": "magias",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/"
+    ],
+    "title": "Melhores Invocações Místicas para Bruxo D&D 5e 2024 - forjamineirad20.com.br",
+    "name": "invocacoes",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "broken": [],
+    "cards": [
+      "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "https://forjamineirad20.com.br/voldemort-dnd-5e-build-bruxo/",
+      "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+    ],
+    "title": "Melhores Itens para Bruxo D&D 5e 2024: Níveis 1–5",
+    "name": "itens",
+    "http": 200,
+    "errors": [],
+    "blocked": 0,
+    "pass": true
+  }
+]

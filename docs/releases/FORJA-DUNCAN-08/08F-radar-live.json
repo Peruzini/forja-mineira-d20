@@ -1,0 +1,36 @@
+{
+  "home": 200,
+  "category": 9,
+  "category_count": 8,
+  "latest": {
+    "id": 406,
+    "date": "2026-11-07T02:02:35",
+    "status": "publish",
+    "link": "https://forjamineirad20.com.br/ysgard-dnd-2024-bariaur-talentos-armas/",
+    "title": {
+      "rendered": "D&#038;D 2024: Bariaur retorna em Ysgard com novos talentos e armas"
+    }
+  },
+  "latest_matches": true,
+  "radar_count": 1,
+  "links": [
+    {
+      "url": "https://forjamineirad20.com.br/ysgard-dnd-2024-bariaur-talentos-armas/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/ysgard-dnd-2024-bariaur-talentos-armas/",
+      "bytes": 71875
+    },
+    {
+      "url": "https://forjamineirad20.com.br/radar-dnd/",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/radar-dnd/",
+      "bytes": 57966
+    },
+    {
+      "url": "https://forjamineirad20.com.br/wp-content/plugins/forja-home-b5-votacao-02/assets/images/radar-dnd-semanal-01-aprovada.webp?ver=1.0.2",
+      "http": 200,
+      "final": "https://forjamineirad20.com.br/wp-content/plugins/forja-home-b5-votacao-02/assets/images/radar-dnd-semanal-01-aprovada.webp?ver=1.0.2",
+      "bytes": 518892
+    }
+  ]
+}
