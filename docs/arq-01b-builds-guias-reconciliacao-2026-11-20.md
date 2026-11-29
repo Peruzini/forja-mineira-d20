@@ -90,3 +90,42 @@ WPVibe confirmou **113/100 chamadas usadas**, **0 restantes** na janela móvel d
 
 Por isso, a conclusão é **PARIDADE CANDIDATO↔MAIN DOCUMENTADA; PARIDADE WORDPRESS↔FONTES NÃO DEMONSTRADA**. Preservar HOLD de qualquer PR de código até novo snapshot da instalação e comparação byte a byte. Não associar automaticamente o ZIP Builds `rc.2` (que se identifica internamente como `rc.1`) à versão instalada, nem a candidata Guias 1.2.6 à instalação vigente.
 
+
+
+## 6. Reabertura da ARQ-01B em 29/11/2026 — instalação real e GitHub atual
+
+**As conclusões históricas das seções anteriores descrevem o estado em 20/11, não a produção atual. Esta seção prevalece para versões e paridade verificadas em 29/11.**
+
+### Fontes e limites do procedimento
+
+- WordPress autenticado em `https://forjamineirad20.com.br/`: `site_info`, `plugin list --format=json`, `list_files(scope=wp-content, directory=plugins/<slug>)` e leitura **somente leitura** com `read_file`. WPVibe 1.21.7, WordPress 7.1.5, usuário administrador.
+- GitHub `main` consultado em 29/11: árvore de raiz `6c811b33ae5a6d87cd0d0fcfc5d98c503e7e84d6`; subárvore Builds `a2e2d3a3ac54ccfb7021c7dceb37af4d474bbd97`; subárvore Guias `be2cf238f3902bc1d2b7de094c824f0052e0dd74`.
+- Os hashes SHA-256 de fontes legíveis do WPVibe foram calculados após reconstruir as linhas com seus terminadores. **Trechos mascarados pelo WPVibe não permitem confirmar hash dos bytes reais.** As imagens e outros binários não podem ser lidos pelo recurso de `read_file` e permanecem fora desta comprovação.
+- ZIPs preservados previamente: Builds `forja-mineira-builds-v2.3.32-rc.2-DOOM-FINAL-01-TESTE-NAO-PUBLICAR.zip` e Guias `forja-mineira-guias-v1.2.6-CANDIDATA-TALENTOS.zip`. O ZIP antigo de Builds **não** é a fonte de versão 2.3.33.
+
+### Inventário de produção verificado
+
+| Plugin | WordPress ativo | GitHub main atual | Fontes WP listadas | Fontes GitHub | Diferenças de caminhos WP ↔ GitHub |
+|---|---|---|---:|---:|---|
+| Builds | **2.3.33** | **2.3.33** | 87 | 87 | Nenhuma entre arquivos PHP/CSS/JS/JSON/TXT/HTML permitidos |
+| Guias | **1.2.6** | **1.2.4** | 10 | 8 | `docs/MANIFESTO_ADICAO_TALENTOS_v1.2.6.json` e `docs/MANIFESTO_ASSETS.json` somente em WP |
+
+GitHub `main` lista **132 arquivos totais** no plugin Builds, incluindo 87 fontes legíveis e 42 imagens WebP; no plugin Guias, **23 arquivos totais**, incluindo 8 fontes legíveis e 15 imagens WebP. Não confundir contagem de fontes legíveis do WPVibe com inventário total, porque imagens e arquivos Markdown não são retornados por esse modo.
+
+### Paridade de conteúdo já demonstrada
+
+**Builds 2.3.33 ↔ GitHub main:** 29 arquivos de texto de produção foram efetivamente lidos e comparados. **27 tiveram SHA-256 idêntico** ao conteúdo correspondente da `main`, abrangendo plugin principal, classes centrais, controladores Dr. Doom, Hub, templates centrais, trechos de níveis e Home, JS de Doom, CSS e documentação de versão. **2 permanecem sem prova byte a byte:**
+
+1. `assets/js/builds.js`: as 543 linhas foram comparadas; 542 são idênticas e a linha 285 foi substituída por `[REDACTED]` na resposta do WPVibe. Os hashes da resposta e do GitHub diferem por causa desse mascaramento, mas **não há divergência funcional comprovada**.
+2. `data/doom-release.json`: leitura mascarada, com 2.394 bytes retornados versus 4.205 bytes no GitHub; não é legítimo declarar diferença de arquivo nem paridade byte a byte sem acesso aos bytes originais.
+
+**Guias 1.2.6 ↔ ZIP candidato 1.2.6:** dos 10 arquivos de texto listados no WordPress, **8 tiveram SHA-256 exatamente igual** ao ZIP: `README.txt`, `forja-mineira-guias.php`, `assets/css/guide-warlock-items.css`, `assets/css/guides-hub.css`, `assets/js/guides-hub.js`, `assets/js/rank-math-integration.js`, `templates/guide-warlock-items.php`, `templates/guides-hub.php`. **2 manifestos JSON** retornaram conteúdo mascarado e não são verificáveis byte a byte por este método. As 17 imagens WebP e arquivos Markdown adicionais do candidato ainda não foram confrontados contra a instalação real.
+
+**Builds 2.3.33 ↔ ZIP antigo de teste 2.3.32-rc.2:** amostra de 20 fontes: 8 idênticas, 10 com hashes diferentes e 2 presentes apenas na instalação atual — `includes/class-doom-release.php` e `data/doom-release.json`. Essa divergência é **esperada e não significa regressão**, pois a fonte correta a comparar com produção é a `main` 2.3.33.
+
+### Decisão de governança e restante do gate
+
+- **Builds:** versão 2.3.33 em WordPress e GitHub; paridade de caminhos das 87 fontes e 27 hashes verificados **PASS parcial**. Restam fontes não lidas, dois arquivos com mascaramento e recursos binários; **paridade integral ainda NÃO demonstrada**. Dr. Doom foi declarado resolvido pelo responsável em 20/11; **não reabrir desenvolvimento, ativar flags ou reconstruir o plugin** nesta auditoria.
+- **Guias:** paridade do **código de funcionamento** instalado contra candidato 1.2.6 demonstrada em 8/8 arquivos; faltam os 2 manifestos mascarados, imagens e documentação. A `main` permanece em 1.2.4; **não criar PR de código 1.2.6 antes de comprovar pacote integral da instalação**.
+- **WPVibe:** nesta retomada, a conta saiu de 13/100 para aproximadamente 99/100 chamadas; **nenhum reset reservado foi consumido** (saldo de 2). Não forçar novas leituras enquanto a cota estiver esgotando.
+- **Próximo gate:** obter um export/backup confiável dos diretórios instalados ou relatório de hashes calculado diretamente na hospedagem, incluindo binários e arquivos não permitidos no WPVibe; confrontar com `main` e ZIPs. Somente depois encerrar ARQ-01B e discutir PRs de código faltantes, sem publicar ou fazer merge automático.
