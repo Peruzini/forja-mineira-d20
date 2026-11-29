@@ -1,0 +1,55 @@
+name: SPELL-06F release candidate e rollback (SEM DEPLOY)
+on:
+  pull_request:
+    paths:
+      - 'plugins/forja-mineira-guia-magias/**'
+      - 'qa/spell-06f/**'
+      - '.github/workflows/spell-06f-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare-no-deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar PHP plugin e template
+        run: |
+          php -l plugins/forja-mineira-guia-magias/forja-mineira-guia-magias.php
+          php -l plugins/forja-mineira-guia-magias/templates/guide-spells.php
+      - name: Verificar prévia estática reproduzível
+        run: node qa/spell-06f/build-static.cjs --verify
+      - name: Validar alterações, 94 cards, main SHA, hashes e criar ZIPs
+        run: python3 qa/spell-06f/package_release.py --base 6c811b33ae5a6d87cd0d0fcfc5d98c503e7e84d6 --candidate HEAD
+      - name: Instalar Chromium em Ubuntu 24.04
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Executar smoke real desktop 1440 / mobile 390 e 360
+        run: node qa/spell-06f/browser-smoke.cjs
+      - name: Gerar pasta independente da prévia para revisão
+        if: always()
+        run: |
+          mkdir -p bundle/qa/spell-06f bundle/plugins/forja-mineira-guia-magias/assets/css bundle/plugins/forja-mineira-guia-magias/assets/js bundle/plugins/forja-mineira-guia-magias/assets/images
+          cp qa/spell-06f/index.html bundle/qa/spell-06f/
+          cp plugins/forja-mineira-guia-magias/assets/css/guide-spells.css bundle/plugins/forja-mineira-guia-magias/assets/css/
+          cp plugins/forja-mineira-guia-magias/assets/js/guide-spells.js bundle/plugins/forja-mineira-guia-magias/assets/js/
+          cp plugins/forja-mineira-guia-magias/assets/images/guia-magias-bruxo-hero-aprovado.webp bundle/plugins/forja-mineira-guia-magias/assets/images/
+          if test -d qa/spell-06f/output; then cp -R qa/spell-06f/output bundle/qa/spell-06f/; fi
+          cp qa/spell-06f/README.md bundle/qa/spell-06f/
+      - name: Publicar artefato de release e rollback — sem instalar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPELL-06F-release-and-rollback-not-deployed
+          path: bundle/
+          retention-days: 30
+          if-no-files-found: error
