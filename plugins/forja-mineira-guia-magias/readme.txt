@@ -2,7 +2,7 @@
 Contributors: forjamineirad20
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: Proprietary / projeto Forja Mineira D20
 
 Guia interativo das melhores Magias para Bruxo em D&D 5e 2024.
