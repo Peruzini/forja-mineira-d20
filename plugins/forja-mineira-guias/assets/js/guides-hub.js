@@ -216,6 +216,20 @@
     });
   }
 
+  function createActiveChip(text, removeLabel, onRemove) {
+    const chip = document.createElement('span');
+    chip.className = 'fmg-guides-hub__active-chip';
+    const caption = document.createElement('span');
+    caption.textContent = text;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', removeLabel);
+    remove.textContent = '×';
+    remove.addEventListener('click', onRemove);
+    chip.append(caption, remove);
+    return chip;
+  }
+
   function renderActive() {
     activeWrap.innerHTML = '';
 
@@ -229,10 +243,7 @@
 
     defs.forEach(([key,value,label]) => {
       if (!value) return;
-      const chip = document.createElement('span');
-      chip.className = 'fmg-guides-hub__active-chip';
-      chip.innerHTML = `<span>${label}: ${value}</span><button type="button" aria-label="Remover ${label}">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => {
+      const chip = createActiveChip(`${label}: ${value}`, `Remover ${label}`, () => {
         if (key === 'search') search.value = '';
         if (key === 'system') system.value = '';
         if (key === 'category') category.value = '';
@@ -244,10 +255,7 @@
     });
 
     selectedStyles.forEach(style => {
-      const chip = document.createElement('span');
-      chip.className = 'fmg-guides-hub__active-chip';
-      chip.innerHTML = `<span>Estilo: ${style}</span><button type="button" aria-label="Remover estilo ${style}">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => {
+      const chip = createActiveChip(`Estilo: ${style}`, `Remover estilo ${style}`, () => {
         selectedStyles.delete(style);
         const btn = styleChipsWrap.querySelector(`[data-style="${CSS.escape(style)}"]`);
         if (btn) btn.classList.remove('is-active');

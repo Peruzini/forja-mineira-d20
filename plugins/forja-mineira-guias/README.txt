@@ -171,3 +171,10 @@ NOVIDADES DA v1.2.6 — GUIA DE TALENTOS (FEATS)
 - Grade existente da v1.2.5 com >=4 cards continua em duas colunas no desktop largo. Com 5 guias, a última linha terá um card; ajustes geométricos só após aprovação visual.
 - Não altera o Guia de Talentos (plugin separado), o Cluster Bruxo, shortcode existente ou WordPress.
 - Ver docs/QA-v1.2.6-talentos.md antes de qualquer homologação.
+
+
+NOVIDADES DA v1.2.7 - CANDIDATA ARQ-01B.3A (NAO PUBLICAR)
+- Filtros ativos: texto e atributos de acessibilidade construidos pelo DOM, sem interpretar valores como HTML.
+- Estrutura visual, busca, selecoes, remocao, reset, templates, cards e URLs preservados.
+- Versao incrementada para invalidar cache do JS em eventual instalacao.
+- Rollback da candidata: pacote 1.2.6 original preservado. Exige validacao em staging e autorizacao antes de producao.
