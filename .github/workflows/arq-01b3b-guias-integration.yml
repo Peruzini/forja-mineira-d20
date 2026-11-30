@@ -1,0 +1,91 @@
+name: ARQ-01B.3B — WordPress disposable integration
+on:
+  push:
+    branches: [qa/arq-01b3b-guias-127-20261129]
+    paths:
+      - '.github/workflows/arq-01b3b-guias-integration.yml'
+      - 'tests/arq-01b3b/**'
+permissions:
+  contents: read
+jobs:
+  disposable-staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Create empty WordPress and exercise integration plus rollback
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          BASE=eb4479214d053b94951ae75a54f3a5ecca0d5cf0
+          mkdir -p .arq-baseline
+          git archive "$BASE" plugins/forja-mineira-guias | tar -x -C .arq-baseline
+          docker network create arq-net
+          docker volume create arq-html
+          dbpass="$(openssl rand -hex 24)"
+          rootpass="$(openssl rand -hex 24)"
+          docker run -d --name arq-db --network arq-net -e MARIADB_ROOT_PASSWORD="$rootpass" -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wp -e MARIADB_PASSWORD="$dbpass" mariadb:11.4
+          for i in {1..60}; do
+            if docker exec arq-db mariadb-admin ping --silent >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec arq-db mariadb-admin ping --silent
+          image=wordpress:7.1.5-php8.3-apache
+          if ! docker pull "$image"; then
+            echo "::warning::Exact inventoried WordPress image unavailable; testing real WordPress with PHP 8.3, not production-equivalent core."
+            image=wordpress:php8.3-apache
+            docker pull "$image"
+          fi
+          docker run -d --name arq-wp --network arq-net -p 127.0.0.1:8080:80 -v arq-html:/var/www/html -v "$PWD":/repo:ro -e WORDPRESS_DB_HOST=arq-db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DB_USER=wp -e WORDPRESS_DB_PASSWORD="$dbpass" "$image"
+          for i in {1..60}; do
+            if docker exec arq-wp test -s /var/www/html/wp-config.php && curl -fsS -o /dev/null http://localhost:8080/wp-admin/install.php; then break; fi
+            sleep 2
+          done
+          curl -fsS -o /dev/null http://localhost:8080/wp-admin/install.php
+          docker pull wordpress:cli-php8.3
+          wp() {
+            docker run --rm --network arq-net --user 0:0 -v arq-html:/var/www/html -v "$PWD":/repo:ro -e WORDPRESS_DB_HOST=arq-db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DB_USER=wp -e WORDPRESS_DB_PASSWORD="$dbpass" -e ARQ_GUIAS_VERSION="${ARQ_GUIAS_VERSION:-}" wordpress:cli-php8.3 wp --allow-root --path=/var/www/html "$@"
+          }
+          wp core install --url=http://localhost:8080 --title="Disposable ARQ QA" --admin_user=qa-admin --admin_password="$(openssl rand -hex 24)" --admin_email=qa@example.invalid --skip-email
+          wp option update blog_public 0
+          wp option update permalink_structure '/%postname%/'
+          wp core version
+          wp plugin install seo-by-rank-math --version=1.0.280 --activate
+          wp config set WP_HTTP_BLOCK_EXTERNAL true --raw
+          for plugin in forja-mineira-builds forja-mineira-clusters forja-mineira-guias; do
+            docker exec arq-wp cp -a "/repo/plugins/$plugin" /var/www/html/wp-content/plugins/
+            docker exec arq-wp chown -R www-data:www-data "/var/www/html/wp-content/plugins/$plugin"
+          done
+          wp plugin activate forja-mineira-builds forja-mineira-clusters forja-mineira-guias
+          wp plugin list --status=active --format=table
+          export ARQ_GUIAS_VERSION=1.2.7
+          wp eval-file /repo/tests/arq-01b3b/integration.php
+          curl -fsSL 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-127.html"
+          grep -q 'data-fmg-guides-hub' "${RUNNER_TEMP}/hub-127.html"
+          grep -q 'guides-hub.js?ver=1.2.7' "${RUNNER_TEMP}/hub-127.html"
+          curl -fsS 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7' -o "${RUNNER_TEMP}/hub-127.js"
+          cmp "${RUNNER_TEMP}/hub-127.js" plugins/forja-mineira-guias/assets/js/guides-hub.js
+          echo 'PASS: HTTP Hub and exact candidate JavaScript'
+          wp plugin deactivate forja-mineira-guias
+          docker exec arq-wp rm -rf /var/www/html/wp-content/plugins/forja-mineira-guias
+          docker exec arq-wp cp -a /repo/.arq-baseline/plugins/forja-mineira-guias /var/www/html/wp-content/plugins/
+          docker exec arq-wp chown -R www-data:www-data /var/www/html/wp-content/plugins/forja-mineira-guias
+          docker exec arq-wp diff -qr /repo/.arq-baseline/plugins/forja-mineira-guias /var/www/html/wp-content/plugins/forja-mineira-guias
+          wp plugin activate forja-mineira-guias
+          export ARQ_GUIAS_VERSION=1.2.6
+          wp eval-file /repo/tests/arq-01b3b/integration.php
+          curl -fsSL 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-126.html"
+          grep -q 'data-fmg-guides-hub' "${RUNNER_TEMP}/hub-126.html"
+          grep -q 'guides-hub.js?ver=1.2.6' "${RUNNER_TEMP}/hub-126.html"
+          curl -fsS 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.6' -o "${RUNNER_TEMP}/hub-126.js"
+          cmp "${RUNNER_TEMP}/hub-126.js" .arq-baseline/plugins/forja-mineira-guias/assets/js/guides-hub.js
+          echo 'PASS: rollback restored exact 1.2.6 source and HTTP Hub; no production touched'
+      - name: Remove disposable containers
+        if: always()
+        run: |
+          docker rm -f arq-wp arq-db 2>/dev/null || true
+          docker volume rm arq-html 2>/dev/null || true
+          docker network rm arq-net 2>/dev/null || true
