@@ -3,14 +3,14 @@
  * Plugin Name: Forja Mineira D20 — Clusters
  * Plugin URI: https://forjamineirad20.com.br/
  * Description: Centraliza links internos estruturais entre conteúdos relacionados da Forja Mineira D20.
- * Version: 1.0.7-CANDIDATA
+ * Version: 1.0.8-CANDIDATA
  * Author: Forja Mineira D20
  * Text Domain: forja-mineira-clusters
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'FMC_VERSION', '1.0.7-CANDIDATA' );
+define( 'FMC_VERSION', '1.0.8-CANDIDATA' );
 define( 'FMC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FMC_URL', plugin_dir_url( __FILE__ ) );
 

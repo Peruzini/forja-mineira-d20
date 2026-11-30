@@ -66,3 +66,6 @@ Conclusão: o cluster central resolve uma inconsistência real e substitui bloco
 - Duncan: nó inerte em cluster separado `marciais`, sem relações, URLs ou page_id. Não criar cards até decisão editorial futura.
 - O plugin Guia de Talentos 1.2.1 ativo não contém slot na última parte do template inspecionada; `forja_cluster` deve ser inserido uma única vez no final da página 318 após autorização da publicação.
 - Candidata gerada de ZIP v1.0.6-TESTE homologado; NÃO instalada, NÃO publicada.
+
+## FORJA-SUB-01B — candidata 1.0.8
+Matriz aprovada em 29/11/2026. Subclasses (343) indisponível: matriz 1.0.7 intacta. Subclasses e Talentos elegíveis: Magias → Subclasses/Voldemort/Talentos; Invocações → Subclasses/Voldemort/Itens; Subclasses → Magias/Invocações/Talentos. Só Subclasses elegível: Magias e Invocações → Subclasses/Voldemort/Itens; Subclasses → Magias/Voldemort/Invocações. Demais origens preservadas. Slot real e QA WordPress pendentes.

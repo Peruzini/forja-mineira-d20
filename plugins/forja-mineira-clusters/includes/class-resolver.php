@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 final class FMC_Resolver {
-    const CACHE_VERSION = 2;
+    const CACHE_VERSION = 3;
     const CACHE_TTL = DAY_IN_SECONDS;
 
     public static function invalidate_cache() {
@@ -27,8 +27,8 @@ final class FMC_Resolver {
             // Não confiar em cache antigo após despublicação ou mudança de slug.
             $cached_id = ! empty( $cached['page_id'] ) ? (int) $cached['page_id'] : 0;
             if ( true === $cached['published'] && $cached_id
-                 && 'publish' === get_post_status( $cached_id )
-                 && get_permalink( $cached_id ) === $cached['url'] ) {
+                 && ( empty( $node['page_id'] ) || (int) $node['page_id'] === $cached_id )
+                 && self::public_page_url( $cached_id, $node ) === $cached['url'] ) {
                 return array_merge( $node, $cached );
             }
         }
@@ -65,7 +65,7 @@ final class FMC_Resolver {
 
         if ( ! empty( $node['page_id'] ) ) {
             $candidate = get_post( (int) $node['page_id'] );
-            if ( $candidate && 'page' === $candidate->post_type && 'publish' === $candidate->post_status ) {
+            if ( $candidate && self::public_page_url( (int) $candidate->ID, $node ) ) {
                 $page_id = (int) $candidate->ID;
                 $source = 'page_id';
             }
@@ -84,10 +84,11 @@ final class FMC_Resolver {
             }
         }
 
-        if ( $page_id ) {
+        $url = $page_id ? self::public_page_url( $page_id, $node ) : '';
+        if ( $url ) {
             return array(
                 'page_id' => $page_id,
-                'url' => get_permalink( $page_id ),
+                'url' => $url,
                 'published' => true,
                 'source' => $source,
             );
@@ -117,6 +118,28 @@ final class FMC_Resolver {
             'published' => false,
             'source' => 'unresolved',
         );
+    }
+
+    // Revalidar o destino mesmo quando o transient existe. Uma página protegida
+    // por senha não é pública; não aceitar URL provisória para Subclasses.
+    private static function public_page_url( $page_id, $node ) {
+        $post = get_post( $page_id );
+        if ( ! $post || 'page' !== $post->post_type || 'publish' !== $post->post_status
+             || ! empty( $post->post_password ) ) { return ''; }
+        $url = get_permalink( $page_id );
+        if ( ! is_string( $url ) || '' === $url ) { return ''; }
+        if ( ! empty( $node['require_canonical'] ) ) {
+            $parts = wp_parse_url( $url );
+            $home = wp_parse_url( home_url( '/' ) );
+            if ( ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['scheme'] )
+                 || ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true )
+                 || empty( $home['host'] ) || strcasecmp( $parts['host'], $home['host'] ) !== 0
+                 || empty( $parts['path'] ) || '/' === $parts['path']
+                 || isset( $parts['query'] ) || isset( $parts['fragment'] )
+                 || empty( $post->post_title ) || empty( $post->post_name ) ) { return ''; }
+            if ( function_exists( 'wp_get_canonical_url' ) && wp_get_canonical_url( $page_id ) !== $url ) { return ''; }
+        }
+        return $url;
     }
 
     private static function find_page_by_shortcode( $shortcode ) {

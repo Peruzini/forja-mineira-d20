@@ -9,3 +9,5 @@ plugins/forja-home-b5-votacao-02/** -text
 plugins/forja-mineira-clusters/** -text
 
 plugins/forja-mineira-guias/** -text
+
+plugins/forja-mineira-guia-subclasses/** -text

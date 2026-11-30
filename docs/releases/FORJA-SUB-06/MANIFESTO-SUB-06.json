@@ -1,0 +1,57 @@
+{
+  "stage": "FORJA-SUB-06",
+  "date_brt": "2026-11-29",
+  "scope": "Desenvolvimento e implantacao; nao reexecutar QA UX SEO Base",
+  "page_id": 343,
+  "page_status": "draft; HTTP 404 anonimo confirmado nesta etapa",
+  "canonical": "https://forjamineirad20.com.br/melhores-subclasses-bruxo-dnd-2024/",
+  "publication": "HOLD; sem autorizacao de publicacao",
+  "plugins": [
+    {
+      "component": "Subclasses",
+      "installed_version_last_confirmed": "1.0.5",
+      "zip": "forja-mineira-guia-subclasses-v1.0.5-CANDIDATA-R21.zip",
+      "sha256": "4d303ae8c33f0027acbc79af7363176c7b011c49cfb42f6161ca37e8be9445fb",
+      "files": 29,
+      "drive_url": "https://drive.google.com/file/d/1sJMDgigJ9Fa0k5vHWyX3O8EGoDf28xnA/view",
+      "rollback": "forja-mineira-guia-subclasses-v1.0.4-CANDIDATA.zip",
+      "rollback_sha256": "92cfe6c3df13b46ccc80bbcc4a5ed7de30e7001e58d66682faadf9b22167e8d6",
+      "rollback_files": 29,
+      "rollback_url": "https://drive.google.com/file/d/1M2iouTqMtormWQOk7TqSG2hVrjPwwQBW/view",
+      "rollback_type": "pacote de referencia implantado anteriormente (nao snapshot novo do servidor)"
+    },
+    {
+      "component": "Clusters",
+      "installed_version_last_confirmed": "1.0.8-CANDIDATA",
+      "zip": "forja-mineira-clusters-v1.0.8-CANDIDATA-Subclasses.zip",
+      "sha256": "f67ad309d8ec4b616cd86d3e17aa523ea75ed50a9bcb2590da5391bfecd9cead",
+      "files": 20,
+      "drive_url": "https://drive.google.com/file/d/1Kp7vksYOQsZg6y0RMbG5sW8S1xmOeE9S/view",
+      "rollback": "forja-mineira-clusters-v1.0.7-CANDIDATA-Talentos-Duncan.zip",
+      "rollback_sha256": "c6d756e6ac95e1e13db80c04637fc1b8b46b3be2c81f0efba95ebf5b2cf384dd",
+      "rollback_files": 19,
+      "rollback_url": "https://drive.google.com/file/d/1-A170t47J5P09IE6p2uGgCkgkelI60Dh/view",
+      "rollback_type": "pacote de referencia implantado anteriormente (nao snapshot novo do servidor)"
+    },
+    {
+      "component": "Hub",
+      "installed_version_last_confirmed": "1.2.7 R1",
+      "zip": "forja-mineira-guias-v1.2.7-CANDIDATA-R1-NAO-PUBLICAR.zip",
+      "sha256": "1fdde514304dab16cd88ced58381c1725f8e5d3dd81293243c02efda79d9bbb1",
+      "files": 34,
+      "drive_url": "https://drive.google.com/file/d/1Y4SnCU-nOtfQ_a-5wcI4RrSI7P87dSe-/view",
+      "rollback": "BACKUP-INTEGRAL-forja-mineira-guias-v1.2.6-20261129.zip",
+      "rollback_sha256": "291d0c8d7623bf78b737977a24525a130e31de1257b6383765494692190e8827",
+      "rollback_files": 30,
+      "rollback_url": "https://drive.google.com/file/d/19YEzU2du3uPZMjqrx51xc8z6ryHFkepi/view",
+      "rollback_type": "snapshot integral Hostinger"
+    }
+  ],
+  "main_before": "b6d6e5c0111dd6e7544940ecd42b94c85098b43e",
+  "scope_notes": [
+    "versoes ativas confirmadas nas etapas SUB-03/SUB-04/HUB-08; sem nova leitura administrativa nesta etapa",
+    "GitHub clusters 1.0.7 identico ao rollback, Subclasses ausente, Hub ja exato",
+    "QA UX SEO Base: nao reexecutados; consultar liberacoes dos responsaveis",
+    "nenhum plugin reinstalado, nenhuma pagina alterada"
+  ]
+}
