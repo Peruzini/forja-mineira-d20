@@ -59,16 +59,23 @@ jobs:
             docker exec arq-wp cp -a "/repo/plugins/$plugin" /var/www/html/wp-content/plugins/
             docker exec arq-wp chown -R www-data:www-data "/var/www/html/wp-content/plugins/$plugin"
           done
+          # Register only editorial identity fixtures for plugins not under integration test.
+          docker exec arq-wp mkdir -p /var/www/html/wp-content/mu-plugins
+          docker exec arq-wp cp /repo/tests/arq-01b3b/fixture-shortcodes.php /var/www/html/wp-content/mu-plugins/arq-fixture-shortcodes.php
           wp plugin activate forja-mineira-builds forja-mineira-clusters forja-mineira-guias
           wp plugin list --status=active --format=table
           export ARQ_GUIAS_VERSION=1.2.7
-          wp eval-file /repo/tests/arq-01b3b/integration.php
-          curl -fsSL 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-127.html"
-          grep -q 'data-fmg-guides-hub' "${RUNNER_TEMP}/hub-127.html"
-          grep -q 'guides-hub.js?ver=1.2.7' "${RUNNER_TEMP}/hub-127.html"
-          curl -fsS 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7' -o "${RUNNER_TEMP}/hub-127.js"
-          cmp "${RUNNER_TEMP}/hub-127.js" plugins/forja-mineira-guias/assets/js/guides-hub.js
-          echo 'PASS: HTTP Hub and exact candidate JavaScript'
+          candidate_status=0
+          wp eval-file /repo/tests/arq-01b3b/integration.php || candidate_status=$?
+          if [ "$candidate_status" -eq 0 ]; then
+          curl -fsSL 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-127.html" || candidate_status=$?
+          grep -q 'data-fmg-guides-hub' "${RUNNER_TEMP}/hub-127.html" || candidate_status=$?
+          grep -q 'guides-hub.js?ver=1.2.7' "${RUNNER_TEMP}/hub-127.html" || candidate_status=$?
+          curl -fsS 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7' -o "${RUNNER_TEMP}/hub-127.js" || candidate_status=$?
+          cmp "${RUNNER_TEMP}/hub-127.js" plugins/forja-mineira-guias/assets/js/guides-hub.js || candidate_status=$?
+          if [ "$candidate_status" -eq 0 ]; then echo 'PASS: HTTP Hub and exact candidate JavaScript'; fi
+          fi
+          echo "Candidate status: $candidate_status; attempting rollback even after a candidate failure."
           wp plugin deactivate forja-mineira-guias
           docker exec arq-wp rm -rf /var/www/html/wp-content/plugins/forja-mineira-guias
           docker exec arq-wp cp -a /repo/.arq-baseline/plugins/forja-mineira-guias /var/www/html/wp-content/plugins/
@@ -83,6 +90,7 @@ jobs:
           curl -fsS 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.6' -o "${RUNNER_TEMP}/hub-126.js"
           cmp "${RUNNER_TEMP}/hub-126.js" .arq-baseline/plugins/forja-mineira-guias/assets/js/guides-hub.js
           echo 'PASS: rollback restored exact 1.2.6 source and HTTP Hub; no production touched'
+          test "$candidate_status" -eq 0
       - name: Remove disposable containers
         if: always()
         run: |
