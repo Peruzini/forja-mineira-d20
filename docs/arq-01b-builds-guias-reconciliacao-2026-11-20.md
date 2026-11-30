@@ -1,6 +1,6 @@
 # ARQ-01B — Reconciliação de Builds e Guias (2026-11-20)
 
-**Atualização prevalente — ARQ-01B.4 (29/11/2026 BRT):** Guias 1.2.7 R1 (HUB-08) é a referência de produção documentada e está sincronizada na `main`. PRs #50 e #51 encerrados sem merge por superação. Builds 2.3.33 está alinhado em versão; paridade integral de seus arquivos permanece pendente. Ver seção 7 para o inventário vigente; as seções 1–6 preservam o histórico.
+**Atualização prevalente — ARQ-01B.5 (30/11/2026 BRT):** os ZIPs de publicação Builds 2.3.33 (FORJA-DUNCAN-08) e Guias 1.2.7 R1 (HUB-08) foram recuperados do Drive e conferidos integralmente com a `main`: **132/132 e 34/34 arquivos**, respectivamente. Sincronização de código resolvida; paridade integral com o diretório ativo do WordPress permanece não demonstrada. PRs #50/#51 encerrados sem merge. Ver seção 8; seções anteriores são histórico.
 
 **Estado:** inventário e auditoria de candidatos concluídos; **HOLD para sincronização de código**, até comparação com a árvore realmente instalada no WordPress.  
 **Modo:** somente leitura das fontes; este PR altera exclusivamente a documentação. Não instalar ZIP, não alterar URLs, não efetuar merge/deploy, não habilitar `FMB_DOOM_REVIEW_MODE`.
@@ -166,3 +166,40 @@ Branches `fix/arq-01b3a-guias-127-20261129` e `sync/wp-prod-guias-126-20261129` 
 - Builds: obter backup ou manifesto íntegro dos arquivos instalados 2.3.33 e comparar com main; não reabrir Dr. Doom. O release DOOM-PROD-01 2.3.32 é histórico, não o pacote atual 2.3.33.
 - O WPVibe estava sem cota na ARQ-01B.3B; nenhum reset utilizado nesta etapa e nenhuma nova leitura autenticada. Não confundir a documentação de produção HUB-08 com uma leitura administrativa atual.
 - ARQ-01B.4 concluída quanto ao encerramento e inventário documental. ARQ-01B global mantém ressalva de paridade integral; manter gate antes de novos PRs de sincronização de código. Próxima ação: ARQ-01B.5 — reconciliar evidências residuais, prioritariamente Builds 2.3.33, sem reinstalar plugins.
+
+## 8. ARQ-01B.5 — Reconciliação residual (30/11/2026 BRT)
+
+**Resultado: PASS para paridade ZIP de publicação × GitHub; HOLD para paridade integral da instalação WordPress.** Não há justificativa para nova sincronização ou reinstalação destes dois plugins.
+
+### Método e evidência reexecutada nesta rodada
+- Revisão GitHub main `e148f5a1d3c82c65de7c13277e07fe98f8377846`, árvore recursiva completa, não truncada.
+- Arquivos ZIP baixados do Drive e lidos localmente: SHA-256 de cada pacote, CRC de todas as entradas, contagem de arquivos e SHA-1 de blob Git de cada arquivo (prefixo blob + comprimento + NUL + bytes originais). Ordenação lexicográfica de caminhos relativos e serialização UTF-8 de linhas caminho + TAB + blob SHA-1 + LF; SHA-256 do manifesto resultante comparado com a árvore remota. Mesma contagem e mesmo hash de manifesto demonstram correspondência integral de caminhos e conteúdo para ambos os pacotes.
+- Não usar contagens históricas de comparação de candidatos antigos como prova da instalação atual.
+
+| Componente | Pacote publicado, SHA-256 validado | Arquivos ZIP × main | SHA-256 do manifesto de blobs (ZIP = main) |
+|---|---|---:|---|
+| Builds 2.3.33 | `f098aee73a1c6e8ae2385202eb69bdc8cfde5536318261c9764786e8315d492a` | **132/132** | `0aca935e58d817de350e1d783d5bc471f3a7a9cf1a332e101eba502e37b4198b` |
+| Guias 1.2.7 R1 | `1fdde514304dab16cd88ced58381c1725f8e5d3dd81293243c02efda79d9bbb1` | **34/34** | `373fdc8041745aa25c7aa29aa3807b38b6011440c774aa5d13502b582a5f2794` |
+
+### Builds: fonte recuperada, sem reconstrução
+- [ZIP 2.3.33 utilizado no FORJA-DUNCAN-08](https://drive.google.com/file/d/169xVCTwdJwgEkBTk2Sdt_Rhdo5O6GZ6N/view), 11.513.609 bytes, CRC PASS. Nome histórico CANDIDATA preservado; publicação documentada em `docs/releases/FORJA-DUNCAN-08/release-manifest.json`.
+- 132 arquivos: 41 PHP, 36 JSON, 5 CSS, 3 JS, 2 TXT, 2 MD, 42 WebP, 1 PNG.
+- Release documenta 21/21 casos browser, 32/32 navegação, 11/11 SEO público; relatório 08C registra Hub/Duncan/Doom/Voldemort HTTP 200. A leitura autenticada de 29/11 identificou 2.3.33 ativa. Amostra prévia de 27/29 hashes WordPress = GitHub; 2 mascarados, 87/87 caminhos de fonte. Estes números são evidência anterior, não nova leitura.
+- O README FORJA-DUNCAN-08 informa expressamente ausência de backup integral novo do servidor, por decisão do responsável. A pasta de release contém pacote de instalação e rollback 2.3.32, não snapshot da pasta instalada 2.3.33. Não declarar 132/132 WordPress com base no pacote de instalação.
+- Dr. Doom resolvido; não reabrir desenvolvimento. Fonte de recuperação atual: ZIP 2.3.33 acima; rollback histórico [2.3.32 DOOM-PROD-01](https://drive.google.com/file/d/1lKrBvbBZcybBBs9TfFX7m18t2cx4-GCi/view). Nenhum rollback executado.
+
+### Guias: três PHP ainda não comprovados no diretório ativo
+O HUB-08 documenta 31/31 arquivos não PHP iguais via HTTP e 135/135 testes Chromium. O pacote R1 e main são integralmente iguais. Hashes SHA-256 esperados dos PHP (calculados dos bytes do ZIP agora, não da instalação):
+| Caminho relativo | SHA-256 esperado |
+|---|---|
+| forja-mineira-guias.php | `1c2dd1a8a168d880aaef907ea8ed2d5651e3c6ccf25be008115c7fdeeebe9c6d` |
+| templates/guide-warlock-items.php | `99e8b01ae5a531436414395d875388ed38fbb52ac563311993d8ddce94e7c11c` |
+| templates/guides-hub.php | `f3951cf6af2cffed6e1b814662d168e48cdc1ccf3672d52cc0c04b877af9e8b0` |
+
+O backup integral 1.2.6 do hPanel permanece referência histórica. Não confundir PHP da versão anterior com R1. Não abrir URLs PHP para tentar obter código-fonte: utilizar apenas leitura administrativa autorizada ou export de arquivos da hospedagem.
+
+### Gate residual objetivo
+- WPVibe retornou 121/100, 0 disponíveis, dois resets preservados. Não foi realizada nova leitura de arquivos do WordPress nem consumido reset. Ferramentas da ponte diagnóstica disponível não expõem leitura de arquivos.
+- Sem novo snapshot integral localizado nas pastas de publicação/biblioteca consultadas. Obter, via hPanel Gerenciador de arquivos, export ZIP dos dois diretórios `wp-content/plugins/forja-mineira-builds` e `wp-content/plugins/forja-mineira-guias`, ou manifesto SHA-256 computado diretamente na hospedagem por acesso autorizado. Somente leitura; não reinstalar nem publicar. Comparar caminhos/hashes e arquivos extras/ausentes. Não precisa de banco, credenciais de terceiros ou backup completo do site.
+- Reconciliar quaisquer divergências reais antes de considerar paridade integral PASS. Teste integrado staging e rollback WordPress real também permanecem não executados, separadamente da auditoria de arquivos.
+- ARQ-01B.5: **PASS de sincronização dos 166 arquivos de release; HOLD da prova de paridade integral da instalação.** Nenhum PR de código, merge, deploy ou alteração WordPress/main nesta rodada. PR #14 segue documental Draft.
