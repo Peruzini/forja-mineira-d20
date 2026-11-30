@@ -22,7 +22,15 @@ function arq_page( $id, $slug, $content, $status = 'publish', $date = '2026-01-0
 }
 function arq_cards( $expected, $label ) {
     $html = do_shortcode( '[forja_guias_hub]' );
-    arq_check( $label . ' (' . $expected . ' cards)', substr_count( $html, 'class="fmg-guides-hub__guide-card"' ) === $expected );
+    $count = substr_count( $html, 'class="fmg-guides-hub__guide-card"' );
+    if ( $count !== $expected ) {
+        foreach ( array(318 => 'forja_guia_talentos_bruxo_2024', 334 => 'forja_itens_conjuradores_2024') as $id => $shortcode ) {
+            $p = get_post($id); $u = get_permalink($id);
+            WP_CLI::log('DIAG id=' . $id . ' status=' . ($p ? $p->post_status : 'missing') . ' type=' . ($p ? $p->post_type : 'missing') . ' shortcode=' . (int) ($p && has_shortcode($p->post_content, $shortcode)) . ' permalink=' . $u . ' validated=' . var_export(wp_http_validate_url($u),true) . ' canonical=' . get_post_meta($id, 'rank_math_canonical_url', true));
+        }
+        WP_CLI::log('DIAG actual cards=' . $count . ' expected=' . $expected . ' home=' . get_option('home') . ' siteurl=' . get_option('siteurl'));
+    }
+    arq_check( $label . ' (' . $expected . ' cards)', $count === $expected );
     arq_check( 'featured Invocations unchanged', strpos( $html, 'id="fmg-featured-title">Melhores Invocações Místicas para Bruxo' ) !== false );
     return $html;
 }
@@ -47,9 +55,11 @@ arq_page( 334, 'itens-conjuradores', '[forja_itens_conjuradores_2024]', 'draft',
 delete_post_meta(318, 'rank_math_canonical_url');
 delete_post_meta(334, 'rank_math_canonical_url');
 arq_cards(3, 'both draft');
-wp_update_post(array('ID'=>334, 'post_status'=>'publish'));
+$pub = wp_update_post(array('ID'=>334, 'post_status'=>'publish', 'post_date'=>'2026-01-15 12:00:00','post_date_gmt'=>'2026-01-15 12:00:00','edit_date'=>true), true);
+arq_check('conjurers transition stored', !is_wp_error($pub) && get_post_status(334)==='publish');
 arq_cards(4, 'conjurers published');
-wp_update_post(array('ID'=>318, 'post_status'=>'publish'));
+$pub = wp_update_post(array('ID'=>318, 'post_status'=>'publish','post_date'=>'2026-02-01 12:00:00','post_date_gmt'=>'2026-02-01 12:00:00','edit_date'=>true), true);
+arq_check('feats transition stored', !is_wp_error($pub) && get_post_status(318)==='publish');
 $html = arq_cards(5, 'both published');
 arq_check('actual feats permalink', strpos($html, esc_url(get_permalink(318))) !== false);
 arq_check('actual conjurers permalink', strpos($html, esc_url(get_permalink(334))) !== false);
