@@ -1,0 +1,15 @@
+{
+  "release": "1.2.6-CANDIDATA",
+  "baseline": "v1.2.5 instalada no WordPress em 13/11/2026; fonte local candidata v1.2.5 auditada em 13/10/2026",
+  "new_approved_art": {
+    "file": "guia-talentos-bruxo-hero-rhazek-aprovada.webp",
+    "drive_id": "1RrSauUx34szaqQ1ymxmnrg1Hk1FsK2Dg",
+    "sha256": "f360ed47154a5d253df2a4b1b08ef023543809d891853b3ae7766b0bbb85cc22",
+    "size_bytes": 595088
+  },
+  "modified_relative_to_v125": [
+    "forja-mineira-guias.php",
+    "README.txt"
+  ],
+  "other_files_sha256_baseline_preserved": true
+}

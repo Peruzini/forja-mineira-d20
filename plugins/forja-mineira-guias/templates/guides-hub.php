@@ -156,7 +156,7 @@ $guide_count = count( $hub_guides );
         <p>Explore os guias publicados e leve mais conhecimento para as suas aventuras.</p>
       </header>
 
-      <div class="fmg-guides-hub__guide-grid" id="guideGrid">
+      <div class="fmg-guides-hub__guide-grid<?php echo $guide_count >= 4 ? ' has-four-guides' : ''; ?>" id="guideGrid">
         <?php foreach ( $hub_guides as $guide ) : ?>
           <a style="text-decoration:none!important;text-decoration-line:none!important;text-decoration-color:transparent!important;"
             class="fmg-guides-hub__guide-card"
@@ -186,8 +186,8 @@ $guide_count = count( $hub_guides );
 
               <div class="fmg-guides-hub__guide-meta" aria-label="Informações do guia">
                 <span>
-                  <img src="<?php echo esc_url( $hub_assets['warlock'] ); ?>" alt="" aria-hidden="true">
-                  <span>Bruxo</span>
+                  <img src="<?php echo esc_url( isset( $guide['class_icon'] ) ? $guide['class_icon'] : $hub_assets['warlock'] ); ?>" alt="" aria-hidden="true">
+                  <span><?php echo esc_html( isset( $guide['class_label'] ) ? $guide['class_label'] : 'Bruxo' ); ?></span>
                 </span>
                 <span>
                   <img src="<?php echo esc_url( $guide['meta_icon'] ); ?>" alt="" aria-hidden="true">
@@ -196,7 +196,7 @@ $guide_count = count( $hub_guides );
               </div>
 
               <span class="fmg-guides-hub__guide-cta">
-                Ler guia <span aria-hidden="true">→</span>
+                <?php echo esc_html( isset( $guide['cta'] ) ? $guide['cta'] : 'Ler guia' ); ?> <span aria-hidden="true">→</span>
               </span>
             </div>
           </a>

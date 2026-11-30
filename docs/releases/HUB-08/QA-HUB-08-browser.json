@@ -1,0 +1,912 @@
+[
+  {
+    "w": 1440,
+    "initial": {
+      "cards": [
+        {
+          "title": "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "category": "Itens",
+          "klass": "Conjuradores",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Mobilidade Recursos Exploração Suporte",
+          "href": []
+        },
+        {
+          "title": "Melhores Talentos para Bruxo D&D 5e 2024",
+          "category": "Talentos",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Suporte Utilidade Gish Concentração",
+          "href": []
+        },
+        {
+          "title": "Melhores Magias para Bruxo",
+          "category": "Magias",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Utilidade Exploração Social",
+          "href": []
+        },
+        {
+          "title": "Melhores Invocações Místicas para Bruxo",
+          "category": "Invocações",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Suporte Utilidade Gish",
+          "href": []
+        },
+        {
+          "title": "Melhores Itens para Bruxo nos Níveis 1–5",
+          "category": "Itens",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Gish",
+          "href": []
+        }
+      ],
+      "visible": 5,
+      "scroll": 1440,
+      "images": 0,
+      "grid": "627px 627px",
+      "js": [
+        "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+      ],
+      "draft": 0
+    },
+    "checks": [
+      {
+        "name": "HTTP",
+        "pass": true,
+        "detail": 200
+      },
+      {
+        "name": "five cards",
+        "pass": true,
+        "detail": [
+          "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "Melhores Talentos para Bruxo D&D 5e 2024",
+          "Melhores Magias para Bruxo",
+          "Melhores Invocações Místicas para Bruxo",
+          "Melhores Itens para Bruxo nos Níveis 1–5"
+        ]
+      },
+      {
+        "name": "no draft link",
+        "pass": true
+      },
+      {
+        "name": "version JS",
+        "pass": true,
+        "detail": [
+          "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+        ]
+      },
+      {
+        "name": "no overflow",
+        "pass": true,
+        "detail": 1440
+      },
+      {
+        "name": "images",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "name": "search invocacoes",
+        "pass": true
+      },
+      {
+        "name": "reset search",
+        "pass": true
+      },
+      {
+        "name": "empty state",
+        "pass": true
+      },
+      {
+        "name": "empty reset",
+        "pass": true
+      },
+      {
+        "name": "literal text chip",
+        "pass": true
+      },
+      {
+        "name": "chip remove",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Invocações",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Itens",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Magias",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Talentos",
+        "pass": true
+      },
+      {
+        "name": "filterClass Bruxo (Warlock)",
+        "pass": true
+      },
+      {
+        "name": "filterClass Conjuradores",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 1-5",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 6-10",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 11-16",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 17-20",
+        "pass": true
+      },
+      {
+        "name": "advanced open",
+        "pass": true
+      },
+      {
+        "name": "style filter",
+        "pass": true
+      },
+      {
+        "name": "style reset",
+        "pass": true
+      },
+      {
+        "name": "no JS errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "final five",
+        "pass": true
+      }
+    ],
+    "pass": 27,
+    "total": 27,
+    "fail": []
+  },
+  {
+    "w": 1024,
+    "initial": {
+      "cards": [
+        {
+          "title": "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "category": "Itens",
+          "klass": "Conjuradores",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Mobilidade Recursos Exploração Suporte",
+          "href": []
+        },
+        {
+          "title": "Melhores Talentos para Bruxo D&D 5e 2024",
+          "category": "Talentos",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Suporte Utilidade Gish Concentração",
+          "href": []
+        },
+        {
+          "title": "Melhores Magias para Bruxo",
+          "category": "Magias",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Utilidade Exploração Social",
+          "href": []
+        },
+        {
+          "title": "Melhores Invocações Místicas para Bruxo",
+          "category": "Invocações",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Suporte Utilidade Gish",
+          "href": []
+        },
+        {
+          "title": "Melhores Itens para Bruxo nos Níveis 1–5",
+          "category": "Itens",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Gish",
+          "href": []
+        }
+      ],
+      "visible": 5,
+      "scroll": 1024,
+      "images": 0,
+      "grid": "449px 449px",
+      "js": [
+        "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+      ],
+      "draft": 0
+    },
+    "checks": [
+      {
+        "name": "HTTP",
+        "pass": true,
+        "detail": 200
+      },
+      {
+        "name": "five cards",
+        "pass": true,
+        "detail": [
+          "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "Melhores Talentos para Bruxo D&D 5e 2024",
+          "Melhores Magias para Bruxo",
+          "Melhores Invocações Místicas para Bruxo",
+          "Melhores Itens para Bruxo nos Níveis 1–5"
+        ]
+      },
+      {
+        "name": "no draft link",
+        "pass": true
+      },
+      {
+        "name": "version JS",
+        "pass": true,
+        "detail": [
+          "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+        ]
+      },
+      {
+        "name": "no overflow",
+        "pass": true,
+        "detail": 1024
+      },
+      {
+        "name": "images",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "name": "search invocacoes",
+        "pass": true
+      },
+      {
+        "name": "reset search",
+        "pass": true
+      },
+      {
+        "name": "empty state",
+        "pass": true
+      },
+      {
+        "name": "empty reset",
+        "pass": true
+      },
+      {
+        "name": "literal text chip",
+        "pass": true
+      },
+      {
+        "name": "chip remove",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Invocações",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Itens",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Magias",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Talentos",
+        "pass": true
+      },
+      {
+        "name": "filterClass Bruxo (Warlock)",
+        "pass": true
+      },
+      {
+        "name": "filterClass Conjuradores",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 1-5",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 6-10",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 11-16",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 17-20",
+        "pass": true
+      },
+      {
+        "name": "advanced open",
+        "pass": true
+      },
+      {
+        "name": "style filter",
+        "pass": true
+      },
+      {
+        "name": "style reset",
+        "pass": true
+      },
+      {
+        "name": "no JS errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "final five",
+        "pass": true
+      }
+    ],
+    "pass": 27,
+    "total": 27,
+    "fail": []
+  },
+  {
+    "w": 768,
+    "initial": {
+      "cards": [
+        {
+          "title": "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "category": "Itens",
+          "klass": "Conjuradores",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Mobilidade Recursos Exploração Suporte",
+          "href": []
+        },
+        {
+          "title": "Melhores Talentos para Bruxo D&D 5e 2024",
+          "category": "Talentos",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Suporte Utilidade Gish Concentração",
+          "href": []
+        },
+        {
+          "title": "Melhores Magias para Bruxo",
+          "category": "Magias",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Utilidade Exploração Social",
+          "href": []
+        },
+        {
+          "title": "Melhores Invocações Místicas para Bruxo",
+          "category": "Invocações",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Suporte Utilidade Gish",
+          "href": []
+        },
+        {
+          "title": "Melhores Itens para Bruxo nos Níveis 1–5",
+          "category": "Itens",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Gish",
+          "href": []
+        }
+      ],
+      "visible": 5,
+      "scroll": 768,
+      "images": 0,
+      "grid": "662px",
+      "js": [
+        "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+      ],
+      "draft": 0
+    },
+    "checks": [
+      {
+        "name": "HTTP",
+        "pass": true,
+        "detail": 200
+      },
+      {
+        "name": "five cards",
+        "pass": true,
+        "detail": [
+          "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "Melhores Talentos para Bruxo D&D 5e 2024",
+          "Melhores Magias para Bruxo",
+          "Melhores Invocações Místicas para Bruxo",
+          "Melhores Itens para Bruxo nos Níveis 1–5"
+        ]
+      },
+      {
+        "name": "no draft link",
+        "pass": true
+      },
+      {
+        "name": "version JS",
+        "pass": true,
+        "detail": [
+          "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+        ]
+      },
+      {
+        "name": "no overflow",
+        "pass": true,
+        "detail": 768
+      },
+      {
+        "name": "images",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "name": "search invocacoes",
+        "pass": true
+      },
+      {
+        "name": "reset search",
+        "pass": true
+      },
+      {
+        "name": "empty state",
+        "pass": true
+      },
+      {
+        "name": "empty reset",
+        "pass": true
+      },
+      {
+        "name": "literal text chip",
+        "pass": true
+      },
+      {
+        "name": "chip remove",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Invocações",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Itens",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Magias",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Talentos",
+        "pass": true
+      },
+      {
+        "name": "filterClass Bruxo (Warlock)",
+        "pass": true
+      },
+      {
+        "name": "filterClass Conjuradores",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 1-5",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 6-10",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 11-16",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 17-20",
+        "pass": true
+      },
+      {
+        "name": "advanced open",
+        "pass": true
+      },
+      {
+        "name": "style filter",
+        "pass": true
+      },
+      {
+        "name": "style reset",
+        "pass": true
+      },
+      {
+        "name": "no JS errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "final five",
+        "pass": true
+      }
+    ],
+    "pass": 27,
+    "total": 27,
+    "fail": []
+  },
+  {
+    "w": 390,
+    "initial": {
+      "cards": [
+        {
+          "title": "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "category": "Itens",
+          "klass": "Conjuradores",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Mobilidade Recursos Exploração Suporte",
+          "href": []
+        },
+        {
+          "title": "Melhores Talentos para Bruxo D&D 5e 2024",
+          "category": "Talentos",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Suporte Utilidade Gish Concentração",
+          "href": []
+        },
+        {
+          "title": "Melhores Magias para Bruxo",
+          "category": "Magias",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Utilidade Exploração Social",
+          "href": []
+        },
+        {
+          "title": "Melhores Invocações Místicas para Bruxo",
+          "category": "Invocações",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Suporte Utilidade Gish",
+          "href": []
+        },
+        {
+          "title": "Melhores Itens para Bruxo nos Níveis 1–5",
+          "category": "Itens",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Gish",
+          "href": []
+        }
+      ],
+      "visible": 5,
+      "scroll": 390,
+      "images": 0,
+      "grid": "328px",
+      "js": [
+        "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+      ],
+      "draft": 0
+    },
+    "checks": [
+      {
+        "name": "HTTP",
+        "pass": true,
+        "detail": 200
+      },
+      {
+        "name": "five cards",
+        "pass": true,
+        "detail": [
+          "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "Melhores Talentos para Bruxo D&D 5e 2024",
+          "Melhores Magias para Bruxo",
+          "Melhores Invocações Místicas para Bruxo",
+          "Melhores Itens para Bruxo nos Níveis 1–5"
+        ]
+      },
+      {
+        "name": "no draft link",
+        "pass": true
+      },
+      {
+        "name": "version JS",
+        "pass": true,
+        "detail": [
+          "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+        ]
+      },
+      {
+        "name": "no overflow",
+        "pass": true,
+        "detail": 390
+      },
+      {
+        "name": "images",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "name": "search invocacoes",
+        "pass": true
+      },
+      {
+        "name": "reset search",
+        "pass": true
+      },
+      {
+        "name": "empty state",
+        "pass": true
+      },
+      {
+        "name": "empty reset",
+        "pass": true
+      },
+      {
+        "name": "literal text chip",
+        "pass": true
+      },
+      {
+        "name": "chip remove",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Invocações",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Itens",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Magias",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Talentos",
+        "pass": true
+      },
+      {
+        "name": "filterClass Bruxo (Warlock)",
+        "pass": true
+      },
+      {
+        "name": "filterClass Conjuradores",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 1-5",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 6-10",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 11-16",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 17-20",
+        "pass": true
+      },
+      {
+        "name": "advanced open",
+        "pass": true
+      },
+      {
+        "name": "style filter",
+        "pass": true
+      },
+      {
+        "name": "style reset",
+        "pass": true
+      },
+      {
+        "name": "no JS errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "final five",
+        "pass": true
+      }
+    ],
+    "pass": 27,
+    "total": 27,
+    "fail": []
+  },
+  {
+    "w": 360,
+    "initial": {
+      "cards": [
+        {
+          "title": "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "category": "Itens",
+          "klass": "Conjuradores",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Mobilidade Recursos Exploração Suporte",
+          "href": []
+        },
+        {
+          "title": "Melhores Talentos para Bruxo D&D 5e 2024",
+          "category": "Talentos",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Suporte Utilidade Gish Concentração",
+          "href": []
+        },
+        {
+          "title": "Melhores Magias para Bruxo",
+          "category": "Magias",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Defesa Utilidade Exploração Social",
+          "href": []
+        },
+        {
+          "title": "Melhores Invocações Místicas para Bruxo",
+          "category": "Invocações",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5 6-10 11-16 17-20",
+          "styles": "Dano Controle Suporte Utilidade Gish",
+          "href": []
+        },
+        {
+          "title": "Melhores Itens para Bruxo nos Níveis 1–5",
+          "category": "Itens",
+          "klass": "Bruxo (Warlock)",
+          "levels": "1-5",
+          "styles": "Defesa Utilidade Gish",
+          "href": []
+        }
+      ],
+      "visible": 5,
+      "scroll": 360,
+      "images": 0,
+      "grid": "298px",
+      "js": [
+        "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+      ],
+      "draft": 0
+    },
+    "checks": [
+      {
+        "name": "HTTP",
+        "pass": true,
+        "detail": 200
+      },
+      {
+        "name": "five cards",
+        "pass": true,
+        "detail": [
+          "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+          "Melhores Talentos para Bruxo D&D 5e 2024",
+          "Melhores Magias para Bruxo",
+          "Melhores Invocações Místicas para Bruxo",
+          "Melhores Itens para Bruxo nos Níveis 1–5"
+        ]
+      },
+      {
+        "name": "no draft link",
+        "pass": true
+      },
+      {
+        "name": "version JS",
+        "pass": true,
+        "detail": [
+          "https://forjamineirad20.com.br/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.7"
+        ]
+      },
+      {
+        "name": "no overflow",
+        "pass": true,
+        "detail": 360
+      },
+      {
+        "name": "images",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "name": "search invocacoes",
+        "pass": true
+      },
+      {
+        "name": "reset search",
+        "pass": true
+      },
+      {
+        "name": "empty state",
+        "pass": true
+      },
+      {
+        "name": "empty reset",
+        "pass": true
+      },
+      {
+        "name": "literal text chip",
+        "pass": true
+      },
+      {
+        "name": "chip remove",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Invocações",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Itens",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Magias",
+        "pass": true
+      },
+      {
+        "name": "filterCategory Talentos",
+        "pass": true
+      },
+      {
+        "name": "filterClass Bruxo (Warlock)",
+        "pass": true
+      },
+      {
+        "name": "filterClass Conjuradores",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 1-5",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 6-10",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 11-16",
+        "pass": true
+      },
+      {
+        "name": "filterLevel 17-20",
+        "pass": true
+      },
+      {
+        "name": "advanced open",
+        "pass": true
+      },
+      {
+        "name": "style filter",
+        "pass": true
+      },
+      {
+        "name": "style reset",
+        "pass": true
+      },
+      {
+        "name": "no JS errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "final five",
+        "pass": true
+      }
+    ],
+    "pass": 27,
+    "total": 27,
+    "fail": []
+  }
+]
