@@ -1,5 +1,7 @@
 # ARQ-01B — Reconciliação de Builds e Guias (2026-11-20)
 
+**Atualização prevalente — ARQ-01B.4 (29/11/2026 BRT):** Guias 1.2.7 R1 (HUB-08) é a referência de produção documentada e está sincronizada na `main`. PRs #50 e #51 encerrados sem merge por superação. Builds 2.3.33 está alinhado em versão; paridade integral de seus arquivos permanece pendente. Ver seção 7 para o inventário vigente; as seções 1–6 preservam o histórico.
+
 **Estado:** inventário e auditoria de candidatos concluídos; **HOLD para sincronização de código**, até comparação com a árvore realmente instalada no WordPress.  
 **Modo:** somente leitura das fontes; este PR altera exclusivamente a documentação. Não instalar ZIP, não alterar URLs, não efetuar merge/deploy, não habilitar `FMB_DOOM_REVIEW_MODE`.
 
@@ -129,3 +131,38 @@ GitHub `main` lista **132 arquivos totais** no plugin Builds, incluindo 87 fonte
 - **Guias:** paridade do **código de funcionamento** instalado contra candidato 1.2.6 demonstrada em 8/8 arquivos; faltam os 2 manifestos mascarados, imagens e documentação. A `main` permanece em 1.2.4; **não criar PR de código 1.2.6 antes de comprovar pacote integral da instalação**.
 - **WPVibe:** nesta retomada, a conta saiu de 13/100 para aproximadamente 99/100 chamadas; **nenhum reset reservado foi consumido** (saldo de 2). Não forçar novas leituras enquanto a cota estiver esgotando.
 - **Próximo gate:** obter um export/backup confiável dos diretórios instalados ou relatório de hashes calculado diretamente na hospedagem, incluindo binários e arquivos não permitidos no WPVibe; confrontar com `main` e ZIPs. Somente depois encerrar ARQ-01B e discutir PRs de código faltantes, sem publicar ou fazer merge automático.
+
+## 7. ARQ-01B.4 — Consolidação arquitetural e encerramento controlado (29/11/2026 BRT)
+
+Esta seção prevalece sobre diagnósticos históricos de versão ou ações das seções anteriores. A atualização HUB-08 realizada em outra frente já incorporou a correção textual e a expansão condicional de Subclasses. Não promover novamente os candidatos antigos.
+
+### Inventário vigente
+
+| Componente | WordPress: evidência disponível | GitHub main (revisão e148f5a1d3c82c65de7c13277e07fe98f8377846) | Estado |
+|---|---|---|---|
+| Builds | 2.3.33, última leitura autenticada de 29/11 | 2.3.33, 132 arquivos | Versão alinhada, 87/87 caminhos de fonte e 27/29 hashes da amostra confirmados; paridade integral pendente |
+| Guias | 1.2.7 R1, publicação autorizada documentada em HUB-08 | 1.2.7, 34 arquivos | Sincronização do release comprovada contra ZIP; QA público documentado; três PHP instalados não comparados por hash nesta versão |
+
+**Guias — referência vigente e recuperação**
+- Release: [HUB-08](https://github.com/Peruzini/forja-mineira-d20/blob/main/docs/releases/HUB-08/README.md). [ZIP 1.2.7 R1](https://drive.google.com/file/d/1Y4SnCU-nOtfQ_a-5wcI4RrSI7P87dSe-/view), SHA-256 `1fdde514304dab16cd88ced58381c1725f8e5d3dd81293243c02efda79d9bbb1`. O nome histórico CANDIDATA-R1-NAO-PUBLICAR é preservado; a promoção posterior é registrada pelo HUB-08.
+- [Backup integral 1.2.6 do hPanel](https://drive.google.com/file/d/19YEzU2du3uPZMjqrx51xc8z6ryHFkepi/view), SHA-256 `291d0c8d7623bf78b737977a24525a130e31de1257b6383765494692190e8827`, 30/30 arquivos iguais ao ZIP 1.2.6 de referência. Manifesto: `docs/releases/HUB-08/HUB-08-backup-manifest.json`.
+- Evidências da ARQ-01B.3B: 34/34 arquivos do ZIP R1 iguais à main então examinada; recuperação isolada R1 → 1.2.6 → R1 aprovada. Não foi executado rollback WordPress real.
+- HUB-08 documenta 135/135 verificações Chromium, 31/31 arquivos não PHP via HTTP, cinco destinos HTTP 200, canonical do Hub e proteção da página 343 (Subclasses, rascunho naquela verificação). Não afirmar que o sexto card continua oculto sem nova verificação da página, nem publicar por esta auditoria.
+- Shortcodes `[forja_guias_hub]` e `[forja_guia_itens_bruxo_1_5]` preservados; publicação de Subclasses segue fluxo editorial independente.
+
+### Encerramento dos PRs superados
+
+| PR | Head preservado | Resultado confirmado |
+|---|---|---|
+| #51 | `78c2c3ebd5602696c93b0a10ae6250c23289af91` | CLOSED, merged=false; correção isolada superada pela R1 |
+| #50 | `eb4479214d053b94951ae75a54f3a5ecca0d5cf0` | CLOSED, merged=false; snapshot 1.2.6 preservado |
+| #14 | branch documental existente | Mantido Draft, inventário atualizado, sem merge |
+
+Branches `fix/arq-01b3a-guias-127-20261129` e `sync/wp-prod-guias-126-20261129` não excluídas. Comentários de encerramento: #51 `7266527009`, #50 `7266528178`. Nenhuma alteração na main, nos plugins ou no WordPress nesta etapa.
+
+### Gates residuais
+
+- Guias: paridade byte a byte dos três PHP da instalação R1 e teste integrado real de staging/rollback/Rank Math editor/Clusters/Builds não demonstrados. QA público e recuperação de arquivos não substituem esse teste.
+- Builds: obter backup ou manifesto íntegro dos arquivos instalados 2.3.33 e comparar com main; não reabrir Dr. Doom. O release DOOM-PROD-01 2.3.32 é histórico, não o pacote atual 2.3.33.
+- O WPVibe estava sem cota na ARQ-01B.3B; nenhum reset utilizado nesta etapa e nenhuma nova leitura autenticada. Não confundir a documentação de produção HUB-08 com uma leitura administrativa atual.
+- ARQ-01B.4 concluída quanto ao encerramento e inventário documental. ARQ-01B global mantém ressalva de paridade integral; manter gate antes de novos PRs de sincronização de código. Próxima ação: ARQ-01B.5 — reconciliar evidências residuais, prioritariamente Builds 2.3.33, sem reinstalar plugins.
