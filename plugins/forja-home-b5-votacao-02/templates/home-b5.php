@@ -1,9 +1,8 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-$radar_cat = get_category_by_slug( 'noticias-dnd' );
 $latest_posts = get_posts( array(
     'post_type' => 'post', 'post_status' => 'publish',
-    'category' => $radar_cat ? (int) $radar_cat->term_id : -1,
+    'tax_query' => array( array( 'taxonomy' => 'category', 'field' => 'slug', 'terms' => array( 'noticias-dnd', 'noticias-de-warcraft' ), 'operator' => 'IN' ) ),
     'posts_per_page' => 1, 'orderby' => 'date', 'order' => 'DESC',
     'ignore_sticky_posts' => true, 'no_found_rows' => true,
     'suppress_filters' => false,
