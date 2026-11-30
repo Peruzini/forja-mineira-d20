@@ -1,0 +1,165 @@
+{
+  "source": "Hostinger hPanel Gerenciador de arquivos > /domains/forjamineirad20.com.br/public_html/wp-content/plugins/forja-mineira-guias > Baixar como ZIP",
+  "snapshot": {
+    "filename": "BACKUP-INTEGRAL-forja-mineira-guias-v1.2.6-20261129.zip",
+    "sha256": "291d0c8d7623bf78b737977a24525a130e31de1257b6383765494692190e8827",
+    "bytes": 6686515,
+    "entries": [
+      {
+        "path": "forja-mineira-guias/README.txt",
+        "bytes": 9813,
+        "sha256": "b06a1b33d00d6c0000e8ed21ae9b571354d9664869ff1bb581da7ae05e234fe9"
+      },
+      {
+        "path": "forja-mineira-guias/assets/css/guide-warlock-items.css",
+        "bytes": 9744,
+        "sha256": "c97d886e4620f97a593c8db2ef558e630d9a45925fb83ece5ccdccda8d5e49be"
+      },
+      {
+        "path": "forja-mineira-guias/assets/css/guides-hub.css",
+        "bytes": 33843,
+        "sha256": "49f8590636173bb29405194551753c6d93e32e186b91829277d7ab052751430e"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/backgrounds.webp",
+        "bytes": 476168,
+        "sha256": "2435fbddda0fbd9ec276330b24f81ce8b9f573f3734dbb8dbd26f3cf3cf4e717"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/bruxo-warlock.webp",
+        "bytes": 452804,
+        "sha256": "253ffd220b1a1991d7743c6621173c1594d4392b4e6146838ff994c5fd6eda77"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/builds.webp",
+        "bytes": 497256,
+        "sha256": "5906f5599f4209c98736fa8b0b2ba51a79cd8fe5e5eb6061de17d84cc58259db"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/classes.webp",
+        "bytes": 425338,
+        "sha256": "f17bf5fcc6aa870cf2b19159cea9e4abf22234bb5f23c425663490db11b81152"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/dnd-5e-2024.webp",
+        "bytes": 392980,
+        "sha256": "395eb71cfb67d34d435e8283e66e71a963fb69acd9c66aa72ec3ef3dbf681ff6"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/elyra-guia-itens-card-aprovada.webp",
+        "bytes": 426832,
+        "sha256": "fc29a90dc88bc24fbb9f33049bee2638644c0f13f7219d6c8c459f05e331c627"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/elyra-guia-magias-portal-aprovada.webp",
+        "bytes": 394798,
+        "sha256": "1caf2e994fab7513177e9b5f311fe64b706c0cc4eb92a888f50ad2e66ab0fb14"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/feats.webp",
+        "bytes": 384556,
+        "sha256": "51ae8f79e151a26695de73d345182788625ddd162ae3496ebcdab22d31c87062"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/forja-bussola-institucional.webp",
+        "bytes": 406876,
+        "sha256": "3af848425c6de9185945d6304b7b8f6eed31881059cb63160031a6d8a6755cbb"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/guia-itens-bruxo-1-5.webp",
+        "bytes": 196754,
+        "sha256": "a20a5d15d58bdeecc067cd71196cd8218343aaf0b01c0ed7ffc2c1d33a3f51b7"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/guia-itens-conjuradores-hero-vaeros-aprovada.webp",
+        "bytes": 247306,
+        "sha256": "9828453ecc940bd9aed479750ad55e045dda0f60345b75f15e310c27ad715762"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/guia-talentos-bruxo-hero-rhazek-aprovada.webp",
+        "bytes": 595088,
+        "sha256": "f360ed47154a5d253df2a4b1b08ef023543809d891853b3ae7766b0bbb85cc22"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/home-featured-guide-invocacoes.webp",
+        "bytes": 90634,
+        "sha256": "afe812f9cad3f3a8160715ce3d070f40ddbc7084896c6d03265e483eb5ce0b36"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/hub-guias-hero-aprovado.webp",
+        "bytes": 357832,
+        "sha256": "147755ef5d35904f77272633d0042cd0b6ff47a1b67f72b344517d2ddbd0fe00"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/itens.webp",
+        "bytes": 487268,
+        "sha256": "e59aa8d6ff8c078cb31a210c83e5080ee4bb21800f213537624f14c2bc88618a"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/maera-banner-referencia-aprovada.webp",
+        "bytes": 297198,
+        "sha256": "ec6839ec277553cfb46ac4f8aea6dfc6dd0ff2406dd1dfb55d8d802050dada32"
+      },
+      {
+        "path": "forja-mineira-guias/assets/images/spells.webp",
+        "bytes": 509944,
+        "sha256": "68df97664064926d6c0e140ad4de526149835ba4f3560022a795f27e20880bf8"
+      },
+      {
+        "path": "forja-mineira-guias/assets/js/guides-hub.js",
+        "bytes": 11184,
+        "sha256": "9b8c007786c57b439d2fd1ab6b5d5ca8abc0546d7d2f9b051b6dbc91f7815d25"
+      },
+      {
+        "path": "forja-mineira-guias/assets/js/rank-math-integration.js",
+        "bytes": 888,
+        "sha256": "e3694e5b3d43378a2dda34e00eea0ec4149f9ccf9a2e0c42c819ff16b73ccd33"
+      },
+      {
+        "path": "forja-mineira-guias/docs/CHANGELOG-v1.2.5.md",
+        "bytes": 1910,
+        "sha256": "02a7f8a624e94374aa7d18ae1184af0ac490603bac90b89d289d344991418292"
+      },
+      {
+        "path": "forja-mineira-guias/docs/MANIFESTO_ADICAO_TALENTOS_v1.2.6.json",
+        "bytes": 533,
+        "sha256": "e6ef6b3a069892a3254b62c261073a25f35812feea8cb998af25ff0b67bb6f74"
+      },
+      {
+        "path": "forja-mineira-guias/docs/MANIFESTO_ASSETS.json",
+        "bytes": 9506,
+        "sha256": "283bc8f51dd3f5c81e20af630685010f2a7fd9139783cc9a88495a9ac2bd9a0f"
+      },
+      {
+        "path": "forja-mineira-guias/docs/QA-e-staging-v1.2.5.md",
+        "bytes": 5804,
+        "sha256": "3a6430616f05325c672284550b6645ea2956d8260d109c0e95901413e060669a"
+      },
+      {
+        "path": "forja-mineira-guias/docs/QA-v1.2.6-talentos.md",
+        "bytes": 2437,
+        "sha256": "d3df85065d724fc4b86fe581bc3f683b88de01bb3125508b4cc0530771bd06ae"
+      },
+      {
+        "path": "forja-mineira-guias/forja-mineira-guias.php",
+        "bytes": 21112,
+        "sha256": "1263063fbdfa00b1d7b3ec6b924b17f02ac12643bd2c6d5773d17b67ba693ed4"
+      },
+      {
+        "path": "forja-mineira-guias/templates/guide-warlock-items.php",
+        "bytes": 13774,
+        "sha256": "99e8b01ae5a531436414395d875388ed38fbb52ac563311993d8ddce94e7c11c"
+      },
+      {
+        "path": "forja-mineira-guias/templates/guides-hub.php",
+        "bytes": 13377,
+        "sha256": "9e1c7d4526709d0c2a8ce7e0169710bd291740492516d6a761ba93891099df46"
+      }
+    ]
+  },
+  "reference_sha256": "c920fda2c775dfc0736b5c3e941351e63d4e35666fc27b020d2f8f1e242c21ff",
+  "candidate_sha256": "1fdde514304dab16cd88ced58381c1725f8e5d3dd81293243c02efda79d9bbb1",
+  "extra": [],
+  "missing": [],
+  "different": []
+}

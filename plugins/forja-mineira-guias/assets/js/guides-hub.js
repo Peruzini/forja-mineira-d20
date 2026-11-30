@@ -216,6 +216,21 @@
     });
   }
 
+  // Build dynamic chips as text nodes, never as parsed HTML.
+  function createActiveChip(text, ariaLabel, onRemove) {
+    const chip = document.createElement('span');
+    chip.className = 'fmg-guides-hub__active-chip';
+    const copy = document.createElement('span');
+    copy.textContent = text;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', ariaLabel);
+    button.textContent = '×';
+    button.addEventListener('click', onRemove);
+    chip.append(copy, button);
+    return chip;
+  }
+
   function renderActive() {
     activeWrap.innerHTML = '';
 
@@ -229,10 +244,7 @@
 
     defs.forEach(([key,value,label]) => {
       if (!value) return;
-      const chip = document.createElement('span');
-      chip.className = 'fmg-guides-hub__active-chip';
-      chip.innerHTML = `<span>${label}: ${value}</span><button type="button" aria-label="Remover ${label}">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => {
+      const chip = createActiveChip(`${label}: ${value}`, `Remover ${label}`, () => {
         if (key === 'search') search.value = '';
         if (key === 'system') system.value = '';
         if (key === 'category') category.value = '';
@@ -244,10 +256,7 @@
     });
 
     selectedStyles.forEach(style => {
-      const chip = document.createElement('span');
-      chip.className = 'fmg-guides-hub__active-chip';
-      chip.innerHTML = `<span>Estilo: ${style}</span><button type="button" aria-label="Remover estilo ${style}">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => {
+      const chip = createActiveChip(`Estilo: ${style}`, `Remover estilo ${style}`, () => {
         selectedStyles.delete(style);
         const btn = styleChipsWrap.querySelector(`[data-style="${CSS.escape(style)}"]`);
         if (btn) btn.classList.remove('is-active');

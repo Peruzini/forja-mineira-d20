@@ -1,0 +1,259 @@
+{
+  "cards": [
+    {
+      "title": "10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5",
+      "url": "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/",
+      "status": 200,
+      "final": "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/"
+    },
+    {
+      "title": "Melhores Talentos para Bruxo D&D 5e 2024",
+      "url": "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/",
+      "status": 200,
+      "final": "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/"
+    },
+    {
+      "title": "Melhores Magias para Bruxo",
+      "url": "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+      "status": 200,
+      "final": "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/"
+    },
+    {
+      "title": "Melhores Invocações Místicas para Bruxo",
+      "url": "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/",
+      "status": 200,
+      "final": "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/"
+    },
+    {
+      "title": "Melhores Itens para Bruxo nos Níveis 1–5",
+      "url": "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/",
+      "status": 200,
+      "final": "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/"
+    }
+  ],
+  "assets": [
+    {
+      "path": "README.txt",
+      "http": 200,
+      "match": true,
+      "sha256": "ee8cf8794c82be3cf49656273b5a85a19cbaac11d08f5b61e048c8d81bfbe074"
+    },
+    {
+      "path": "assets/css/guide-warlock-items.css",
+      "http": 200,
+      "match": true,
+      "sha256": "c97d886e4620f97a593c8db2ef558e630d9a45925fb83ece5ccdccda8d5e49be"
+    },
+    {
+      "path": "assets/css/guides-hub.css",
+      "http": 200,
+      "match": true,
+      "sha256": "49f8590636173bb29405194551753c6d93e32e186b91829277d7ab052751430e"
+    },
+    {
+      "path": "assets/images/backgrounds.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "2435fbddda0fbd9ec276330b24f81ce8b9f573f3734dbb8dbd26f3cf3cf4e717"
+    },
+    {
+      "path": "assets/images/bruxo-warlock.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "253ffd220b1a1991d7743c6621173c1594d4392b4e6146838ff994c5fd6eda77"
+    },
+    {
+      "path": "assets/images/builds.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "5906f5599f4209c98736fa8b0b2ba51a79cd8fe5e5eb6061de17d84cc58259db"
+    },
+    {
+      "path": "assets/images/classes.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "f17bf5fcc6aa870cf2b19159cea9e4abf22234bb5f23c425663490db11b81152"
+    },
+    {
+      "path": "assets/images/dnd-5e-2024.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "395eb71cfb67d34d435e8283e66e71a963fb69acd9c66aa72ec3ef3dbf681ff6"
+    },
+    {
+      "path": "assets/images/elyra-guia-itens-card-aprovada.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "fc29a90dc88bc24fbb9f33049bee2638644c0f13f7219d6c8c459f05e331c627"
+    },
+    {
+      "path": "assets/images/elyra-guia-magias-portal-aprovada.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "1caf2e994fab7513177e9b5f311fe64b706c0cc4eb92a888f50ad2e66ab0fb14"
+    },
+    {
+      "path": "assets/images/feats.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "51ae8f79e151a26695de73d345182788625ddd162ae3496ebcdab22d31c87062"
+    },
+    {
+      "path": "assets/images/forja-bussola-institucional.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "3af848425c6de9185945d6304b7b8f6eed31881059cb63160031a6d8a6755cbb"
+    },
+    {
+      "path": "assets/images/guia-itens-bruxo-1-5.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "a20a5d15d58bdeecc067cd71196cd8218343aaf0b01c0ed7ffc2c1d33a3f51b7"
+    },
+    {
+      "path": "assets/images/guia-itens-conjuradores-hero-vaeros-aprovada.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "9828453ecc940bd9aed479750ad55e045dda0f60345b75f15e310c27ad715762"
+    },
+    {
+      "path": "assets/images/guia-subclasses-bruxo-hero-thyra-aprovada.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "ad8a15bcc7ed71a6eec4dfe2cd4976196f81ce0b2d267c8a7533e8f6b8a2d702"
+    },
+    {
+      "path": "assets/images/guia-talentos-bruxo-hero-rhazek-aprovada.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "f360ed47154a5d253df2a4b1b08ef023543809d891853b3ae7766b0bbb85cc22"
+    },
+    {
+      "path": "assets/images/home-featured-guide-invocacoes.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "afe812f9cad3f3a8160715ce3d070f40ddbc7084896c6d03265e483eb5ce0b36"
+    },
+    {
+      "path": "assets/images/hub-guias-hero-aprovado.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "147755ef5d35904f77272633d0042cd0b6ff47a1b67f72b344517d2ddbd0fe00"
+    },
+    {
+      "path": "assets/images/itens.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "e59aa8d6ff8c078cb31a210c83e5080ee4bb21800f213537624f14c2bc88618a"
+    },
+    {
+      "path": "assets/images/maera-banner-referencia-aprovada.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "ec6839ec277553cfb46ac4f8aea6dfc6dd0ff2406dd1dfb55d8d802050dada32"
+    },
+    {
+      "path": "assets/images/spells.webp",
+      "http": 200,
+      "match": true,
+      "sha256": "68df97664064926d6c0e140ad4de526149835ba4f3560022a795f27e20880bf8"
+    },
+    {
+      "path": "assets/js/guides-hub.js",
+      "http": 200,
+      "match": true,
+      "sha256": "060ce812b72e10978122c25e151c604a1ec00bb26b8bbb68c3471e68b9305347"
+    },
+    {
+      "path": "assets/js/rank-math-integration.js",
+      "http": 200,
+      "match": true,
+      "sha256": "e3694e5b3d43378a2dda34e00eea0ec4149f9ccf9a2e0c42c819ff16b73ccd33"
+    },
+    {
+      "path": "docs/CHANGELOG-v1.2.5.md",
+      "http": 200,
+      "match": true,
+      "sha256": "02a7f8a624e94374aa7d18ae1184af0ac490603bac90b89d289d344991418292"
+    },
+    {
+      "path": "docs/MANIFESTO_ADICAO_TALENTOS_v1.2.6.json",
+      "http": 200,
+      "match": true,
+      "sha256": "e6ef6b3a069892a3254b62c261073a25f35812feea8cb998af25ff0b67bb6f74"
+    },
+    {
+      "path": "docs/MANIFESTO_ASSETS.json",
+      "http": 200,
+      "match": true,
+      "sha256": "283bc8f51dd3f5c81e20af630685010f2a7fd9139783cc9a88495a9ac2bd9a0f"
+    },
+    {
+      "path": "docs/MANIFESTO_HUB_1.2.7.json",
+      "http": 200,
+      "match": true,
+      "sha256": "13ef7adfb6b5f21303db877fda12b2c7323be5451514583a34bdbb99d40e0abf"
+    },
+    {
+      "path": "docs/QA-e-staging-v1.2.5.md",
+      "http": 200,
+      "match": true,
+      "sha256": "3a6430616f05325c672284550b6645ea2956d8260d109c0e95901413e060669a"
+    },
+    {
+      "path": "docs/QA-HUB-04C-v1.2.7.md",
+      "http": 200,
+      "match": true,
+      "sha256": "4811859f37d3229d7d507e47e7007a9d2eb929fe7b832d92ade0b958a86b8d51"
+    },
+    {
+      "path": "docs/QA-HUB-05A-v1.2.7-R1.md",
+      "http": 200,
+      "match": true,
+      "sha256": "99aac64017b46b54d3edfb300d68eb92a08f5defa42985b97df43be1f76d45cd"
+    },
+    {
+      "path": "docs/QA-v1.2.6-talentos.md",
+      "http": 200,
+      "match": true,
+      "sha256": "d3df85065d724fc4b86fe581bc3f683b88de01bb3125508b4cc0530771bd06ae"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "http": 200,
+      "draft_present": null
+    },
+    {
+      "path": "/builds/",
+      "http": 200,
+      "draft_present": null
+    },
+    {
+      "path": "/melhores-itens-para-bruxo-dnd-5e/",
+      "http": 200,
+      "draft_present": null
+    },
+    {
+      "path": "/melhores-subclasses-bruxo-dnd-2024/",
+      "http": 404,
+      "draft_present": null
+    },
+    {
+      "path": "/?page_id=343&preview=true",
+      "http": 404,
+      "draft_present": null
+    },
+    {
+      "path": "/page-sitemap.xml",
+      "http": 200,
+      "draft_present": false
+    }
+  ],
+  "hub_http": 200,
+  "canonical": [
+    "https://forjamineirad20.com.br/guias/"
+  ],
+  "draft_links": []
+}

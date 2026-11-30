@@ -1256,3 +1256,17 @@
   text-decoration-line:none!important;
   text-decoration-color:transparent!important;
 }
+
+/* v1.2.5 — grade 2×2 ao publicar o quarto guia (mantém o layout de 3). */
+@media (min-width:1180px){
+  .fmg-guides-hub__guide-grid.has-four-guides{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .fmg-guides-hub__guide-grid.has-four-guides
+  .fmg-guides-hub__guide-card{
+    grid-template-columns:minmax(185px,40%) minmax(0,1fr)!important;
+    min-height:324px;
+  }
+  .fmg-guides-hub__guide-grid.has-four-guides
+  .fmg-guides-hub__guide-media{min-height:324px!important}
+}

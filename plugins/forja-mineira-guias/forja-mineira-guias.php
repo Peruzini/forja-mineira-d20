@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Forja Mineira D20 — Guias
  * Description: Guias editoriais e Hub de Guias da Forja Mineira D20.
- * Version: 1.2.4
+ * Version: 1.2.7
  * Author: Forja Mineira D20
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FMG_VERSION', '1.2.4' );
+define( 'FMG_VERSION', '1.2.7' );
 define( 'FMG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FMG_URL', plugin_dir_url( __FILE__ ) );
 
@@ -53,6 +53,138 @@ function fmg_find_page_by_shortcode( $shortcode, $fallback = '' ) {
     }
 
     return $fallback;
+}
+
+/**
+ * Resolve a página real do novo guia. A página 334 deve estar publicada,
+ * conter o shortcode correto e não possuir canonical divergente.
+ * Nunca gera URL a partir do slug de um rascunho.
+ *
+ * @return array|null Dados da página pública ou null.
+ */
+function fmg_get_public_conjurers_guide() {
+    $post = get_post( 334 );
+
+    if ( ! $post instanceof WP_Post
+        || 'page' !== $post->post_type
+        || 'publish' !== $post->post_status
+        || ! has_shortcode( $post->post_content, 'forja_itens_conjuradores_2024' ) ) {
+        return null;
+    }
+
+    $url = get_permalink( $post->ID );
+    if ( ! $url || ! wp_http_validate_url( $url ) ) {
+        return null;
+    }
+
+    // Rank Math usa o permalink do WordPress quando não há canonical customizado.
+    // Uma URL canônica customizada divergente exige auditoria antes de exibir o card.
+    $canonical = trim( (string) get_post_meta( $post->ID, 'rank_math_canonical_url', true ) );
+    if ( '' !== $canonical && untrailingslashit( $canonical ) !== untrailingslashit( $url ) ) {
+        return null;
+    }
+
+    return array(
+        'url'          => esc_url_raw( $url ),
+        'published_at' => (int) get_post_time( 'U', true, $post->ID ),
+    );
+}
+
+/**
+ * Guia de Talentos (Feats) — nó do catálogo do Hub, sem URL presumida.
+ * A página 318 só aparece após publicação, shortcode verdadeiro e canonical coerente.
+ * Sem fallback para slug de rascunho nem criação de páginas.
+ *
+ * @return array|null
+ */
+function fmg_get_public_warlock_feats_guide() {
+    $post = get_post( 318 );
+
+    if ( ! $post instanceof WP_Post
+        || 'page' !== $post->post_type
+        || 'publish' !== $post->post_status
+        || ! has_shortcode( $post->post_content, 'forja_guia_talentos_bruxo_2024' ) ) {
+        return null;
+    }
+
+    $url = get_permalink( $post->ID );
+    if ( ! $url || ! wp_http_validate_url( $url ) ) {
+        return null;
+    }
+
+    $canonical = trim( (string) get_post_meta( $post->ID, 'rank_math_canonical_url', true ) );
+    if ( '' !== $canonical && untrailingslashit( $canonical ) !== untrailingslashit( $url ) ) {
+        return null;
+    }
+
+    return array(
+        'url'          => esc_url_raw( $url ),
+        'published_at' => (int) get_post_time( 'U', true, $post->ID ),
+    );
+}
+
+/** Resolve exclusivamente o Guia de Subclasses, sem fallback para rascunho. */
+function fmg_get_public_warlock_subclasses_guide() {
+    $post = get_post( 343 );
+    $shortcode = 'forja_guia_subclasses_bruxo';
+
+    if ( ! $post instanceof WP_Post
+        || 343 !== (int) $post->ID
+        || 'page' !== $post->post_type
+        || 'publish' !== $post->post_status
+        || '' !== (string) $post->post_password
+        || ! shortcode_exists( $shortcode )
+        || ! has_shortcode( $post->post_content, $shortcode ) ) {
+        return null;
+    }
+
+    $url = get_permalink( $post->ID );
+    if ( ! $url || ! wp_http_validate_url( $url )
+        || 0 !== strcasecmp( (string) wp_parse_url( $url, PHP_URL_HOST ), (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) ) {
+        return null;
+    }
+
+    $canonical = trim( (string) get_post_meta( $post->ID, 'rank_math_canonical_url', true ) );
+    if ( '' !== $canonical && untrailingslashit( $canonical ) !== untrailingslashit( $url ) ) {
+        return null;
+    }
+
+    $published_at = (int) get_post_time( 'U', true, $post->ID );
+    if ( $published_at <= 0 || $published_at > time() ) {
+        return null;
+    }
+
+    return array(
+        'url'          => esc_url_raw( $url ),
+        'published_at' => $published_at,
+    );
+}
+
+/** Retorna timestamp de publicação real de uma URL WordPress pública. */
+function fmg_published_timestamp_for_url( $url ) {
+    $id = url_to_postid( $url );
+    $post = $id ? get_post( $id ) : null;
+    return $post instanceof WP_Post && 'publish' === $post->post_status
+        ? (int) get_post_time( 'U', true, $post->ID )
+        : 0;
+}
+
+/** Ordenação determinística por publicação, sem alterar guia em destaque. */
+function fmg_sort_guides_by_publication( &$guides ) {
+    foreach ( $guides as $index => &$guide ) {
+        $guide['_original_order'] = $index;
+    }
+    unset( $guide );
+
+    usort( $guides, function( $a, $b ) {
+        $by_date = (int) $b['published_at'] <=> (int) $a['published_at'];
+        return $by_date ?: ( (int) $a['_original_order'] <=> (int) $b['_original_order'] );
+    } );
+
+    foreach ( $guides as &$guide ) {
+        unset( $guide['_original_order'] );
+    }
+    unset( $guide );
 }
 
 function fmg_enqueue_assets() {
@@ -154,6 +286,9 @@ function fmg_render_guides_hub( $atts = array() ) {
         'invocations' => $img( 'home-featured-guide-invocacoes.webp' ),
         'spells_card' => $img( 'elyra-guia-magias-portal-aprovada.webp' ),
         'items_card'  => $img( 'elyra-guia-itens-card-aprovada.webp' ),
+        'conjurers'   => $img( 'guia-itens-conjuradores-hero-vaeros-aprovada.webp' ),
+        'feats_card'  => $img( 'guia-talentos-bruxo-hero-rhazek-aprovada.webp' ),
+        'subclasses_card' => $img( 'guia-subclasses-bruxo-hero-thyra-aprovada.webp' ),
     );
 
     $hub_guides = array(
@@ -161,6 +296,7 @@ function fmg_render_guides_hub( $atts = array() ) {
             'title'       => 'Melhores Magias para Bruxo',
             'edition'     => 'D&D 5e 2024',
             'url'         => $hub_spells_url,
+            'published_at'=> fmg_published_timestamp_for_url( $hub_spells_url ),
             'image'       => $hub_assets['spells_card'],
             'image_pos'   => 'center 38%',
             'category'    => 'Magias',
@@ -177,6 +313,7 @@ function fmg_render_guides_hub( $atts = array() ) {
             'title'       => 'Melhores Invocações Místicas para Bruxo',
             'edition'     => 'D&D 5e 2024',
             'url'         => $hub_invocations_url,
+            'published_at'=> fmg_published_timestamp_for_url( $hub_invocations_url ),
             'image'       => $hub_assets['invocations'],
             'image_pos'   => '74% center',
             'category'    => 'Invocações',
@@ -193,6 +330,7 @@ function fmg_render_guides_hub( $atts = array() ) {
             'title'       => 'Melhores Itens para Bruxo nos Níveis 1–5',
             'edition'     => 'D&D 5e 2024',
             'url'         => $hub_items_url,
+            'published_at'=> fmg_published_timestamp_for_url( $hub_items_url ),
             'image'       => $hub_assets['items_card'],
             'image_pos'   => 'center 26%',
             'category'    => 'Itens',
@@ -206,6 +344,75 @@ function fmg_render_guides_hub( $atts = array() ) {
             'meta_label'  => 'Itens',
         ),
     );
+
+    $conjurers = fmg_get_public_conjurers_guide();
+    if ( $conjurers ) {
+        $hub_guides[] = array(
+            'title'       => '10 Melhores Itens Mágicos para Conjuradores no D&D 5e 2024: Níveis 1–5',
+            'edition'     => 'D&D 5e 2024 · níveis 1–5',
+            'url'         => $conjurers['url'],
+            'published_at'=> $conjurers['published_at'],
+            'image'       => $hub_assets['conjurers'],
+            'image_pos'   => '64% center',
+            'category'    => 'Itens',
+            'class'       => 'Conjuradores',
+            'system'      => 'D&D 5e 2024',
+            'levels'      => '1-5',
+            'styles'      => 'Defesa Utilidade Mobilidade Recursos Exploração Suporte',
+            'search'      => 'itens mágicos conjuradores caster druida bardo mago clérigo bruxo 10 melhores 2024 vaeros draconato',
+            'description' => 'Dez itens mágicos para reforçar defesa, mobilidade, recursos e versatilidade dos conjuradores entre os níveis 1 e 5.',
+            'class_icon'  => $hub_assets['classes'],
+            'class_label' => 'Conjuradores',
+            'meta_icon'   => $hub_assets['items'],
+            'meta_label'  => 'Itens mágicos',
+        );
+    }
+
+    // A quinta entrada é material editorial publicado, nunca um link para draft.
+    $feats = fmg_get_public_warlock_feats_guide();
+    if ( $feats ) {
+        $hub_guides[] = array(
+            'title'        => 'Melhores Talentos para Bruxo D&D 5e 2024',
+            'edition'      => 'D&D 5e 2024 · por build e nível',
+            'url'          => $feats['url'],
+            'published_at' => $feats['published_at'],
+            'image'        => $hub_assets['feats_card'],
+            'image_pos'    => '74% center',
+            'category'     => 'Talentos',
+            'class'        => 'Bruxo (Warlock)',
+            'system'       => 'D&D 5e 2024',
+            'levels'       => '1-5 6-10 11-16 17-20',
+            'styles'       => 'Dano Controle Defesa Suporte Utilidade Gish Concentração',
+            'search'       => 'bruxo warlock talentos feats origem epic boons dádivas épicas core arcana unleashed 2024 progressão build rajada lâmina tomo corrente rhazek',
+            'description'  => 'Compare talentos por nível e estilo de jogo, com escolhas Core e suplementos, requisitos e sinergias para cada build.',
+            'meta_icon'    => $hub_assets['feats'],
+            'meta_label'   => 'Talentos',
+        );
+    }
+
+    $subclasses = fmg_get_public_warlock_subclasses_guide();
+    if ( $subclasses ) {
+        $hub_guides[] = array(
+            'title' => 'Melhores Subclasses de Bruxo D&D 5e 2024',
+            'edition' => 'Patronos e estilos de jogo',
+            'image_pos' => '68% center',
+            'category' => 'Subclasses',
+            'class' => 'Bruxo (Warlock)',
+            'system' => 'D&D 5e 2024',
+            'levels' => '1-5 6-10 11-16 17-20',
+            'styles' => 'Dano Controle Defesa Suporte Utilidade Gish',
+            'search' => 'bruxo warlock subclasses patronos patron patrono arquifada celestial infero grande antigo morto-vivo vestígio thyra 2024 progressão',
+            'description' => 'Compare patronos por função, magias, progressão e sinergias para escolher a subclasse que combina com sua build.',
+            'meta_label' => 'Subclasses',
+            'cta' => 'Comparar Patronos',
+            'url' => $subclasses['url'],
+            'published_at' => $subclasses['published_at'],
+            'image' => $hub_assets['subclasses_card'],
+            'meta_icon' => $hub_assets['classes'],
+        );
+    }
+
+    fmg_sort_guides_by_publication( $hub_guides );
 
     ob_start();
     include FMG_PATH . 'templates/guides-hub.php';
@@ -272,6 +479,27 @@ function fmg_get_guides_hub_analysis_content() {
     <h3>Melhores Itens para Bruxo nos Níveis 1–5</h3>
     <p>D&amp;D 5e 2024. Itens, equipamentos e prioridades práticas para fortalecer o Bruxo (Warlock) nos primeiros níveis.</p>
     <p><a href="<?php echo esc_url( $items_url ); ?>">Ler guia de itens para Bruxo</a></p>
+
+    <?php $published_conjurers = fmg_get_public_conjurers_guide(); ?>
+    <?php if ( $published_conjurers ) : ?>
+    <h3>10 Melhores Itens Mágicos para Conjuradores no D&amp;D 5e 2024: Níveis 1–5</h3>
+    <p>Dez itens mágicos para reforçar defesa, mobilidade, recursos e versatilidade dos conjuradores entre os níveis 1 e 5. Guia transversal para conjuradores de D&amp;D 5e 2024.</p>
+    <p><a href="<?php echo esc_url( $published_conjurers['url'] ); ?>">Ler guia de itens mágicos para Conjuradores</a></p>
+    <?php endif; ?>
+
+    <?php $published_feats = fmg_get_public_warlock_feats_guide(); ?>
+    <?php if ( $published_feats ) : ?>
+    <h3>Melhores Talentos para Bruxo D&amp;D 5e 2024</h3>
+    <p>Talentos (Feats) para Bruxo (Warlock) por build, nível e pré-requisitos, com distinção entre regras Core 2024 e suplementos, além de recomendações contextualizadas.</p>
+    <p><a href="<?php echo esc_url( $published_feats['url'] ); ?>">Comparar talentos para Bruxo</a></p>
+    <?php endif; ?>
+
+    <?php $published_subclasses = fmg_get_public_warlock_subclasses_guide(); ?>
+    <?php if ( $published_subclasses ) : ?>
+    <h3>Melhores Subclasses de Bruxo D&amp;D 5e 2024</h3>
+    <p>Patronos e estilos de jogo. Compare patronos por função, magias, progressão e sinergias para escolher a subclasse que combina com sua build.</p>
+    <p><a href="<?php echo esc_url( $published_subclasses['url'] ); ?>">Comparar Patronos</a></p>
+    <?php endif; ?>
 
     <h2>Continue na Forja</h2>
     <p>Explore outras áreas da Forja Mineira D20 quando quiser ir além dos guias.</p>

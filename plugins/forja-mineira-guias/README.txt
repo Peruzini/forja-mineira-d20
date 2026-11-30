@@ -1,4 +1,4 @@
-Forja Mineira D20 — Guias v1.2.4 — PRODUÇÃO
+Forja Mineira D20 — Guias v1.2.7 — CANDIDATA R1 PARA HOMOLOGAÇÃO OFFLINE (NÃO PUBLICAR)
 
 SHORTCODE DO HUB
 [forja_guias_hub]
@@ -128,3 +128,51 @@ NOVIDADES DA v1.2.4 — HUB / NAVEGAÇÃO GERAL
 - Nenhuma alteração no conteúdo, URLs, Rank Math, shortcode [forja_guias_hub], cards de biblioteca ou integração nativa de Itens.
 - Promovida para PRODUÇÃO/GitHub em 04/10/2026 após validação visual do Hub com tema limpo.
 - Rollback imediato: v1.2.3.
+
+
+NOVIDADES DA v1.2.5 — CANDIDATA / HUB DE GUIAS (13/10/2026)
+- Atualiza o plugin principal completo, preservando os 15 WebPs originais da v1.2.4.
+- Adiciona a arte canônica Vaeros e o quarto card de Itens Mágicos para Conjuradores.
+- Exibe o novo card SOMENTE se a página ID 334 estiver publish, contiver
+  [forja_itens_conjuradores_2024], possuir permalink HTTP(S) válido e não tiver
+  canonical customizado divergente. Rascunhos nunca entram no catálogo público.
+- Ordena os guias pela data real de publicação (mais recente primeiro), com desempate
+  estável pela ordem anterior. Sem datas artificiais.
+- Grade 2x2 no desktop largo com quatro guias; mantém o layout aprovado com três.
+- Rótulo transversal Conjuradores, sem classificá-lo como exclusivamente Bruxo.
+- Mantém busca, filtros, estado vazio, Limpar filtros, Invocações em destaque,
+  Rank Math (sem meta/canonical/Schema duplicados) e os dois shortcodes anteriores.
+- O conteúdo editorial do analisador Rank Math inclui Conjuradores apenas se público.
+
+INSTALAÇÃO SOMENTE EM STAGING
+1. Fazer cópia dos arquivos e banco do staging, mantendo a v1.2.4 intacta.
+2. Substituir via Plugins → Adicionar novo → Enviar plugin (substituir existente).
+3. Confirmar versão 1.2.5 e que a única pasta raiz é forja-mineira-guias/.
+4. Validar como anônimo e como editor a /guias/, busca, filtros e links.
+5. Checar a página 334. Enquanto draft, devem aparecer apenas três guias.
+6. Após publish + canonical validado, conferir data, quarto card e URL verdadeira.
+7. Conferir Rank Math, cache e SmartMag antes de solicitar promoção a produção.
+
+ROLLBACK PARA v1.2.4
+1. Desativar a candidata no staging se necessário.
+2. Restaurar o ZIP integral de v1.2.4 (ou checkout do estado original no GitHub)
+   por substituição de plugin, sem mexer no plugin independente de Conjuradores.
+3. Limpar cache e validar [forja_guias_hub] e [forja_guia_itens_bruxo_1_5].
+4. Confirmar que os três cards e todos os assets originais permanecem intactos.
+
+GATE: desenvolvimento candidato; NÃO há PASS de WordPress nem autorização de publicação.
+
+
+NOVIDADES DA v1.2.6 — GUIA DE TALENTOS (FEATS)
+- Mantém a v1.2.5 como baseline, inclusive o card Conjuradores/Vaeros e as quatro imagens de cards anteriores.
+- Novo card: Melhores Talentos para Bruxo D&D 5e 2024. Imagem Rhazek aprovada na Biblioteca, cópia local própria no Hub.
+- Gate: WordPress page ID 318 precisa estar publish, possuir shortcode [forja_guia_talentos_bruxo_2024], permalink HTTP(S) válido e canonical customizado compatível. Rascunho = nenhum card Talentos.
+- Ordenação existente por publicação real, filtros e Rank Math preservados. O HTML do Hub/JS/CSS NÃO foram modificados nesta candidata.
+- Grade existente da v1.2.5 com >=4 cards continua em duas colunas no desktop largo. Com 5 guias, a última linha terá um card; ajustes geométricos só após aprovação visual.
+- Não altera o Guia de Talentos (plugin separado), o Cluster Bruxo, shortcode existente ou WordPress.
+- Ver docs/QA-v1.2.6-talentos.md antes de qualquer homologação.
+
+
+HUB-04C / 1.2.7 — Subclasses: página 343, shortcode forja_guia_subclasses_bruxo. Card e Rank Math condicionais; arte Thyra original; sem publicação. Baseline 1.2.6: 8 fontes funcionais idênticas à instalação segundo ARQ-01B de 29/11; paridade integral de binários/manifestos ainda pendente. NÃO INSTALAR antes de homologação e rollback integral verificado.
+
+HUB-05A — Revisão R1: chips de filtros construídos via DOM/textContent; sem staging. Instalação somente após homologação, backup e autorização independente.
