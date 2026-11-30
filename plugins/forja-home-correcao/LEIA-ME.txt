@@ -1,0 +1,10 @@
+FORJA MINEIRA — CORREÇÃO DA PÁGINA INICIAL 1.0.0
+
+Instale este ZIP como um NOVO plugin em Plugins > Adicionar plugin > Enviar plugin. Ative.
+Mantenha o plugin que registra os shortcodes forja_home_* ativo.
+Em Configurações > Leitura, mantenha Uma página estática e Inicio como Página inicial.
+Depois limpe o cache do LiteSpeed e, se necessário, o cache/CDN da Hostinger.
+
+O plugin substitui o modelo usado SOMENTE na página inicial estática do tema forja-mineira-d20 pelo modelo normal de página. Assim o WordPress renderiza o conteúdo e os shortcodes da página selecionada. O título automático e a margem superior do artigo ficam ocultos apenas na home.
+Não altera textos, menus, opções, posts nem arquivos do tema. Não cria ou publica páginas. Não inclui os shortcodes: eles continuam pertencendo ao plugin já instalado.
+Para desfazer: desative este plugin e limpe o cache.
