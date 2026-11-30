@@ -63,6 +63,19 @@ return array(
             // Sem fallback de busca ou URL não aprovada. Page ID 318 define a identidade.
             'page_id' => 318,
         ),
+        'subclasses' => array(
+            'title' => 'Melhores Subclasses de Bruxo D&D 2024',
+            'label' => 'Subclasses',
+            'role' => 'guide',
+            'variant' => 'guide',
+            'eyebrow' => 'GUIA DE SUBCLASSES',
+            'description' => 'Compare Patronos por estilo de jogo, progressão e sinergias com suas escolhas de Bruxo.',
+            'cta' => 'Comparar Patronos →',
+            'icon' => 'ux07-r5e-nav-patronos-r2-192.webp',
+            // Identidade fixa; sem fallback especulativo.
+            'page_id' => 343,
+            'require_canonical' => true,
+        ),
         'guias' => array(
             'title' => 'Mais Guias da Forja',
             'label' => 'Guias',
@@ -90,5 +103,16 @@ return array(
         'itens' => array( 'magias', 'voldemort', 'invocacoes' ),
         'voldemort' => array( 'magias', 'talentos', 'itens' ),
         'talentos' => array( 'magias', 'voldemort', 'invocacoes' ),
+    ),
+    // FORJA-SUB-01B: matrizes diferenciais independentes de Talentos e Subclasses.
+    'relations_after_subclasses_published' => array(
+        'magias' => array( 'subclasses', 'voldemort', 'itens' ),
+        'invocacoes' => array( 'subclasses', 'voldemort', 'itens' ),
+        'subclasses' => array( 'magias', 'voldemort', 'invocacoes' ),
+    ),
+    'relations_after_subclasses_and_talentos_published' => array(
+        'magias' => array( 'subclasses', 'voldemort', 'talentos' ),
+        'invocacoes' => array( 'subclasses', 'voldemort', 'itens' ),
+        'subclasses' => array( 'magias', 'invocacoes', 'talentos' ),
     ),
 );

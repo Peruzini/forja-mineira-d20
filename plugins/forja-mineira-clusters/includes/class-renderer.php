@@ -52,6 +52,9 @@ final class FMC_Renderer {
         $subtitle = ! empty( $cluster['subtitle'] )
             ? $cluster['subtitle']
             : 'Magias, Invocações, Itens e builds conectados para continuar sua progressão.';
+        if ( 'bruxo' === $cluster_id && in_array( 'subclasses', array_keys( FMC_Relations::effective_matrix( $cluster_id ) ), true ) ) {
+            $subtitle = 'Subclasses, Magias, Invocações, Talentos, Itens e builds conectados para continuar sua progressão.';
+        }
         $card_count = count( $related );
 
         ob_start();

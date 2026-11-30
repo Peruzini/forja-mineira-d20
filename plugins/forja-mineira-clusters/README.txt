@@ -1,7 +1,7 @@
 === Forja Mineira D20 — Clusters ===
-Stable tag: 1.0.7-CANDIDATA
-Version: 1.0.7-CANDIDATA
-Status: CANDIDATA ISOLADA 1.0.7; NÃO INSTALADA, NÃO HOMOLOGADA EM PRODUÇÃO.
+Stable tag: 1.0.8-CANDIDATA
+Version: 1.0.8-CANDIDATA
+Status: CANDIDATA ISOLADA 1.0.8; NÃO INSTALADA, NÃO HOMOLOGADA EM PRODUÇÃO.
 
 Objetivo
 Centralizar links internos estruturais entre conteúdos relacionados da Forja Mineira D20.
@@ -116,3 +116,6 @@ ROLLBACK
 - Guardar o ZIP completo 1.0.6-TESTE que originou a candidata (não usar 1.0.5 como
   única recuperação da versão ativa). Ensaiar restauração em staging antes de produção.
 - Não instalar automaticamente, não publicar nem mesclar no GitHub.
+
+== 1.0.8 — CANDIDATA ==
+FORJA-SUB-01B: página 343, quatro estados editoriais, ícone Patronos R2 sem recodificação. Slot via do_action ou shortcode (nunca ambos). Integração real do consumidor, canonical SEO e cache de página pendentes de staging. Rollback: ZIP original 1.0.7.

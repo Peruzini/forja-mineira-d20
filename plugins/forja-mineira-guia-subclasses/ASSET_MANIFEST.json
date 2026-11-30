@@ -1,0 +1,130 @@
+{
+  "package": "forja-mineira-guia-subclasses",
+  "version": "1.0.0",
+  "ux": "UX-07 R5-E E3 arts R2",
+  "source_html_sha256": "a1c512434cf3a1fe0838cf047301eedd24bdf3ac6d8bc1aef0f3a6f033f5879a",
+  "reference_html": "https://drive.google.com/file/d/1aRNcf1t4B7on1l3Aq2XPSvR43ZjzD8Iw/view",
+  "reference_zip": "https://drive.google.com/file/d/1Om3Dn6Iqq0JcKIjinci-9H1NeXDJYDKs/view",
+  "manifest_R2": "https://drive.google.com/file/d/1wj_q0gtwa8derStMZoACN7rMg4szXv1Y/view",
+  "artworks": [
+    {
+      "file": "assets/images/personagens/maera-arquifada.webp",
+      "type": "image/webp",
+      "bytes": 527444,
+      "sha256": "97b4c0a9dcc37ce650edbd20d7baf0792c3bc7522318124051447c3803e6764e",
+      "source": "https://drive.google.com/drive/folders/148yu7qvLlMwkVpIk5__dou9I7Z9eFFVu"
+    },
+    {
+      "file": "assets/images/personagens/rhazek-infero.webp",
+      "type": "image/webp",
+      "bytes": 595172,
+      "sha256": "2d18e51e5b5246e6d1b6c7cd23cb8734a789a9d467cce0d7be842ff9b8af3664",
+      "source": "https://drive.google.com/drive/folders/148yu7qvLlMwkVpIk5__dou9I7Z9eFFVu"
+    },
+    {
+      "file": "assets/images/personagens/elyra-celestial.webp",
+      "type": "image/webp",
+      "bytes": 657890,
+      "sha256": "b502f64cfcfd4d2cfc49d2519326854c121e5111ff31778bcf02121039c456de",
+      "source": "https://drive.google.com/drive/folders/148yu7qvLlMwkVpIk5__dou9I7Z9eFFVu"
+    },
+    {
+      "file": "assets/images/personagens/vaeros-grande-antigo.webp",
+      "type": "image/webp",
+      "bytes": 605624,
+      "sha256": "1c5a55156575cd114be5c743f753c7ce2c2cc30fe4a76322557c945206d7ba5c",
+      "source": "https://drive.google.com/drive/folders/148yu7qvLlMwkVpIk5__dou9I7Z9eFFVu"
+    },
+    {
+      "file": "assets/images/personagens/bromgar-vestigio.webp",
+      "type": "image/webp",
+      "bytes": 546984,
+      "sha256": "39b1135a552e43340d5be0d9b864d5215d1d5ba75f0efbd98d3b107ed8f4c407",
+      "source": "https://drive.google.com/drive/folders/148yu7qvLlMwkVpIk5__dou9I7Z9eFFVu"
+    },
+    {
+      "file": "assets/images/hero/thyra-hero.webp",
+      "type": "image/webp",
+      "bytes": 509884,
+      "sha256": "ad8a15bcc7ed71a6eec4dfe2cd4976196f81ce0b2d267c8a7533e8f6b8a2d702",
+      "source": "https://drive.google.com/drive/folders/1bKdbAAp-KN-fRlRe8O7TZ4qjpRc2H_Iq"
+    },
+    {
+      "file": "assets/images/personagens/thyra-retrato.webp",
+      "type": "image/webp",
+      "bytes": 567558,
+      "sha256": "d732626e7f549bb0ebc0fa87b4a443cb75dc6151d1a0c04a25e26898bb55b7e5",
+      "source": "https://drive.google.com/drive/folders/1bKdbAAp-KN-fRlRe8O7TZ4qjpRc2H_Iq"
+    },
+    {
+      "file": "assets/images/navegacao/nav-patronos-r2.webp",
+      "type": "image/webp",
+      "bytes": 16408,
+      "sha256": "ade3d7b480eb9f38895fd3ceb033b5b6a2113e555bd9f1202903c71821526219",
+      "source": "https://drive.google.com/file/d/1ju_aKZNzaqytrbG_hyC8HMbd5ytHKTIr/view"
+    },
+    {
+      "file": "assets/images/navegacao/nav-estilos-r2.webp",
+      "type": "image/webp",
+      "bytes": 12770,
+      "sha256": "f3f9909ae9be3f97f513e4c3f22e1fb06d823d014529a63a7c188fd247d44bec",
+      "source": "https://drive.google.com/file/d/1KlIre_wC0otn25s7vJMg8bD0sOwuRuZl/view"
+    },
+    {
+      "file": "assets/images/navegacao/nav-comparador-r2.webp",
+      "type": "image/webp",
+      "bytes": 16850,
+      "sha256": "2da00c402a54fbbf7201fbe5098b2e386420936a59f827613a81d936c2a2d9ef",
+      "source": "https://drive.google.com/file/d/1Ho3SE2mL_lZGfLGZCgIelLFEXU6hER3L/view"
+    },
+    {
+      "file": "assets/images/navegacao/nav-faq-aprovado.png",
+      "type": "image/png",
+      "bytes": 135450,
+      "sha256": "d12fa7ce4f1fd97195fbc52f7f150049481c1e8c8a4d3d71130f00b0f172a8f7",
+      "source": "https://drive.google.com/file/d/1Ki6D5Eo4By9RRZeouChom76Czd5YWNF4/view"
+    },
+    {
+      "file": "assets/images/patronos/ilyndra.webp",
+      "type": "image/webp",
+      "bytes": 398158,
+      "sha256": "43f4cc1a6c7234e46372f812bca3ca7bb1ec93cbccc464f4c9e2e9d51c79fcd9",
+      "source": "https://drive.google.com/drive/folders/1RpeKbH5ohRIa5ynwKk1pB3YMItAaMhgT"
+    },
+    {
+      "file": "assets/images/patronos/belzhar.webp",
+      "type": "image/webp",
+      "bytes": 482264,
+      "sha256": "b83e449cb1dd066bf7f66cdfa4ab9ade586760c45d695bf7fa6368deabc861de",
+      "source": "https://drive.google.com/drive/folders/1RpeKbH5ohRIa5ynwKk1pB3YMItAaMhgT"
+    },
+    {
+      "file": "assets/images/patronos/serathiel.webp",
+      "type": "image/webp",
+      "bytes": 467430,
+      "sha256": "6d21f19c74153c6a7a904a8ef72295b3f7b60c3f20134ebde42bd8e386e39a7d",
+      "source": "https://drive.google.com/drive/folders/1RpeKbH5ohRIa5ynwKk1pB3YMItAaMhgT"
+    },
+    {
+      "file": "assets/images/patronos/abismo.webp",
+      "type": "image/webp",
+      "bytes": 444044,
+      "sha256": "d27654bfe81d2a85e0fa898eca092ec9d6a91b778ee556307898120cd4415a80",
+      "source": "https://drive.google.com/drive/folders/1RpeKbH5ohRIa5ynwKk1pB3YMItAaMhgT"
+    },
+    {
+      "file": "assets/images/patronos/morvann.webp",
+      "type": "image/webp",
+      "bytes": 522256,
+      "sha256": "b8d2c7513d227cc2cc1f51815949aa7b0e7f7d5a186d1c8298f37a0f79ba99e0",
+      "source": "https://drive.google.com/drive/folders/1RpeKbH5ohRIa5ynwKk1pB3YMItAaMhgT"
+    },
+    {
+      "file": "assets/images/patronos/orrun.webp",
+      "type": "image/webp",
+      "bytes": 494952,
+      "sha256": "3765256d9d05263d0bc036e560d730f25c04d66cfe3c45c2cf48d6b32db0bbbf",
+      "source": "https://drive.google.com/drive/folders/1RpeKbH5ohRIa5ynwKk1pB3YMItAaMhgT"
+    }
+  ]
+}
