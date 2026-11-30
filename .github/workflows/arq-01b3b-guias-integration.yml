@@ -84,11 +84,22 @@ jobs:
           wp plugin activate forja-mineira-guias
           export ARQ_GUIAS_VERSION=1.2.6
           wp eval-file /repo/tests/arq-01b3b/integration.php
-          curl -fsSL 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-126.html"
-          grep -q 'data-fmg-guides-hub' "${RUNNER_TEMP}/hub-126.html"
-          grep -q 'guides-hub.js?ver=1.2.6' "${RUNNER_TEMP}/hub-126.html"
-          curl -fsS 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.6' -o "${RUNNER_TEMP}/hub-126.js"
-          cmp "${RUNNER_TEMP}/hub-126.js" .arq-baseline/plugins/forja-mineira-guias/assets/js/guides-hub.js
+          # Capture the version seen by the existing web worker before clearing its caches.
+          curl -fsSL -H 'Cache-Control: no-cache' 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-126-before-restart.html"
+          grep -oE 'guides-hub\.js\?ver=[0-9.]+' "${RUNNER_TEMP}/hub-126-before-restart.html" | sort -u || true
+          # A rollback replaces PHP files at identical paths. Restart the isolated PHP/Apache
+          # workers to invalidate OPcache and process-local state, then require fresh HTTP evidence.
+          docker restart arq-wp
+          for i in {1..60}; do
+            if curl -fsSL -H 'Cache-Control: no-cache' 'http://localhost:8080/?page_id=300' -o "${RUNNER_TEMP}/hub-126.html"; then break; fi
+            sleep 2
+          done
+          grep -oE 'guides-hub\.js\?ver=[0-9.]+' "${RUNNER_TEMP}/hub-126.html" | sort -u
+          grep -q 'data-fmg-guides-hub' "${RUNNER_TEMP}/hub-126.html" || { echo 'FAIL: rollback hub markup absent'; exit 1; }
+          grep -q 'guides-hub.js?ver=1.2.6' "${RUNNER_TEMP}/hub-126.html" || { echo 'FAIL: rollback frontend asset version'; exit 1; }
+          curl -fsS -H 'Cache-Control: no-cache' 'http://localhost:8080/wp-content/plugins/forja-mineira-guias/assets/js/guides-hub.js?ver=1.2.6' -o "${RUNNER_TEMP}/hub-126.js"
+          sha256sum "${RUNNER_TEMP}/hub-126.js" .arq-baseline/plugins/forja-mineira-guias/assets/js/guides-hub.js
+          cmp "${RUNNER_TEMP}/hub-126.js" .arq-baseline/plugins/forja-mineira-guias/assets/js/guides-hub.js || { echo 'FAIL: rollback JavaScript bytes'; exit 1; }
           echo 'PASS: rollback restored exact 1.2.6 source and HTTP Hub; no production touched'
           test "$candidate_status" -eq 0
       - name: Remove disposable containers
