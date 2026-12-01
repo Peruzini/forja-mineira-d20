@@ -34,6 +34,7 @@ final class Forja_Home_Renderer {
     }
     public static function enqueue() {
         if ( ! Forja_Home_Front_Page::active() || ! defined( 'FMB_URL' ) || ! defined( 'FMB_VERSION' ) ) { return; }
+        self::$navigation_source = false;
         $css = self::read( 'assets/css/home-b5.css' );
         if ( false !== $css && '' !== trim( $css ) ) {
             wp_enqueue_style( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/css/home-b5.css', array(), FORJA_HOME_B5_VERSION );

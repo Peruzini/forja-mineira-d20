@@ -62,7 +62,7 @@
     else if (typeof mq.addListener === 'function') mq.addListener(resize);
     else return;
     // Register behavior first; CSS may now hide the initial mobile menu safely.
-    html.classList.add('fv2-nav-ready');
+    html.classList.add('js', 'fv2-nav-ready');
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
     else init();
 })();
