@@ -64,7 +64,7 @@ async function geometry(page){return page.evaluate(selectors=>selectors.map(s=>{
   await p.locator('.skip-link').focus();await p.keyboard.press('Enter');ok(await p.locator('#conteudo').evaluate(e=>document.activeElement===e),'skip link focuses main');
   await p.locator('[data-fv2-cls="Conjuradores"]').click();ok(await p.locator('#fv2-cards .fv2-guide').count()===1,'library class filter');
   await p.locator('#fv2-reset').click();ok(await p.locator('#fv2-cards .fv2-guide').count()===4,'library reset');
-  await p.setViewportSize({width:1440,height:1000});await p.locator('#vote-link').check();await p.locator('#v02-submit').click();await p.waitForFunction(()=>document.querySelector('#v02-feedback').textContent.includes('registrado com sucesso'));
+  await p.setViewportSize({width:1440,height:1000});await p.locator('label:has(#vote-link) .v02-choice-surface').click();ok(await p.locator('#vote-link').isChecked(),'vote card selects Link');await p.locator('#v02-submit').click();await p.waitForFunction(()=>document.querySelector('#v02-feedback').textContent.includes('registrado com sucesso'));
   ok(posts.length===1&&posts[0].candidate==='link'&&posts[0].poll_id===2,'mocked vote contract, no production network');
   await x.ctx.close();
   for(const w of [600,768]){
