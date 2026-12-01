@@ -1,0 +1,57 @@
+name: HOME-11B.3 - PHP lint baseline
+on:
+  push:
+    branches:
+      - audit/home-11b3-php-lint-20261130
+    paths:
+      - '.github/workflows/home-11b3-php-lint.yml'
+permissions:
+  contents: read
+jobs:
+  php83-lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify PHP 8.3 runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v php8.3 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y php8.3-cli
+          fi
+          php8.3 -n -v
+          php8.3 -n -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 3 ? 0 : 1);'
+      - name: Verify exact baseline trees and lint every PHP file
+        shell: bash
+        run: |
+          set -euo pipefail
+          total=0
+          failed=0
+          while read -r slug expected_tree expected_count; do
+            actual=$(git rev-parse "HEAD:plugins/$slug")
+            test "$actual" = "$expected_tree"
+            count=0
+            while IFS= read -r -d '' file; do
+              count=$((count+1))
+              total=$((total+1))
+              if ! php8.3 -n -d error_reporting=32767 -l "$file"; then
+                failed=$((failed+1))
+              fi
+            done < <(find "plugins/$slug" -type f -iname '*.php' -print0 | sort -z)
+            test "$count" -eq "$expected_count"
+            echo "$slug: $count PHP files"
+          done <<'EOF'
+          forja-home-b3-hotfix 178455cfa6ed0cf28a55b4f355c625ff8513c627 4
+          forja-home-b4-vencedor 3abdc41781a3e0f9e481716ba9787417c29d032a 2
+          forja-home-b5-votacao-02 201e1fe77e3a52497dffa7f023ab2c3ecfdb1642 2
+          forja-home-correcao 30eccf38d1ffd1ae6313615e77cde682823675d7 1
+          forja-home-v2 8b8c133051967d9dff6a78c073c38df4593a3411 1
+          forja-mineira-builds a2e2d3a3ac54ccfb7021c7dceb37af4d474bbd97 41
+          EOF
+          echo "TOTAL=$total FAIL=$failed"
+          test "$total" -eq 51
+          test "$failed" -eq 0
