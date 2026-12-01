@@ -1,0 +1,43 @@
+name: HOME-11C - integration contracts
+on:
+  push:
+    branches: [feature/home-11c-consolidated]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: PHP runtime
+        run: |
+          if ! command -v php8.3 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y php8.3-cli
+          fi
+          php8.3 -v
+      - name: Validate unchanged baseline and candidate
+        run: |
+          set -euo pipefail
+          p=plugins/forja-home-b5-votacao-02
+          test "$(git rev-parse HEAD:plugins/forja-mineira-builds)" = a2e2d3a3ac54ccfb7021c7dceb37af4d474bbd97
+          git diff --exit-code ae341e25402dbc0eafbea0c11e2304639d7c00a8 HEAD -- plugins/forja-home-b3-hotfix plugins/forja-home-b4-vencedor plugins/forja-home-correcao plugins/forja-home-v2 plugins/forja-mineira-builds
+          git diff --exit-code ae341e25402dbc0eafbea0c11e2304639d7c00a8 HEAD -- "$p/templates/home-b5.php" "$p/assets/js/home-b5.js" "$p/assets/css/home-b5.css"
+          git show ae341e25402dbc0eafbea0c11e2304639d7c00a8:"$p/forja-home-b5-votacao-02.php" > /tmp/b5-original.php
+          python3 - <<'PY'
+          from pathlib import Path
+          old=Path('/tmp/b5-original.php').read_text()
+          new=Path('plugins/forja-home-b5-votacao-02/forja-home-b5-votacao-02.php').read_text()
+          for start,end in [('    const PAGE_OPTION','    public static function init()'),('    private static function table()','    public static function admin_page()')]:
+              assert old[old.index(start):old.index(end)]==new[new.index(start):new.index(end)], 'vote contract changed'
+          print('PASS vote constants, activation, renderer B5, REST, validation, settings identical')
+          PY
+          find "$p" -type f -name '*.php' -print0 | xargs -0 -n1 php8.3 -n -d error_reporting=32767 -l
+          node --check "$p/assets/js/home-b5.js"
+          node --check "$p/assets/home-v2.js"
+      - name: Synthetic render and transition tests
+        run: php8.3 -n tests/home-11c/contracts.php
