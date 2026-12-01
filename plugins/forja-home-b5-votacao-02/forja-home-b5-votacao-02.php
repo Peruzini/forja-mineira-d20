@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Forja Mineira D20 — Home
  * Description: Home consolidada candidata; preserva votação 02, Radar, Hero, Biblioteca e Oficina no mesmo plugin B5.
- * Version: 2.0.0-rc.1
+ * Version: 2.0.0-rc.2
  * Author: Forja Mineira D20
  * Requires PHP: 7.4
  * Text Domain: forja-home-b5
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'FORJA_HOME_B5_VERSION', '2.0.0-rc.1' );
+define( 'FORJA_HOME_B5_VERSION', '2.0.0-rc.2' );
 define( 'FORJA_HOME_B5_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FORJA_HOME_B5_URL', plugin_dir_url( __FILE__ ) );
 
@@ -21,7 +21,6 @@ final class Forja_Home_B5 {
     const CANDIDATES = array( 'link' => 'Link', 'sauron' => 'Sauron', 'percy' => 'Percy Jackson' );
 
     public static function init() {
-        add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 25 );
         Forja_Home_Front_Page::init();
         Forja_Home_Renderer::init();
         add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
@@ -63,9 +62,7 @@ final class Forja_Home_B5 {
     }
 
     public static function enqueue() {
-        if ( ! is_front_page() || ! self::ready() ) { return; }
-        wp_enqueue_style( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/css/home-b5.css', array(), FORJA_HOME_B5_VERSION );
-        wp_enqueue_script( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/js/home-b5.js', array(), FORJA_HOME_B5_VERSION, true );
+        Forja_Home_Renderer::enqueue();
     }
 
     public static function home_shortcode( $output, $tag, $atts, $m ) {

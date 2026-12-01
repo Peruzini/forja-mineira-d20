@@ -15,6 +15,7 @@ final class Forja_Home_Renderer {
         '/ferramentas/chance-no-d20/' => 'forja_chance',
         '/ferramentas/gerador-de-npcs/' => 'forja_npcs',
     );
+    private static $navigation_source = false;
     public static function init() {
         add_action( 'wp', array( __CLASS__, 'take_ownership' ), 2 );
     }
@@ -28,16 +29,28 @@ final class Forja_Home_Renderer {
         remove_action( 'wp_enqueue_scripts', 'forja_home_b4_enqueue', 25 );
         remove_action( 'wp_enqueue_scripts', array( 'Forja_Home_V2_Candidate', 'enqueue' ), 200 );
         add_filter( 'do_shortcode_tag', array( __CLASS__, 'render' ), 120, 4 );
-        add_action( 'wp_enqueue_scripts', array( __CLASS__, 'fallback_style' ), 24 );
-        add_action( 'wp_enqueue_scripts', array( __CLASS__, 'editorial_assets' ), 200 );
+        add_action( 'wp_enqueue_scripts', array( 'Forja_Home_B5', 'enqueue' ), 200 );
+        add_action( 'wp_head', array( __CLASS__, 'navigation_head' ), 7 );
     }
-    public static function fallback_style() {
-        wp_enqueue_style( 'forja-home-b4-vencedor', FORJA_HOME_B5_URL . 'assets/css/b4-vencedor.css', array(), FORJA_HOME_B5_VERSION );
+    public static function enqueue() {
+        if ( ! Forja_Home_Front_Page::active() || ! defined( 'FMB_URL' ) || ! defined( 'FMB_VERSION' ) ) { return; }
+        $css = self::read( 'assets/css/home-b5.css' );
+        if ( false !== $css && '' !== trim( $css ) ) {
+            wp_enqueue_style( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/css/home-b5.css', array(), FORJA_HOME_B5_VERSION );
+        }
+        if ( is_readable( FORJA_HOME_B5_PATH . 'assets/js/home-b5.js' ) ) {
+            wp_enqueue_script( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/js/home-b5.js', array(), FORJA_HOME_B5_VERSION, true );
+        }
+        $nav = self::read( 'assets/js/home-navigation.js' );
+        // Do not disable the theme's controller if the replacement cannot be delivered.
+        if ( false !== $css && '' !== trim( $css ) && false !== $nav && '' !== trim( $nav ) && false === stripos( $nav, '</script' ) ) {
+            self::$navigation_source = $nav;
+            wp_dequeue_script( 'fmd20-navigation' );
+        }
     }
-    public static function editorial_assets() {
-        // 11D will consolidate CSS/JS and first-paint navigation. Preserve baseline order here.
-        wp_enqueue_style( 'forja-home-v2-candidate', FORJA_HOME_B5_URL . 'assets/home-v2.css', array(), FORJA_HOME_B5_VERSION );
-        wp_enqueue_script( 'forja-home-v2-candidate', FORJA_HOME_B5_URL . 'assets/home-v2.js', array(), FORJA_HOME_B5_VERSION, true );
+    public static function navigation_head() {
+        if ( ! Forja_Home_Front_Page::active() || false === self::$navigation_source ) { return; }
+        wp_print_inline_script_tag( self::$navigation_source, array( 'id' => 'forja-home-navigation-js' ) );
     }
     public static function published( $url, $shortcode = '' ) {
         $path = wp_parse_url( $url, PHP_URL_PATH );
