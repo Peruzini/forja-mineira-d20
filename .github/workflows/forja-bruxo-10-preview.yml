@@ -1,0 +1,123 @@
+name: Forja Bruxo 10 preview
+on:
+  push:
+    branches: ['feature/forja-bruxo-09']
+    paths: ['.github/workflows/forja-bruxo-10-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-09'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6d64862a32ca21c9c068849832021823d4127532
+          persist-credentials: false
+      - name: Verify frozen source and generate offline preview
+        run: |
+          set -euo pipefail
+          cd plugins/forja-mineira-guia-bruxo
+          php tests/migration.php
+          mkdir -p "$RUNNER_TEMP/forja-preview/capturas"
+          export OUT="$RUNNER_TEMP/forja-preview"
+          python3 - <<'PY'
+          import pathlib, os, json, hashlib, base64, subprocess, shutil
+          p=pathlib.Path('.')
+          out=pathlib.Path(os.environ['OUT'])
+          manifest=json.loads((p/'data/integration-09d.json').read_text())
+          for f,h in manifest['files'].items():
+              assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h, f
+          php="""define('ABSPATH',getcwd()); define('FMWLK_PATH',getcwd().'/'); define('FMWLK_URL',''); function esc_attr($v){return htmlspecialchars($v,ENT_QUOTES,'UTF-8');} function esc_url($v){return esc_attr($v);} function esc_html($v){return esc_attr($v);} require FMWLK_PATH.'includes/class-data.php'; $contract=FMWLK_Data::load(); if(!$contract){exit(1);} require FMWLK_PATH.'templates/guide.php';"""
+          fragment=subprocess.check_output(['php','-r',php]).decode()
+          assert 'data-fmwlk-root' in fragment and 'continue-na-forja' not in fragment
+          head='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Forja Mineira D20 | Guia Definitivo de Bruxo — Preview R30</title>'
+          shell='<style>html,body{margin:0;min-width:0}</style>'
+          (out/'index-external.html').write_text(head+shell+'<link rel="stylesheet" href="assets/css/guide.css"><script defer src="assets/js/guide.js"></script></head><body>'+fragment+'</body></html>',encoding='utf-8')
+          shutil.copytree(p/'assets',out/'assets')
+          css=(p/'assets/css/guide.css').read_text()
+          js=(p/'assets/js/guide.js').read_text()
+          images={i.name:'data:image/webp;base64,'+base64.b64encode(i.read_bytes()).decode() for i in (p/'assets/images').glob('*.webp') if '-s14-' not in i.name}
+          assert len(images)==9
+          assert 'function artPath(n){return root.dataset.fmwlkAssets+n}' in js
+          js=js.replace('function artPath(n){return root.dataset.fmwlkAssets+n}','const previewImages='+json.dumps(images,separators=(',',':'))+';function artPath(n){return previewImages[n]}')
+          fragment=fragment.replace('src="assets/images/hero.webp"','src="'+images['hero.webp']+'"')
+          assert 'src="data:image/webp;base64,' in fragment
+          assert '</script' not in js.lower()
+          (out/'index.html').write_text(head+shell+'<style>'+css+'</style></head><body>'+fragment+'<script>'+js+'</script></body></html>',encoding='utf-8')
+          (out/'LEIA-ME.txt').write_text('FORJA-BRUXO-01 | BLOCO 10 | R30\nFonte: 6d64862a32ca21c9c068849832021823d4127532\nAbra index.html diretamente em um navegador local (autônomo, sem instalação). index-external.html usa os assets originais separados. S14 e C09 permanecem bloqueados; não publique. Candidata editorial; licenciamento pendente. Não é pacote de instalação WordPress. Capturas Chromium em 1440, 768 e 390 px. O adaptador de imagem existe apenas no HTML autônomo; os assets originais permanecem intactos.\n',encoding='utf-8')
+          print('PASS: 18 hashes de integração; 15 WebPs copiados; 9 imagens incorporadas; dois HTMLs produzidos.')
+          PY
+      - name: Install Playwright Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/forja-preview-qa" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/forja-preview-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Validate local HTML and capture desktop tablet mobile
+        env:
+          NODE_PATH: ${{ runner.temp }}/forja-preview-qa/node_modules
+          OUT: ${{ runner.temp }}/forja-preview
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+          const {chromium}=require('playwright');
+          (async()=>{
+            const out=process.env.OUT,browser=await chromium.launch({headless:true}),report=[];
+            try{
+              for(const [label,width,height] of [['desktop',1440,1000],['tablet',768,1024],['mobile',390,844]]){
+                for(const file of ['index.html','index-external.html']){
+                  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+                  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>errors.push(r.url()+':'+r.failure()?.errorText));page.on('request',r=>requests.push(r.url()));
+                  await page.route(/^https?:\/\//,r=>r.abort());
+                  await page.goto(pathToFileURL(path.join(out,file)).href,{waitUntil:'load'});
+                  await page.locator('[data-fmwlk-ready="true"]').waitFor();
+                  const hero=await page.locator('.hero-paint').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]});
+                  if(hero[0]!==1983||hero[1]!==793)throw Error('Hero');
+                  if(await page.locator('.chapter').count()!==15)throw Error('chapter count');
+                  if(await page.locator('#continue-na-forja').count())throw Error('S14 exposed');
+                  if(file==='index.html')await page.screenshot({path:path.join(out,'capturas',label+'-hero.png'),animations:'disabled'});
+                  for(const i of [1,2,3,4]){
+                    await page.locator('[data-style="'+i+'"]').evaluate(el=>el.click());
+                    const portrait=await page.locator('#style-portrait').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]});
+                    if(!portrait[0]||!portrait[1])throw Error('portrait '+i);
+                    if(file==='index.html'&&i===1){await page.locator('#estilos').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'capturas',label+'-estilos.png'),animations:'disabled'});}
+                  }
+                  await page.locator('[data-level="20"]').evaluate(e=>e.click());
+                  if(await page.locator('#level-label').textContent()!=='20')throw Error('progression');
+                  await page.locator('[data-bp="RAJADA"]').evaluate(e=>e.click());
+                  await page.locator('#bp-level').selectOption('20');
+                  if(await page.locator('#bp-panel [data-bp-state]').getAttribute('data-bp-state')!=='RAJADA-20')throw Error('blueprint');
+                  if(errors.length||requests.some(x=>/-s14-/.test(x)||/^https?:/.test(x)))throw Error(JSON.stringify({errors,requests:requests.map(x=>x.slice(0,100))}));
+                  report.push({file,label,width,height,hero,portraits:4,chapters:15,errors:0,externalRequests:0,s14Requests:0});
+                  await page.close();
+                }
+              }
+            }finally{await browser.close()}
+            fs.writeFileSync(path.join(out,'relatorio-preview.json'),JSON.stringify(report,null,2));
+            console.log('PASS',JSON.stringify(report));
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Write checksums
+        run: |
+          cd "$RUNNER_TEMP/forja-preview"
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r30-preview
+          path: ${{ runner.temp }}/forja-preview/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r30-index
+          path: ${{ runner.temp }}/forja-preview/index.html
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r30-capturas
+          path: ${{ runner.temp }}/forja-preview/capturas/
+          retention-days: 30
+          if-no-files-found: error
