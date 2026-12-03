@@ -1,0 +1,94 @@
+name: HOME-11E - isolated WordPress runtime
+on:
+  push:
+    branches: [audit/home-11e-wordpress-runtime]
+permissions:
+  contents: read
+jobs:
+  wordpress-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: qa-local-only
+          MYSQL_DATABASE: forja_qa
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pqa-local-only"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install disposable WordPress
+        run: |
+          set -euo pipefail
+          export WP_PATH=/tmp/forja-wp
+          mkdir -p "$WP_PATH"
+          curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp-cli.phar
+          sudo install -m 755 /tmp/wp-cli.phar /usr/local/bin/wp
+          wp --info
+          wp core download --path="$WP_PATH"
+          wp config create --path="$WP_PATH" --dbname=forja_qa --dbuser=root --dbpass=qa-local-only --dbhost=127.0.0.1:3306 --skip-check
+          wp config set WP_HTTP_BLOCK_EXTERNAL true --raw --path="$WP_PATH"
+          wp config set WP_DEBUG true --raw --path="$WP_PATH"
+          wp config set WP_DEBUG_DISPLAY false --raw --path="$WP_PATH"
+          wp config set WP_DEBUG_LOG true --raw --path="$WP_PATH"
+          wp core install --path="$WP_PATH" --url=https://forjamineirad20.com.br --title="Forja QA local" --admin_user=qa_admin --admin_password=qa-local-password-only --admin_email=qa@example.invalid --skip-email
+          wp core version --path="$WP_PATH"
+          mkdir -p "$WP_PATH/wp-content/themes/forja-mineira-d20/assets" "$WP_PATH/wp-content/mu-plugins"
+          cp tests/home-11d/fixtures/theme-style.css "$WP_PATH/wp-content/themes/forja-mineira-d20/style.css"
+          cp tests/home-11d/fixtures/theme-navigation.js "$WP_PATH/wp-content/themes/forja-mineira-d20/assets/navigation.js"
+          cp tests/home-11e-runtime/theme/*.php "$WP_PATH/wp-content/themes/forja-mineira-d20/"
+          cp tests/home-11e-runtime/mu.php "$WP_PATH/wp-content/mu-plugins/fixture.php"
+          cp tests/home-11e-runtime/router.php "$WP_PATH/router.php"
+          cp -a plugins/forja-mineira-builds plugins/forja-home-b3-hotfix plugins/forja-home-b4-vencedor plugins/forja-home-correcao plugins/forja-home-v2 "$WP_PATH/wp-content/plugins/"
+          git archive ae341e25402dbc0eafbea0c11e2304639d7c00a8 plugins/forja-home-b5-votacao-02 | tar -x -C "$WP_PATH/wp-content"
+          wp theme activate forja-mineira-d20 --path="$WP_PATH"
+          wp plugin activate forja-mineira-builds forja-home-b3-hotfix forja-home-b4-vencedor forja-home-b5-votacao-02 forja-home-correcao forja-home-v2 --path="$WP_PATH"
+          wp rewrite structure '/%postname%/' --path="$WP_PATH"
+          wp eval-file tests/home-11e-runtime/setup.php --path="$WP_PATH"
+          php -S 127.0.0.1:8080 -t "$WP_PATH" "$WP_PATH/router.php" > /tmp/forja-wp-server.log 2>&1 &
+          echo "$WP_PATH" > /tmp/forja-wp-path
+          sleep 2
+      - name: Transition and rollback using real WordPress hooks and synthetic DB
+        run: |
+          set -euo pipefail
+          w=$(cat /tmp/forja-wp-path)
+          p="$w/wp-content/plugins"
+          python3 tests/home-11e-runtime/test.py original
+          snapshot() {
+            wp eval 'global $wpdb; echo hash("sha256",wp_json_encode([$wpdb->get_results("SELECT * FROM ".$wpdb->prefix."forja_b5_votes_02 ORDER BY id",ARRAY_A),get_option("forja_b5_duncan_page_id"),get_option("forja_b5_poll_02_open"),get_option("fmb_build_vote_counts"),get_option("fmb_build_vote_open"),get_option("fmb_build_vote_poll_id")]));' --path="$w"
+          }
+          baseline=$(snapshot)
+          mv "$p/forja-home-b5-votacao-02" /tmp/forja-b5-original
+          cp -a plugins/forja-home-b5-votacao-02 "$p/"
+          python3 tests/home-11e-runtime/test.py coexist
+          test "$(snapshot)" = "$baseline"
+          wp plugin deactivate forja-home-b3-hotfix forja-home-b4-vencedor forja-home-correcao forja-home-v2 --path="$w"
+          python3 tests/home-11e-runtime/test.py standalone
+          test "$(snapshot)" = "$baseline"
+          duncan=$(wp option get forja_b5_duncan_page_id --path="$w")
+          wp post update "$duncan" --post_status=draft --path="$w"
+          python3 tests/home-11e-runtime/test.py fallback
+          wp post update "$duncan" --post_status=publish --path="$w"
+          guide=$(wp eval 'echo get_page_by_path("melhores-magias-para-bruxo-dd-5e-2024")->ID;' --path="$w")
+          wp post update "$guide" --post_password=qa-protected --path="$w"
+          python3 tests/home-11e-runtime/test.py guide-fallback
+          wp post update "$guide" --post_password='' --path="$w"
+          mv "$p/forja-home-b5-votacao-02" /tmp/forja-b5-candidate
+          mv /tmp/forja-b5-original "$p/forja-home-b5-votacao-02"
+          wp plugin activate forja-home-b3-hotfix forja-home-b4-vencedor forja-home-correcao forja-home-v2 --path="$w"
+          python3 tests/home-11e-runtime/test.py rollback
+          test "$(snapshot)" = "$baseline"
+          echo 'PASS exact vote and options snapshot survives transition and rollback'
+          if test -f "$w/wp-content/debug.log"; then ! grep -Ei 'PHP (Fatal error|Parse error|Warning)' "$w/wp-content/debug.log"; fi
+      - name: Diagnostics
+        if: failure()
+        run: |
+          tail -100 /tmp/forja-wp-server.log || true
+          tail -100 /tmp/forja-wp/wp-content/debug.log || true

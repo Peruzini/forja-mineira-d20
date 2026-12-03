@@ -1,0 +1,1 @@
+<footer class="site-footer">Forja QA</footer><?php wp_footer();?></body></html>

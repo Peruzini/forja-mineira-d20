@@ -1,0 +1,1 @@
+<?php get_header(); ?><main id="qa-original-theme-home">Original theme front-page fallback</main><?php get_footer(); ?>
