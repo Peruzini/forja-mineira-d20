@@ -68,7 +68,7 @@ jobs:
               for(const [label,width,height] of [['desktop',1440,1000],['tablet',768,1024],['mobile',390,844]]){
                 for(const file of ['index.html','index-external.html']){
                   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
-                  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>errors.push(r.url()+':'+r.failure()?.errorText));page.on('request',r=>requests.push(r.url()));
+                  const errors=[],requests=[],portraitCancels=[];page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>{const u=r.url(),e=r.failure()?.errorText;if(e==='net::ERR_ABORTED'&&/^file:/.test(u)&&/\/(maera|rhazek|elyra|vaeros)-s02-recorte(?:-300w)?-aprovada\.webp$/.test(u))portraitCancels.push(u);else errors.push(u+':'+e);});page.on('request',r=>requests.push(r.url()));
                   await page.route(/^https?:\/\//,r=>r.abort());
                   await page.goto(pathToFileURL(path.join(out,file)).href,{waitUntil:'load'});
                   await page.locator('[data-fmwlk-ready="true"]').waitFor();
@@ -89,7 +89,7 @@ jobs:
                   await page.locator('#bp-level').selectOption('20');
                   if(await page.locator('#bp-panel [data-bp-state]').getAttribute('data-bp-state')!=='RAJADA-20')throw Error('blueprint');
                   if(errors.length||requests.some(x=>/-s14-/.test(x)||/^https?:/.test(x)))throw Error(JSON.stringify({errors,requests:requests.map(x=>x.slice(0,100))}));
-                  report.push({file,label,width,height,hero,portraits:4,chapters:15,errors:0,externalRequests:0,s14Requests:0});
+                  report.push({file,label,width,height,hero,portraits:4,chapters:15,errors:0,portraitSrcsetCancellations:portraitCancels.length,externalRequests:0,s14Requests:0});
                   await page.close();
                 }
               }
