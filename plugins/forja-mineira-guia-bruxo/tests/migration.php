@@ -12,7 +12,15 @@ $contract = FMWLK_Data::load();
 check(is_array($contract), 'contract valid');
 $manifest = json_decode(file_get_contents(FMWLK_PATH . 'data/migration-09c.json'), true);
 check($manifest['baseline'] === 'R25-08E' && $manifest['sourceChecksums'] === 102, 'source manifest');
+$integration = json_decode(file_get_contents(FMWLK_PATH . 'data/integration-09d.json'), true);
+check($integration['baseline'] === 'R25-08E' && $integration['clusterGate'] === false && $integration['sourceAssetsIdentical'] === true, 'integration manifest');
+check(count($integration['files']) === 18, 'integration files');
+foreach ($integration['files'] as $path => $sha) {
+    check(is_file(FMWLK_PATH . $path) && hash_file('sha256', FMWLK_PATH . $path) === $sha, 'integration hash ' . $path);
+}
+check(count(glob(FMWLK_PATH . 'assets/images/*.webp')) === 15, '15 WebP files');
 foreach ($manifest['files'] as $path => $sha) {
+    if (in_array($path, $integration['supersedes09C'], true)) { continue; }
     check(is_file(FMWLK_PATH . $path) && hash_file('sha256', FMWLK_PATH . $path) === $sha, 'migration hash ' . $path);
 }
 $projections = array();

@@ -8,7 +8,7 @@ final class FMWLK_Data {
     }
     public static function validate($data) {
         return is_array($data) && isset($data['schemaVersion'], $data['baseline'], $data['htmlSha256'], $data['anchors'], $data['gates'])
-            && isset($data['stage'], $data['externalHtmlSha256']) && '09C' === $data['stage']
+            && isset($data['stage'], $data['externalHtmlSha256']) && '09D' === $data['stage']
             && 'f0363f3b8d44b77d31ff1d713b8b722fa8988d09cbf946fec98a17e1819eab52' === $data['externalHtmlSha256']
             && 1 === $data['schemaVersion'] && 'R25-08E' === $data['baseline']
             && 'ec21ee6cd1b5c672247c0f8362cb1e42db82af5ed7af63b12a42f624cc7e8e36' === $data['htmlSha256']

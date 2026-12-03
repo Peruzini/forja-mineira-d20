@@ -1,0 +1,47 @@
+{
+  "baseline": "R25-08E",
+  "parent": "0fd6706471c17f33d6ee70d42de5b99d14d096f8",
+  "sourceExternalSha256": "f0363f3b8d44b77d31ff1d713b8b722fa8988d09cbf946fec98a17e1819eab52",
+  "files": {
+    "templates/guide.php": "da1ced280a0002e1cc738640994d55215e738228bb9b03e5c12f8adfe1b633af",
+    "assets/css/guide.css": "f225b92aff6b0a70b566771138f824c4670ff3df38bcd3375853daf5d05289bd",
+    "assets/js/guide.js": "b959f1af0d8e0fca8f6b44ca0f520e2b8b34af94cb74e91b761f0b8b8ca44f43",
+    "assets/images/elyra-s02-recorte-300w-aprovada.webp": "c0877c9eb26acf1a8dbd061a05eb0e2a749a2da23872ae3874b9f6d3a6eb136f",
+    "assets/images/elyra-s02-recorte-aprovada.webp": "f8f3285e3c12a96eb36571c63fe70ed1e5825719d2b7a1712a9f1e60ece96f42",
+    "assets/images/hero.webp": "cc5c2bf751a560184b90a15dcca44c4a1083259ff00377de485813b86f68fafc",
+    "assets/images/invocacoes-s14-compacto-aprovada.webp": "254da5f7bfa33dc782a72f4e5bcf53bb63b1bc72197800bd463572f2664732b8",
+    "assets/images/invocacoes-s14-desktop-aprovada.webp": "61b171b9f00c51f2e516bea0179857db4b6a5ac1a3d67d1df587580bb145fbc5",
+    "assets/images/maera-s02-recorte-300w-aprovada.webp": "c32a02514a928593b26d843ae8b9ceb283c8909737e7f881c39dd8dea6d26c70",
+    "assets/images/maera-s02-recorte-aprovada.webp": "0bf5ee4e22191bde74c8d272bfe70fddafd43c4c39023ed1e7bd0d168e23c04f",
+    "assets/images/magias-s14-compacto-aprovada.webp": "95dec502be06d24f9151a4fd9f77ba2ee84d22284cbdad02f3ed333548624dbe",
+    "assets/images/magias-s14-desktop-aprovada.webp": "93eac65419980d63e59e92d3271ed506606db62c4fb7104f823e8d5f6d33e4a9",
+    "assets/images/rhazek-s02-recorte-300w-aprovada.webp": "0ee6db4e5308febe2f8170ce21b019175a8b2caf69582fbaec838308df350c6b",
+    "assets/images/rhazek-s02-recorte-aprovada.webp": "e1d70c9f72553f12842e9df1414787b5ae5aab5ce8ea48815ae75adf8e9270bf",
+    "assets/images/talentos-s14-compacto-aprovada.webp": "8673bd032dd56a684851d55ff8c92cfa2dd62e312a627607b06de958f1274854",
+    "assets/images/talentos-s14-desktop-aprovada.webp": "a464d4ad2e886270aff638cf6d27a8a2f84c673c90c30fe366cf81811366737e",
+    "assets/images/vaeros-s02-recorte-300w-aprovada.webp": "3988a860b962faedefba367fc8802dbc994a64a4c809bfe1b5eb1e64f5fff8dd",
+    "assets/images/vaeros-s02-recorte-aprovada.webp": "a4be12f0ae09107b394bbde996221f78669619f65cbdcb00d831543d5ea8d546"
+  },
+  "supersedes09C": [
+    "templates/guide.php",
+    "assets/css/guide.css"
+  ],
+  "clusterGate": false,
+  "sourceAssetsIdentical": true,
+  "qa": {
+    "total": 9387,
+    "passed": 9387,
+    "failures": [],
+    "widths": [
+      1440,
+      1100,
+      1099,
+      768,
+      600,
+      599,
+      390,
+      360,
+      320
+    ]
+  }
+}

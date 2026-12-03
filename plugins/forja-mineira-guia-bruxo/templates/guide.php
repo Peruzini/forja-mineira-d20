@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 ?>
-<div class="fmwlk-guide" id="preview" data-fmwlk-root data-baseline="<?php echo esc_attr($contract['baseline']); ?>" data-fmwlk-stage="09C">
+<div class="fmwlk-guide" id="preview" data-fmwlk-root data-baseline="<?php echo esc_attr($contract['baseline']); ?>" data-fmwlk-stage="09D" data-fmwlk-assets="<?php echo esc_url(FMWLK_URL . 'assets/images/'); ?>">
   <a class="h7-skip" href="#conteudo-principal">Pular para o conteúdo do guia</a>
   <?php require FMWLK_PATH . 'templates/hero.php'; ?>
   <?php require FMWLK_PATH . 'templates/factbar.php'; ?>
@@ -26,5 +26,5 @@ if (!defined('ABSPATH')) { exit; }
     <?php require FMWLK_PATH . 'templates/sections/s16-referencias.php'; ?>
     </div>
   </div>
-  <footer class="scope" id="escopo"><strong>R25-08E — migração 09C.</strong> Consulta editorial restrita; interações e artes serão integradas na 09D. S14 bloqueada. C09 adiado. Não constitui homologação normativa. <a href="#indice">Voltar ao índice</a></footer>
+  <footer class="scope" id="escopo"><strong>R25-08E — integração 09D.</strong> Consulta editorial restrita; artes e interações integradas; validação técnica em curso. S14 bloqueada. C09 adiado. Não constitui homologação normativa. <a href="#indice">Voltar ao índice</a></footer>
 </div>
