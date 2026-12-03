@@ -1,0 +1,51 @@
+name: HOME-11D - assets and navigation
+on:
+  push:
+    branches: [feature/home-11d-assets-navigation]
+permissions:
+  contents: read
+jobs:
+  assets-navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify baseline and consolidated bundles
+        run: |
+          set -euo pipefail
+          p=plugins/forja-home-b5-votacao-02
+          git diff --exit-code 877a7e1cf8f85c205d254a7ce20528561d2cb375 HEAD -- plugins/forja-mineira-builds plugins/forja-home-b3-hotfix plugins/forja-home-b4-vencedor plugins/forja-home-correcao plugins/forja-home-v2 "$p/templates" "$p/guides.json" "$p/assets/images" "$p/assets/originals"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          base='877a7e1cf8f85c205d254a7ce20528561d2cb375'
+          p=Path('plugins/forja-home-b5-votacao-02')
+          def old(f): return subprocess.check_output(['git','show',base+':'+str(p/f)]).decode().replace('\r\n','\n')
+          def new(f): return (p/f).read_text()
+          css='\n\n'.join(old(f) for f in ['assets/css/b4-vencedor.css','assets/css/home-b5.css','assets/home-v2.css'])
+          assert new('assets/css/home-b5.css').startswith(css)
+          js=new('assets/js/home-b5.js')
+          assert old('assets/js/home-b5.js') in js
+          editorial=old('assets/home-v2.js').split("(()=>{if(!document.body.classList.contains('home'))return;")[0]
+          assert editorial in js and 'stopImmediatePropagation' not in js
+          assert not any((p/f).exists() for f in ['assets/css/b4-vencedor.css','assets/home-v2.css','assets/home-v2.js'])
+          main='forja-home-b5-votacao-02.php'
+          before,after=old(main),new(main)
+          for a,b in [('    const PAGE_OPTION','    public static function init()'),('    private static function table()','    public static function enqueue()'),('    public static function home_shortcode(','    public static function admin_page()')]:
+              assert before[before.index(a):before.index(b)]==after[after.index(a):after.index(b)]
+          print('PASS unchanged CSS cascade, vote and filters source, PHP vote contracts')
+          PY
+          if ! command -v php8.3 >/dev/null; then sudo apt-get update && sudo apt-get install -y php8.3-cli; fi
+          php8.3 -v
+          find "$p" -type f -name '*.php' -print0 | xargs -0 -n1 php8.3 -n -d error_reporting=32767 -l
+          node --check "$p/assets/js/home-b5.js"
+          node --check "$p/assets/js/home-navigation.js"
+          HOME_FIXTURE=/tmp/home-11d-fixture.json php8.3 -n tests/home-11d/contracts.php
+      - name: Browser tests with isolated fixture and mocked requests
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          google-chrome --version
+          node tests/home-11d/browser.cjs

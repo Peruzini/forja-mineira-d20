@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: Forja Mineira D20 — Home B5 (Votação 02)
- * Description: Substitui somente o shortcode de ciclo de builds na Home, com Duncan, Dr. Destino, votação 02 e Radar D&D. Mantém cabeçalho/footer do tema e os demais shortcodes B3.
- * Version: 1.0.2
+ * Plugin Name: Forja Mineira D20 — Home
+ * Description: Home consolidada candidata; preserva votação 02, Radar, Hero, Biblioteca e Oficina no mesmo plugin B5.
+ * Version: 2.0.0-rc.2
  * Author: Forja Mineira D20
  * Requires PHP: 7.4
  * Text Domain: forja-home-b5
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'FORJA_HOME_B5_VERSION', '1.0.2' );
+define( 'FORJA_HOME_B5_VERSION', '2.0.0-rc.2' );
 define( 'FORJA_HOME_B5_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FORJA_HOME_B5_URL', plugin_dir_url( __FILE__ ) );
 
@@ -21,9 +21,8 @@ final class Forja_Home_B5 {
     const CANDIDATES = array( 'link' => 'Link', 'sauron' => 'Sauron', 'percy' => 'Percy Jackson' );
 
     public static function init() {
-        add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 25 );
-        // B3 substitui o shortcode em 20, B4 troca o vencedor em 80. B5 processa depois.
-        add_filter( 'do_shortcode_tag', array( __CLASS__, 'home_shortcode' ), 120, 4 );
+        Forja_Home_Front_Page::init();
+        Forja_Home_Renderer::init();
         add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
         add_action( 'admin_menu', array( __CLASS__, 'admin_menu' ), 30 );
         add_action( 'admin_post_forja_b5_settings', array( __CLASS__, 'save_settings' ) );
@@ -63,9 +62,7 @@ final class Forja_Home_B5 {
     }
 
     public static function enqueue() {
-        if ( ! is_front_page() || ! self::ready() ) { return; }
-        wp_enqueue_style( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/css/home-b5.css', array(), FORJA_HOME_B5_VERSION );
-        wp_enqueue_script( 'forja-home-b5', FORJA_HOME_B5_URL . 'assets/js/home-b5.js', array(), FORJA_HOME_B5_VERSION, true );
+        Forja_Home_Renderer::enqueue();
     }
 
     public static function home_shortcode( $output, $tag, $atts, $m ) {
@@ -191,13 +188,13 @@ final class Forja_Home_B5 {
         ?>
         <div class="wrap"><h1>Forja Mineira D20 — Home B5 · Rodada 02</h1>
         <?php if ( isset( $_GET['updated'] ) ) : ?><div class="notice notice-success"><p>Configuração salva.</p></div><?php endif; ?>
-        <p>Substituição reversível do shortcode <code>[forja_home_build_cycle]</code>. Não modifica cabeçalho/footer do tema, B3, B4 ou guias.</p>
+        <p>Home consolidada no plugin existente. A votação 02 mantém o mesmo serviço, opções e tabela. Não modifica o tema ou guias.</p>
         <p><strong>Estado de publicação:</strong> <?php echo $duncan ? '<span style="color:green">PRONTA: build de Duncan publicada e vinculada</span>' : '<span style="color:#b32d2e">EM ESPERA: vincule uma página publicada de Duncan para exibir a B5</span>'; ?></p>
         <form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
             <input type="hidden" name="action" value="forja_b5_settings" /><?php wp_nonce_field( 'forja_b5_settings' ); ?>
             <table class="form-table"><tr><th scope="row"><label for="duncan_page_id">ID da página de Duncan</label></th><td>
                 <input type="number" min="0" id="duncan_page_id" name="duncan_page_id" value="<?php echo esc_attr( absint( get_option( self::PAGE_OPTION, 0 ) ) ); ?>" class="regular-text" />
-                <p class="description">Use o ID real da página publicada. Até isso acontecer, a Home B3/B4 permanece visível. Nenhuma URL fictícia é criada.</p></td></tr>
+                <p class="description">Use o ID real da página publicada. Até isso acontecer, o painel histórico permanece visível sem reabrir a votação 01. Nenhuma URL fictícia é criada.</p></td></tr>
                 <tr><th scope="row">Votação 02</th><td><label><input type="checkbox" name="poll_open" value="1" <?php checked( '1', get_option( self::OPEN_OPTION, '1' ) ); ?>/> Aceitar votos enquanto a B5 estiver publicada</label></td></tr></table>
             <?php submit_button( 'Salvar configuração' ); ?></form>
         <hr><h2>Resultados privados — Rodada 02</h2><p>Parciais não são exibidas na Home.</p>
@@ -209,5 +206,7 @@ final class Forja_Home_B5 {
         <?php
     }
 }
+require_once FORJA_HOME_B5_PATH . 'includes/home-front-page.php';
+require_once FORJA_HOME_B5_PATH . 'includes/home-renderer.php';
 register_activation_hook( __FILE__, array( 'Forja_Home_B5', 'activate' ) );
 Forja_Home_B5::init();

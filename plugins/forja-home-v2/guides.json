@@ -1,0 +1,72 @@
+[
+  {
+    "id": "talentos",
+    "cat": "Talentos",
+    "cls": "Bruxo",
+    "title": "Melhores Talentos para Bruxo",
+    "desc": "Compare escolhas por build e nível, requisitos e sinergias para seu estilo de jogo.",
+    "file": "guia-talentos-bruxo-hero-rhazek-aprovada.webp",
+    "url": "https://forjamineirad20.com.br/melhores-talentos-para-bruxo-dnd-2024/",
+    "pos": "74% center",
+    "cta": "Comparar talentos",
+    "src": "%%ASSET_BASE%%assets/originals/f360ed47154a5d25.webp",
+    "w": 1672,
+    "h": 941
+  },
+  {
+    "id": "magias",
+    "cat": "Magias",
+    "cls": "Bruxo",
+    "title": "Melhores Magias para Bruxo",
+    "desc": "94 magias por nível, função e uso prático.",
+    "file": "elyra-guia-magias-portal-aprovada.webp",
+    "url": "https://forjamineirad20.com.br/melhores-magias-para-bruxo-dd-5e-2024/",
+    "pos": "center 38%",
+    "cta": "Explorar magias",
+    "src": "%%ASSET_BASE%%assets/originals/1caf2e994fab7513.webp",
+    "w": 1000,
+    "h": 1250
+  },
+  {
+    "id": "invocacoes",
+    "cat": "Invocações",
+    "cls": "Bruxo",
+    "title": "Melhores Invocações Místicas para Bruxo",
+    "desc": "Quatro estilos de jogo · escolhas por nível e função.",
+    "file": "home-featured-guide-invocacoes.webp",
+    "url": "https://forjamineirad20.com.br/melhores-invocacoes-para-bruxo-dnd-2024/",
+    "pos": "74% center",
+    "cta": "Escolher invocações",
+    "src": "%%ASSET_BASE%%assets/originals/afe812f9cad3f3a8.webp",
+    "w": 1600,
+    "h": 533
+  },
+  {
+    "id": "itens",
+    "cat": "Itens",
+    "cls": "Bruxo",
+    "title": "Melhores Itens para Bruxo",
+    "desc": "Equipamentos e prioridades · níveis 1–5.",
+    "file": "elyra-guia-itens-card-aprovada.webp",
+    "url": "https://forjamineirad20.com.br/melhores-itens-para-bruxo-dnd-5e/",
+    "pos": "center 26%",
+    "cta": "Comparar itens",
+    "src": "%%ASSET_BASE%%assets/originals/fc29a90dc88bc24f.webp",
+    "w": 1122,
+    "h": 1402
+  },
+  {
+    "id": "conjuradores",
+    "cat": "Itens",
+    "cls": "Conjuradores",
+    "title": "10 Melhores Itens Mágicos para Conjuradores",
+    "desc": "10 itens para defesa, mobilidade e versatilidade.",
+    "file": "guia-itens-conjuradores-hero-vaeros-aprovada.webp",
+    "url": "https://forjamineirad20.com.br/itens-magicos-conjuradores-dnd-2024/",
+    "pos": "64% center",
+    "cta": "Ver recomendações",
+    "src": "%%ASSET_BASE%%assets/originals/9828453ecc940bd9.webp",
+    "w": 1983,
+    "h": 793
+  }
+]
