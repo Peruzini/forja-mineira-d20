@@ -52,7 +52,8 @@ jobs:
           wp plugin activate forja-mineira-builds forja-home-b3-hotfix forja-home-b4-vencedor forja-home-b5-votacao-02 forja-home-correcao forja-home-v2 --path="$WP_PATH"
           wp rewrite structure '/%postname%/' --path="$WP_PATH"
           wp eval-file tests/home-11e-runtime/setup.php --path="$WP_PATH"
-          php -S 127.0.0.1:8080 -t "$WP_PATH" "$WP_PATH/router.php" > /tmp/forja-wp-server.log 2>&1 &
+          php -d opcache.enable_cli=0 -d opcache.enable=0 -S 127.0.0.1:8080 -t "$WP_PATH" "$WP_PATH/router.php" > /tmp/forja-wp-server.log 2>&1 &
+          echo $! > /tmp/forja-wp-pid
           echo "$WP_PATH" > /tmp/forja-wp-path
           sleep 2
       - name: Transition and rollback using real WordPress hooks and synthetic DB
@@ -60,6 +61,13 @@ jobs:
           set -euo pipefail
           w=$(cat /tmp/forja-wp-path)
           p="$w/wp-content/plugins"
+          restart_php() {
+            kill "$(cat /tmp/forja-wp-pid)"
+            sleep 1
+            php -d opcache.enable_cli=0 -d opcache.enable=0 -S 127.0.0.1:8080 -t "$w" "$w/router.php" >> /tmp/forja-wp-server.log 2>&1 &
+            echo $! > /tmp/forja-wp-pid
+            sleep 2
+          }
           python3 tests/home-11e-runtime/test.py original
           snapshot() {
             wp eval 'global $wpdb; echo hash("sha256",wp_json_encode([$wpdb->get_results("SELECT * FROM ".$wpdb->prefix."forja_b5_votes_02 ORDER BY id",ARRAY_A),get_option("forja_b5_duncan_page_id"),get_option("forja_b5_poll_02_open"),get_option("fmb_build_vote_counts"),get_option("fmb_build_vote_open"),get_option("fmb_build_vote_poll_id")]));' --path="$w"
@@ -67,6 +75,10 @@ jobs:
           baseline=$(snapshot)
           mv "$p/forja-home-b5-votacao-02" /tmp/forja-b5-original
           cp -a plugins/forja-home-b5-votacao-02 "$p/"
+          grep -F 'Version: 2.0.0-rc.2' "$p/forja-home-b5-votacao-02/forja-home-b5-votacao-02.php"
+          diff -qr plugins/forja-home-b5-votacao-02 "$p/forja-home-b5-votacao-02"
+          wp plugin get forja-home-b5-votacao-02 --field=version --path="$w"
+          restart_php
           python3 tests/home-11e-runtime/test.py coexist
           test "$(snapshot)" = "$baseline"
           wp plugin deactivate forja-home-b3-hotfix forja-home-b4-vencedor forja-home-correcao forja-home-v2 --path="$w"
@@ -83,6 +95,7 @@ jobs:
           mv "$p/forja-home-b5-votacao-02" /tmp/forja-b5-candidate
           mv /tmp/forja-b5-original "$p/forja-home-b5-votacao-02"
           wp plugin activate forja-home-b3-hotfix forja-home-b4-vencedor forja-home-correcao forja-home-v2 --path="$w"
+          restart_php
           python3 tests/home-11e-runtime/test.py rollback
           test "$(snapshot)" = "$baseline"
           echo 'PASS exact vote and options snapshot survives transition and rollback'
