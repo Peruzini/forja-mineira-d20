@@ -5,3 +5,8 @@ add_action('init',function(){
  add_shortcode($tag,static function($atts=[],$content=null,$tag=''){return '<p>QA fixture editorial</p>';});
  }
 });
+
+// Disable core update probes in this disposable, network-blocked installation only.
+foreach (['load-plugins.php','load-update-core.php','load-update.php','admin_init'] as $hook) {
+ foreach (['wp_update_plugins','wp_update_themes','wp_version_check','_maybe_update_plugins','_maybe_update_themes','_maybe_update_core'] as $cb) remove_action($hook,$cb);
+}

@@ -27,7 +27,11 @@ else:
  ok('id="qa-original-theme-home"' not in h,'static page template selected')
  ok('data-forja-b5-vote="02"' in h,'poll 02 active')
  if phase in ['coexist','standalone']:
-  ok('id="forja-home-navigation-js"' in h and 'id="fmd20-navigation-js"' not in h,'one Home navigation controller')
+  # WordPress may emit either quote style for attributes.
+  ids=re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']',h)
+  print('NAV_IDS='+json.dumps([x for x in ids if 'navigation' in x or 'forja-home' in x]))
+  print('NAV_TAGS='+json.dumps([x[:300] for x in re.findall(r'<script\b[^>]*>',h) if 'navigation' in x or 'home-b5' in x]))
+  ok(ids.count('forja-home-navigation-js')==1 and ids.count('fmd20-navigation-js')==0,'one Home navigation controller')
   ok('forja-home-v2-candidate-css' not in h and 'forja-home-b4-vencedor-css' not in h,'old CSS handles absent')
   ok(h.count('id="forja-home-b5-css"')+h.count("id='forja-home-b5-css'")==1,'one consolidated stylesheet')
   ok(h.count('id="forja-home-b5-js"')+h.count("id='forja-home-b5-js'")==1,'one consolidated script')

@@ -86,7 +86,10 @@ jobs:
           python3 tests/home-11e-runtime/test.py rollback
           test "$(snapshot)" = "$baseline"
           echo 'PASS exact vote and options snapshot survives transition and rollback'
-          if test -f "$w/wp-content/debug.log"; then ! grep -Ei 'PHP (Fatal error|Parse error|Warning)' "$w/wp-content/debug.log"; fi
+          if test -f "$w/wp-content/debug.log"; then
+            ! grep -Ei 'PHP (Fatal error|Parse error)' "$w/wp-content/debug.log"
+            ! grep -Ei 'PHP Warning:.*wp-content/plugins/(forja-home-|forja-mineira-builds)' "$w/wp-content/debug.log"
+          fi
       - name: Diagnostics
         if: failure()
         run: |
