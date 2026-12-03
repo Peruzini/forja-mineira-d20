@@ -19,3 +19,22 @@ jobs:
           php --version
           node --version
           bash plugins/forja-mineira-guia-bruxo/tests/run.sh
+
+  php74:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-09'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 7.4 compatibility (isolated CLI)
+        run: |
+          docker run --rm --network none \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/plugins/forja-mineira-guia-bruxo,target=/guide,readonly" \
+            --workdir /guide php:7.4.33-cli sh -ec '
+              php --version
+              php -r "exit(PHP_VERSION_ID >= 70400 && PHP_VERSION_ID < 70500 ? 0 : 1);"
+              find . -name "*.php" -type f -print0 | xargs -0 -n1 php -l
+              for scenario in editor public absent collision replace wrongtype zeroid nopost nonsingular; do
+                php tests/smoke.php "$scenario"
+              done
+              php tests/migration.php
+            '
