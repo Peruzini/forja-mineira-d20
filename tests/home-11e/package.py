@@ -39,6 +39,15 @@ def embedded(m):
  return data
 # Only source image URLs are replaced; canonical links remain clickable.
 body=re.sub(r'https://forjamineirad20\.com\.br/wp-content/(?:plugins|themes)/[^"\'<>\s]+?\.(?:webp|png)(?:\?ver=[^"\'<>\s]+)?',embedded,body)
+# The JSON script uses escaped slashes; localize those sources before the filters re-render.
+def localize_data(m):
+ guides=json.loads(m.group(2))
+ for guide in guides:
+  match=re.fullmatch(r'https://forjamineirad20\.com\.br/wp-content/(?:plugins|themes)/[^"\s]+?\.(?:webp|png)(?:\?ver=[^"\s]+)?',guide['src'])
+  if not match:raise RuntimeError('Unexpected guide source '+guide['id'])
+  guide['src']=embedded(match)
+ return m.group(1)+json.dumps(guides,ensure_ascii=False).replace('<','\\u003c')+m.group(3)
+body=re.sub(r'(<script type="application/json" id="fv2-data">)(.*?)(</script>)',localize_data,body,flags=re.S)
 # Freeze only the fixture article, never pretend it is the live feed.
 body=body.replace('Notícia sintética dinâmica','Notícia de demonstração do Radar').replace(site+'/noticia-sintetica/',site+'/radar-dnd/')
 # Ensure preview never sends a request to a production voting endpoint.
