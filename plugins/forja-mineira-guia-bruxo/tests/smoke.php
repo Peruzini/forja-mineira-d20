@@ -48,7 +48,7 @@ $html = FMWLK_Renderer::render(array('qa'=>'1','url'=>'https://example.invalid')
 check($editor ? false !== strpos($html, 'data-fmwlk-root') : '' === $html, 'render restricted');
 check('' === FMWLK_Renderer::render(), 'no duplicate');
 check(count($styles) === ($editor ? 1 : 0) && count($scripts) === ($editor ? 1 : 0), 'conditional assets once');
-check(false === strpos($html,'continue-na-forja') && false === strpos($html,'<main') && false === strpos($html,'<h1') && false === strpos($html,'<script'), 'no cluster or nested landmarks');
+check(false === strpos($html,'continue-na-forja') && false === strpos($html,'<main') && false === strpos($html,'<script'), 'no cluster or nested main or inline script');
 $data = FMWLK_Data::load();
 check(is_array($data) && count($data['anchors']) === 16, 'contract loaded');
 foreach (array('publicRuntime','cluster','c09') as $key) {

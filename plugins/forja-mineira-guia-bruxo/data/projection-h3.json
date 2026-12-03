@@ -1,0 +1,448 @@
+{
+  "levels": [
+    [
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      2,
+      1,
+      0
+    ],
+    [
+      3,
+      3,
+      2,
+      4,
+      2,
+      2,
+      0
+    ],
+    [
+      4,
+      3,
+      3,
+      5,
+      2,
+      2,
+      0
+    ],
+    [
+      5,
+      5,
+      3,
+      6,
+      2,
+      3,
+      0
+    ],
+    [
+      6,
+      5,
+      3,
+      7,
+      2,
+      3,
+      0
+    ],
+    [
+      7,
+      6,
+      3,
+      8,
+      2,
+      4,
+      0
+    ],
+    [
+      8,
+      6,
+      3,
+      9,
+      2,
+      4,
+      0
+    ],
+    [
+      9,
+      7,
+      3,
+      10,
+      2,
+      5,
+      0
+    ],
+    [
+      10,
+      7,
+      4,
+      10,
+      2,
+      5,
+      0
+    ],
+    [
+      11,
+      7,
+      4,
+      11,
+      3,
+      5,
+      1
+    ],
+    [
+      12,
+      8,
+      4,
+      11,
+      3,
+      5,
+      1
+    ],
+    [
+      13,
+      8,
+      4,
+      12,
+      3,
+      5,
+      2
+    ],
+    [
+      14,
+      8,
+      4,
+      12,
+      3,
+      5,
+      2
+    ],
+    [
+      15,
+      9,
+      4,
+      13,
+      3,
+      5,
+      3
+    ],
+    [
+      16,
+      9,
+      4,
+      13,
+      3,
+      5,
+      3
+    ],
+    [
+      17,
+      9,
+      4,
+      14,
+      4,
+      5,
+      4
+    ],
+    [
+      18,
+      10,
+      4,
+      14,
+      4,
+      5,
+      4
+    ],
+    [
+      19,
+      10,
+      4,
+      15,
+      4,
+      5,
+      4
+    ],
+    [
+      20,
+      10,
+      4,
+      15,
+      4,
+      5,
+      4
+    ]
+  ],
+  "progress": [
+    [
+      "1",
+      "Invocações Místicas (Eldritch Invocations) e Magia de Pacto (Pact Magic)",
+      "Escolha seu motor de jogo",
+      "Escolha a invocação de acordo com a rotina desejada; selecione duas magias que atendam problemas diferentes.",
+      "Não antecipar patrono, Explosão Agonizante ou invocações de nível 2. Não confundir duas magias preparadas com dois espaços."
+    ],
+    [
+      "2",
+      "Astúcia Mágica (Magical Cunning)",
+      "Consolide a rotina",
+      "Escolha duas invocações complementares, uma magia de 1º círculo e avalie uma troca opcional.",
+      "Não usar Astúcia como ação de combate instantânea, nem tratar a recuperação como ilimitada."
+    ],
+    [
+      "3",
+      "Subclasse de Bruxo (Warlock Subclass)",
+      "Defina o patrono",
+      "Escolha patrono permitido pela mesa, confira magias sempre preparadas e selecione uma nova magia de até 2º círculo.",
+      "Não confundir patrono com pacto; não contar magias automáticas no limite de Magia de Pacto."
+    ],
+    [
+      "4",
+      "Melhoria de Atributo (Ability Score Improvement) ou talento elegível",
+      "Aprimore atributos e ferramentas",
+      "Use a rota de talentos da Forja conforme os atributos reais; selecione um truque complementar e uma magia de até 2º círculo.",
+      "Não assumir aumento de CAR se o talento não concede o atributo escolhido; não repetir talento não repetível."
+    ],
+    [
+      "5",
+      "",
+      "Primeiro grande salto",
+      "Selecione duas invocações que preservem seu motor; acrescente uma magia capaz de mudar um encontro.",
+      "Não presumir Ataque Extra sem Lâmina Sedenta; não combinar magias de concentração simultaneamente."
+    ],
+    [
+      "6",
+      "Característica de patrono (Subclass Feature)",
+      "Aproveite a subclasse",
+      "Leia a característica específica; escolha uma magia que cubra uma lacuna do grupo; confira se já é concedida pelo patrono.",
+      "Não atribuir a todos os patronos a mesma habilidade ou ação."
+    ],
+    [
+      "7",
+      "",
+      "Amplie o alcance tático",
+      "Escolha uma invocação de acordo com necessidade real e uma magia de até 4º círculo.",
+      "Não trocar uma invocação que sustenta outra já selecionada; não gastar slot alto em magia de baixo impacto sem motivo."
+    ],
+    [
+      "8",
+      "Melhoria de Atributo (Ability Score Improvement) ou talento elegível",
+      "Feche a base de atributos",
+      "Avalie o alvo CAR20 da rota inicial, escolha talento elegível e uma magia de até 4º círculo.",
+      "Não ultrapassar o limite de atributo nem presumir que CAR20 seja obrigatório em toda construção."
+    ],
+    [
+      "9",
+      "Contato com o Patrono (Contact Patron)",
+      "Chegue ao teto da Magia de Pacto",
+      "Escolha a nova invocação e uma magia de até 5º círculo. Registre Contato com Outro Plano (Contact Other Plane) como concessão separada e use o contato gratuito conforme a regra.",
+      "Não contar a magia concedida no limite, nem interpretar a consulta como conhecimento ilimitado do patrono."
+    ],
+    [
+      "10",
+      "Característica de patrono (Subclass Feature)",
+      "Refine a especialização",
+      "Selecione um truque complementar, avalie a nova característica e troque uma magia elegível se necessário.",
+      "Não adicionar uma 11ª magia de pacto ou uma oitava invocação por engano."
+    ],
+    [
+      "11",
+      "Arcano Místico (Mystic Arcanum), 6º círculo",
+      "Mude a economia de recursos",
+      "Escolha uma nova magia de até 5º círculo e um arcano de 6º; avalie o custo material e a frequência de uso.",
+      "Não tratar o arcano como espaço de magia de 6º círculo nem recuperá-lo em descanso curto."
+    ],
+    [
+      "12",
+      "Melhoria de Atributo (Ability Score Improvement) ou talento elegível",
+      "Especialize a construção",
+      "Use a matriz de talentos e escolha invocação com requisitos atendidos; revise opções de concentração e defesa.",
+      "Não conceder ataques extras automaticamente nem escolher talento marcial sem atributos/arma exigidos."
+    ],
+    [
+      "13",
+      "Arcano Místico (Mystic Arcanum), 7º círculo",
+      "Amplie as soluções de alto nível",
+      "Escolha um arcano que resolva problemas diferentes dos recursos existentes; acrescente magia de até 5º círculo.",
+      "Não usar dois arcanos de 6º como substituto do arcano de 7º; não presumir acesso a componentes caros."
+    ],
+    [
+      "14",
+      "Característica de patrono (Subclass Feature)",
+      "Domine o patrono",
+      "Revise como a característica modifica a rotação e, se necessário, faça uma troca permitida de magia, truque ou invocação.",
+      "Não adicionar novos recursos da tabela além do que a subclasse realmente concede."
+    ],
+    [
+      "15",
+      "Arcano Místico (Mystic Arcanum), 8º círculo",
+      "Diversifique sem dispersar",
+      "Escolha o arcano e uma nova invocação com função clara; mantenha o núcleo da build.",
+      "Não escolher controle concentrado sem avaliar concorrência; Visão da Bruxa tem condições próprias."
+    ],
+    [
+      "16",
+      "Melhoria de Atributo (Ability Score Improvement) ou talento elegível",
+      "Corrija o gargalo",
+      "Consulte principal e alternativas da trilha escolhida; verifique atributos, pré-requisitos e escolhas anteriores.",
+      "Não tratar especialização marcial aberta como talento automaticamente concedido."
+    ],
+    [
+      "17",
+      "Arcano Místico (Mystic Arcanum), 9º círculo",
+      "Alcance o ápice dos arcanos",
+      "Selecione o arcano final e mais uma magia de pacto; compare impacto diário, concentração e recursos materiais.",
+      "Não presumir espaços de 6º–9º círculo; não usar a escala de truques pelo nível de classe em multiclasse."
+    ],
+    [
+      "18",
+      "",
+      "Complete as invocações",
+      "Escolha uma opção elegível que resolva uma lacuna; considere repetibilidade apenas com chave distinta válida.",
+      "Não confundir vaga adicional com acesso obrigatório a uma invocação inédita de nível 18."
+    ],
+    [
+      "19",
+      "Dádiva Épica (Epic Boon) ou outro talento elegível",
+      "Escolha seu refinamento épico",
+      "Escolha conforme atributos, frequência de testes, mobilidade ou ataque; confira limites próprios da dádiva.",
+      "Não assumir que toda dádiva serve para qualquer estilo ou aplicar benefícios de dois talentos."
+    ],
+    [
+      "20",
+      "Mestre Místico (Eldritch Master)",
+      "Otimize a gestão final",
+      "Planeje o momento de recuperar os quatro espaços; revise uma troca permitida se o contexto exigir.",
+      "Não recuperar Arcanos Místicos, usos de patrono ou outros recursos por meio de Mestre Místico."
+    ]
+  ],
+  "notes": [
+    [
+      "Mente Mística protege concentração; Armadura das Sombras se defesa vale mais.",
+      "Pacto da Lâmina define arma; Armadura das Sombras somente se adiar o pacto.",
+      "Pacto do Tomo; Mente Mística apenas se adiar o livro.",
+      "Pacto da Corrente; Mente Mística apenas se adiar familiar. Reserve componente consumido."
+    ],
+    [
+      "Agonizante e Repulsiva sobre Rajada; Lança Mística se alcance for o gargalo.",
+      "Mente Mística e Agonizante; Vigor Infernal se PV temporários valem mais.",
+      "Mente Mística e Agonizante; Visões Nebulosas se exploração vale mais.",
+      "Mente Mística e Agonizante; Visões Nebulosas se reconhecimento criativo for mais frequente."
+    ],
+    [
+      "Arquifada e Grande Antigo para mobilidade/controle; Ínfero se sobrevivência por derrotas importa.",
+      "Ínfero ou Arquifada pela defesa/mobilidade; Celestial se falta suporte.",
+      "Celestial ou Grande Antigo para suporte/informação; Arquifada se reposicionamento domina.",
+      "Grande Antigo ou Arquifada para informação/mobilidade; Celestial se cura for prioridade."
+    ],
+    [
+      "RC-04; Estilhaço Mental para salvaguarda, Ilusão Menor para utilidade.",
+      "BL-04; Mãos Mágicas ou Estilhaço Mental complementam arma.",
+      "TO-04; Mãos Mágicas ou Prestidigitação apenas se não concedidas.",
+      "CO-04; Ilusão Menor ou Estilhaço Mental amplia opções."
+    ],
+    [
+      "Visões Nebulosas e Lança Mística; Visão do Diabo se equipe coordena escuridão.",
+      "Lâmina Sedenta; Golpe Místico pontual, Vigor Infernal se defesa importa.",
+      "Visões Nebulosas e Máscara de Muitas Faces; Mestre de Muitas Formas se alteração física importa.",
+      "Investimento do Mestre da Corrente e Explosão Repulsiva; Olhar de Duas Mentes se informação prevalecer."
+    ],
+    [
+      "Nova característica para distância/controle; Contramágica se falta reação.",
+      "Ajuste defesa conforme patrono; proteção sem concentração se já sustenta efeito.",
+      "Cubra utilidade e dissipação; Voo quando verticalidade importa.",
+      "Integre familiar e patrono sem presumir ação bônus livre."
+    ],
+    [
+      "Visão do Diabo se visão é problema; Sussurros do Túmulo se investigação domina.",
+      "Vigor Infernal sem acumular PV temporários; Passo Ascendente para verticalidade.",
+      "Sussurros do Túmulo ou Passo Ascendente conforme exploração.",
+      "Visões Nebulosas; Sussurros do Túmulo se investigação domina."
+    ],
+    [
+      "RC-08: CAR20 se possível; Resiliente se CAR resolvido e concentração crítica.",
+      "BL-08: CAR20 ou talento marcial elegível; FOR/DES.",
+      "TO-08: CAR20 ou suporte/concentração.",
+      "CO-08: CAR20 ou defesa/concentração; confira familiar."
+    ],
+    [
+      "Visões de Reinos Distantes; Presente dos Protetores só com Tomo.",
+      "Bebedor de Vida; Visões de Reinos Distantes se dano já coberto.",
+      "Presente dos Protetores; Visões de Reinos Distantes se informação prioritária.",
+      "Visões de Reinos Distantes; Sussurros do Túmulo se informação pós-combate importa."
+    ],
+    [
+      "Ilusão Menor ou Soar os Mortos se não conhecido.",
+      "Estilhaço Mental ou Soar os Mortos sem ataque.",
+      "Prestidigitação ou Estilhaço Mental sem duplicar concessões.",
+      "Estilhaço Mental ou Ilusão Menor conforme lacuna."
+    ],
+    [
+      "Olhar Maligno para controle prolongado ou Círculo da Morte em área aberta.",
+      "Invocar Ínfero se componente/concentração disponíveis; Visão Verdadeira se sentidos importam.",
+      "Caldeirão Borbulhante de Tasha se componente/logística; Visão Verdadeira se sentidos importam.",
+      "Invocar Ínfero se outra criatura não sobrecarrega; Olhar Maligno se controle melhor."
+    ],
+    [
+      "RC-12: concentração; Armadura das Sombras se melhora CA, Máscara de Muitas Faces se utilidade.",
+      "Lâmina Devoradora exige Sedenta; BL-12 depende de arma e atributos.",
+      "Visões de Reinos Distantes ou Olhar de Duas Mentes; TO-12 suporte/concentração.",
+      "Sussurros do Túmulo ou Olhar de Duas Mentes; CO-12 sobrevivência/versatilidade."
+    ],
+    [
+      "Jaula de Força se componente consumido e concentração viáveis; Dedo da Morte se alvo único.",
+      "Dedo da Morte distante; Jaula de Força se custo viável.",
+      "Viagem Planar se haste sintonizada; Jaula de Força condicionada.",
+      "Jaula de Força para contenção; Forma Etérea para exploração pessoal."
+    ],
+    [
+      "Último recurso de patrono para controle e posicionamento.",
+      "Defesa e ações concorrentes; não comprometer ataques sem motivo.",
+      "Característica final como ferramenta, não substituição universal.",
+      "Ação bônus/reação do patrono pode competir com familiar."
+    ],
+    [
+      "Visão da Bruxa; Confusão Mental ou Palavra de Poder: Atordoar conforme alvo.",
+      "Visão da Bruxa ou Passo Ascendente; Palavra de Poder: Atordoar.",
+      "Visão da Bruxa ou Olhar de Duas Mentes; Semiplano/Loquacidade.",
+      "Visão da Bruxa ou Olhar de Duas Mentes; Dominar Monstro ou Confusão Mental."
+    ],
+    [
+      "RC-16: mobilidade, perícia ou suporte.",
+      "BL-16: escolha marcial ainda aberta; não inventar principal.",
+      "TO-16: perícia, mobilidade ou concentração.",
+      "CO-16: perícia, mobilidade ou infiltração; não repetir."
+    ],
+    [
+      "Premonição ou Polimorfia Verdadeira conforme dia/concentração.",
+      "Premonição para ataques; Polimorfia Verdadeira para transformação.",
+      "Polimorfia Verdadeira para utilidade; Premonição para apoio.",
+      "Premonição ou Polimorfia Verdadeira; gestão de criaturas."
+    ],
+    [
+      "Sussurros do Túmulo ou Máscara de Muitas Faces.",
+      "Visões Nebulosas ou Máscara de Muitas Faces.",
+      "Explosão Repulsiva se Rajada conhecida; Armadura das Sombras se melhora CA.",
+      "Máscara de Muitas Faces ou Olhar de Duas Mentes."
+    ],
+    [
+      "RC-19: controle, ataque e posição; requisitos.",
+      "BL-19: Proeza de Combate se arma justifica.",
+      "TO-19: Destino, Perícia ou Visão Verdadeira.",
+      "CO-19: Destino ou Viagem Dimensional; requisitos."
+    ],
+    [
+      "Recupere slots após controle decisivo; mantenha dano de rotina.",
+      "Recupere após buffs ou Golpe Místico; não gastar a cada ataque.",
+      "Reserve recuperação para próxima cena; rituais sem slot.",
+      "Planeje slots e familiar; Mestre Místico não recarrega outros recursos."
+    ]
+  ]
+}

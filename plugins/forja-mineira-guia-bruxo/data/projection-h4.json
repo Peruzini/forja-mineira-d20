@@ -1,0 +1,840 @@
+{
+  "patrons": [
+    [
+      "Patrono Arquifada (Archfey Patron)",
+      "Mobilidade e controle posicional; teleporte ajuda a criar distância ou alcançar um alvo.",
+      "Passo Nebuloso com reserva própria, opções de reposicionamento e defesa reativa.",
+      "Usos limitados, alcance, gatilhos e disputa de ação bônus/reação.",
+      "Player’s Handbook (2024)"
+    ],
+    [
+      "Patrono Ínfero (Fiend Patron)",
+      "Pressão ofensiva e defesa que recompensa derrotas de inimigos.",
+      "PV temporários condicionais, dano em área e resistência adaptável.",
+      "Poucos inimigos ou chefes isolados reduzem gatilhos de queda; slots e tipos de dano importam.",
+      "Player’s Handbook (2024)"
+    ],
+    [
+      "Patrono Celestial (Celestial Patron)",
+      "Suporte restaurativo sem abandonar a rotina ofensiva.",
+      "Reserva de cura separada dos slots e proteção coletiva nos níveis superiores.",
+      "Dados de cura finitos, concorrência de ação bônus, componentes de restauração e revivificação.",
+      "Player’s Handbook (2024)"
+    ],
+    [
+      "Patrono Grande Antigo (Great Old One Patron)",
+      "Controle mental, intriga e conjuração discreta.",
+      "Comunicação telepática e opções de Encantamento/Ilusão, controle de alvo prioritário.",
+      "Condições de vínculo, salvaguardas, tipos de dano e concentração; componentes materiais não são automaticamente dispensados.",
+      "Player’s Handbook (2024)"
+    ],
+    [
+      "Patrono Morto-Vivo (Undead Patron)",
+      "Transformação, medo e sobrevivência sombria.",
+      "Forma do Pavor como motor de pressão; dano necrótico e recuperação emergencial em marcos superiores.",
+      "Medo depende de alvo e salvaguarda; imunidades, usos de transformação e regras condicionais. Grau C preservado.",
+      "Ravenloft: The Horrors Within (2026)"
+    ],
+    [
+      "Patrono Vestígio (Vestige Patron)",
+      "Companheiro de origem divina e repertório especializado por domínio.",
+      "Formas alternativas de companheiro e escolha de um domínio de magias; flexibilidade condicionada.",
+      "Gestão de criatura, ordens, reação e slots; forma e domínio não equivalem a todas as opções simultâneas. Grau C preservado.",
+      "Arcana Unleashed (2026)"
+    ]
+  ],
+  "milestones": [
+    [
+      "0",
+      "3",
+      "Passos das Fadas (Steps of the Fey): Passo Nebuloso com usos próprios e efeitos auxiliares; magias sempre preparadas."
+    ],
+    [
+      "0",
+      "6",
+      "Fuga Nebulosa (Misty Escape): teleporte em reação ao dano, sem reserva adicional."
+    ],
+    [
+      "0",
+      "10",
+      "Defesas Fascinantes (Beguiling Defenses): imunidade a Enfeitiçado e reação defensiva; recarga por descanso longo ou espaço de pacto."
+    ],
+    [
+      "0",
+      "14",
+      "Magia Fascinante (Bewitching Magic): após magia elegível de Encantamento/Ilusão com ação e espaço, integra teleporte gratuito."
+    ],
+    [
+      "1",
+      "3",
+      "Bênção do Senhor Sombrio (Dark One’s Blessing): PV temporários ao reduzir inimigo a 0 PV, ou quando outro derruba inimigo a até 10 pés."
+    ],
+    [
+      "1",
+      "6",
+      "Sorte do Senhor Sombrio (Dark One’s Own Luck): d10 adicional em teste de atributo ou salvaguarda antes dos efeitos, usos limitados."
+    ],
+    [
+      "1",
+      "10",
+      "Resiliência Ínfera (Fiendish Resilience): escolher resistência exceto força ao concluir descanso curto ou longo."
+    ],
+    [
+      "1",
+      "14",
+      "Arremessar pelo Inferno (Hurl Through Hell): após acerto, salvaguarda de CAR do alvo; remoção temporária e dano psíquico condicionado ao tipo de criatura; recarga por descanso longo ou slot."
+    ],
+    [
+      "2",
+      "3",
+      "Luz Curativa (Healing Light): reserva de 1 + nível de Bruxo em d6; ação bônus, limite de dados por uso igual a CAR mod. (mín. 1), recarga longa."
+    ],
+    [
+      "2",
+      "6",
+      "Alma Radiante (Radiant Soul): resistência radiante e bônus de CAR ao dano de fogo/radiante de uma magia contra um alvo, uma vez por turno."
+    ],
+    [
+      "2",
+      "10",
+      "Resiliência Celestial (Celestial Resilience): PV temporários para si e até cinco criaturas visíveis ao usar Astúcia ou concluir descansos."
+    ],
+    [
+      "2",
+      "14",
+      "Vingança Ardente (Searing Vengeance): resposta à salvaguarda contra morte própria ou de aliado próximo, cura e efeito radiante; uso por descanso longo."
+    ],
+    [
+      "3",
+      "3",
+      "Mente Desperta (Awakened Mind): vínculo telepático bilateral condicionado a alcance, duração e idioma; Magias Psíquicas (Psychic Spells): mudar dano de magia de Bruxo e omitir V/S de Encantamento/Ilusão de Bruxo."
+    ],
+    [
+      "3",
+      "6",
+      "Combatente Clarividente (Clairvoyant Combatant): no vínculo, falha em SAB altera ataques entre Bruxo e alvo; recarga curta/longa ou slot."
+    ],
+    [
+      "3",
+      "10",
+      "Bruxaria Sobrenatural (Eldritch Hex): Hex sempre preparada e desvantagem também em salvaguardas do atributo escolhido; Escudo Mental (Thought Shield): defesa mental e psíquica."
+    ],
+    [
+      "3",
+      "14",
+      "Criar Servo (Create Thrall): versão opcional de Invocar Aberração (Summon Aberration) sem concentração e duração reduzida, sinergia com alvo sob Hex."
+    ]
+  ],
+  "spells": [
+    [
+      "Rajada & Controle",
+      "1",
+      "Bruxaria (Hex)",
+      "Riso Histérico de Tasha (Tasha's Hideous Laughter)"
+    ],
+    [
+      "Lâmina",
+      "1",
+      "Armadura de Agathys (Armor of Agathys)",
+      "Bruxaria (Hex)"
+    ],
+    [
+      "Tomo",
+      "1",
+      "Detectar Magia (Detect Magic)",
+      "Falar com Animais (Speak with Animals)"
+    ],
+    [
+      "Corrente",
+      "1",
+      "Riso Histérico de Tasha (Tasha's Hideous Laughter)",
+      "Armadura de Agathys (Armor of Agathys)"
+    ],
+    [
+      "Rajada & Controle",
+      "3",
+      "Nuvem de Adagas (Cloud of Daggers)",
+      "Imobilizar Pessoa (Hold Person)"
+    ],
+    [
+      "Lâmina",
+      "3",
+      "Imagem Espelhada (Mirror Image)",
+      "Passo Nebuloso (Misty Step)"
+    ],
+    [
+      "Tomo",
+      "3",
+      "Invisibilidade (Invisibility)",
+      "Sugestão (Suggestion)"
+    ],
+    [
+      "Corrente",
+      "3",
+      "Invisibilidade (Invisibility)",
+      "Passo Nebuloso (Misty Step)"
+    ],
+    [
+      "Rajada & Controle",
+      "5",
+      "Fome de Hadar (Hunger of Hadar)",
+      "Padrão Hipnótico (Hypnotic Pattern)"
+    ],
+    [
+      "Lâmina",
+      "5",
+      "Dissipar Magia (Dispel Magic)",
+      "Voo (Fly)"
+    ],
+    [
+      "Tomo",
+      "5",
+      "Dissipar Magia (Dispel Magic)",
+      "Imagem Maior (Major Image)"
+    ],
+    [
+      "Corrente",
+      "5",
+      "Padrão Hipnótico (Hypnotic Pattern)",
+      "Fome de Hadar (Hunger of Hadar)"
+    ],
+    [
+      "Rajada & Controle",
+      "7",
+      "Banimento (Banishment)",
+      "Porta Dimensional (Dimension Door)"
+    ],
+    [
+      "Lâmina",
+      "7",
+      "Porta Dimensional (Dimension Door)",
+      "Definhar (Blight)"
+    ],
+    [
+      "Tomo",
+      "7",
+      "Porta Dimensional (Dimension Door)",
+      "Terreno Alucinatório (Hallucinatory Terrain)"
+    ],
+    [
+      "Corrente",
+      "7",
+      "Invocar Aberração (Summon Aberration)",
+      "Porta Dimensional (Dimension Door)"
+    ],
+    [
+      "Rajada & Controle",
+      "9",
+      "Estática Sináptica (Synaptic Static)",
+      "Tempestade de Radiância de Jallarzi (Jallarzi's Storm of Radiance)"
+    ],
+    [
+      "Lâmina",
+      "9",
+      "Imobilizar Monstro (Hold Monster)",
+      "Estática Sináptica (Synaptic Static)"
+    ],
+    [
+      "Tomo",
+      "9",
+      "Vidência (Scrying)",
+      "Estática Sináptica (Synaptic Static)"
+    ],
+    [
+      "Corrente",
+      "9",
+      "Imobilizar Monstro (Hold Monster)",
+      "Estática Sináptica (Synaptic Static)"
+    ]
+  ],
+  "invocations": [
+    [
+      "Armadura das Sombras (Armor of Shadows)",
+      "1",
+      "—",
+      "Não"
+    ],
+    [
+      "Mente Mística (Eldritch Mind)",
+      "1",
+      "—",
+      "Não"
+    ],
+    [
+      "Pacto da Lâmina (Pact of the Blade)",
+      "1",
+      "—",
+      "Não"
+    ],
+    [
+      "Pacto da Corrente (Pact of the Chain)",
+      "1",
+      "—",
+      "Não"
+    ],
+    [
+      "Pacto do Tomo (Pact of the Tome)",
+      "1",
+      "—",
+      "Não"
+    ],
+    [
+      "Explosão Agonizante (Agonizing Blast)",
+      "2",
+      "—",
+      "Sim, truque de Bruxo com dano distinto"
+    ],
+    [
+      "Explosão Repulsiva (Repelling Blast)",
+      "2",
+      "—",
+      "Sim, truque de Bruxo com dano e jogada de ataque distinto"
+    ],
+    [
+      "Visão do Diabo (Devil's Sight)",
+      "2",
+      "—",
+      "Não"
+    ],
+    [
+      "Lança Mística (Eldritch Spear)",
+      "2",
+      "—",
+      "Sim, truque de Bruxo com dano e alcance mínimo de 10 pés distinto"
+    ],
+    [
+      "Vigor Infernal (Fiendish Vigor)",
+      "2",
+      "—",
+      "Não"
+    ],
+    [
+      "Lições dos Primeiros (Lessons of the First Ones)",
+      "2",
+      "—",
+      "Sim, talento de Origem novo"
+    ],
+    [
+      "Máscara de Muitas Faces (Mask of Many Faces)",
+      "2",
+      "—",
+      "Não"
+    ],
+    [
+      "Visões Nebulosas (Misty Visions)",
+      "2",
+      "—",
+      "Não"
+    ],
+    [
+      "Salto Sobrenatural (Otherworldly Leap)",
+      "2",
+      "—",
+      "Não"
+    ],
+    [
+      "Passo Ascendente (Ascendant Step)",
+      "5",
+      "—",
+      "Não"
+    ],
+    [
+      "Golpe Místico (Eldritch Smite)",
+      "5",
+      "Pacto da Lâmina (Pact of the Blade)",
+      "Não"
+    ],
+    [
+      "Olhar de Duas Mentes (Gaze of Two Minds)",
+      "5",
+      "—",
+      "Não"
+    ],
+    [
+      "Dádiva das Profundezas (Gift of the Depths)",
+      "5",
+      "—",
+      "Não"
+    ],
+    [
+      "Investimento do Mestre da Corrente (Investment of the Chain Master)",
+      "5",
+      "Pacto da Corrente (Pact of the Chain)",
+      "Não"
+    ],
+    [
+      "Mestre de Muitas Formas (Master of Myriad Forms)",
+      "5",
+      "—",
+      "Não"
+    ],
+    [
+      "Um com as Sombras (One with Shadows)",
+      "5",
+      "—",
+      "Não"
+    ],
+    [
+      "Lâmina Sedenta (Thirsting Blade)",
+      "5",
+      "Pacto da Lâmina (Pact of the Blade)",
+      "Não"
+    ],
+    [
+      "Sussurros do Túmulo (Whispers of the Grave)",
+      "7",
+      "—",
+      "Não"
+    ],
+    [
+      "Presente dos Protetores (Gift of the Protectors)",
+      "9",
+      "Pacto do Tomo (Pact of the Tome)",
+      "Não"
+    ],
+    [
+      "Bebedor de Vida (Lifedrinker)",
+      "9",
+      "Pacto da Lâmina (Pact of the Blade)",
+      "Não"
+    ],
+    [
+      "Visões de Reinos Distantes (Visions of Distant Realms)",
+      "9",
+      "—",
+      "Não"
+    ],
+    [
+      "Lâmina Devoradora (Devouring Blade)",
+      "12",
+      "Lâmina Sedenta (Thirsting Blade)",
+      "Não"
+    ],
+    [
+      "Visão da Bruxa (Witch Sight)",
+      "15",
+      "—",
+      "Não"
+    ]
+  ],
+  "talents": [
+    [
+      "CORE",
+      "RC",
+      "4",
+      "Atirador Mágico (Spell Sniper); Telecinético (Telekinetic); Tocado pelas Fadas (Fey Touched)",
+      "Rajada como motor; reposicionamento; mobilidade e magia extra.",
+      "CAR 17; priorizar CAR 18."
+    ],
+    [
+      "CORE",
+      "RC",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Resiliente (Resilient) — CON; Líder Inspirador (Inspiring Leader)",
+      "ASI se CAR abaixo de 20; Resiliente se CAR20 e concentração crítica; suporte coletivo.",
+      "CAR 18 anterior."
+    ],
+    [
+      "CORE",
+      "RC",
+      "12",
+      "Resiliente (Resilient) — CON; Telecinético (Telekinetic), se ainda não escolhido; Líder Inspirador (Inspiring Leader)",
+      "Concentração; controle recorrente; sustentação do grupo.",
+      "CAR20 recomendado."
+    ],
+    [
+      "CORE",
+      "RC",
+      "16",
+      "Veloz (Speedy); Especialista em Perícia (Skill Expert); Líder Inspirador (Inspiring Leader)",
+      "Mobilidade; face/utilidade; suporte se ainda não escolhido.",
+      "Não repetir escolhas."
+    ],
+    [
+      "CORE",
+      "RC",
+      "19",
+      "Dádiva do Destino (Boon of Fate); Dádiva da Proeza de Combate (Boon of Combat Prowess); Dádiva da Viagem Dimensional (Boon of Dimensional Travel)",
+      "Impacto geral; rotina de Rajada; posicionamento.",
+      "Nível 19+."
+    ],
+    [
+      "CORE",
+      "BL",
+      "4",
+      "Conjurador de Guerra (War Caster); Tocado pelas Fadas (Fey Touched); Tocado pelas Sombras (Shadow Touched)",
+      "Mãos ocupadas/reação; mobilidade; infiltração.",
+      "CAR17; principal fecha CAR18."
+    ],
+    [
+      "CORE",
+      "BL",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Mestre de Armas (Weapon Master); Mestre de Armas Grandes (Great Weapon Master)",
+      "ASI se CAR abaixo de 20; maestria se CAR20; arma Pesada e requisitos marciais.",
+      "CAR18 anterior."
+    ],
+    [
+      "CORE",
+      "BL",
+      "12",
+      "Mestre de Armas Grandes (Great Weapon Master) com arma Pesada ou Mestre de Armas (Weapon Master) sem arma Pesada; Duelista Defensivo (Defensive Duelist); Mestre de Armas de Haste (Polearm Master)",
+      "Arma define a principal; Acuidade; haste e ação bônus livre.",
+      "CAR20 recomendado."
+    ],
+    [
+      "CORE",
+      "BL",
+      "16",
+      "Segunda especialização marcial ainda não escolhida; Mestre de Armas de Haste (Polearm Master); Sentinela (Sentinel)",
+      "Completar peça que falta; haste; travar inimigos/proteger aliados.",
+      "HOLD: BL16 geral aberta. Não duplicar nível 12."
+    ],
+    [
+      "CORE",
+      "BL",
+      "19",
+      "Dádiva da Proeza de Combate (Boon of Combat Prowess); Dádiva do Destino (Boon of Fate); Dádiva do Espírito Noturno (Boon of the Night Spirit)",
+      "Consistência ofensiva; impacto geral; penumbra/escuridão.",
+      "Nível 19+."
+    ],
+    [
+      "CORE",
+      "TO",
+      "4",
+      "Tocado pelas Fadas (Fey Touched); Telecinético (Telekinetic); Tocado pelas Sombras (Shadow Touched)",
+      "Pacote geral; controle; infiltração.",
+      "CAR17; principal fecha CAR18."
+    ],
+    [
+      "CORE",
+      "TO",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Líder Inspirador (Inspiring Leader); Resiliente (Resilient) — CON",
+      "ASI se CAR abaixo de 20; suporte; concentração.",
+      "CAR18 anterior."
+    ],
+    [
+      "CORE",
+      "TO",
+      "12",
+      "Líder Inspirador (Inspiring Leader); Resiliente (Resilient) — CON; Especialista em Perícia (Skill Expert)",
+      "Suporte; concentração; utilidade/face.",
+      "CAR20 recomendado."
+    ],
+    [
+      "CORE",
+      "TO",
+      "16",
+      "Especialista em Perícia (Skill Expert); Veloz (Speedy); Resiliente (Resilient) — CON",
+      "Domínio fora de combate; mobilidade; concentração se faltar.",
+      "Evitar Ritual Caster como padrão por sobreposição com Tomo."
+    ],
+    [
+      "CORE",
+      "TO",
+      "19",
+      "Dádiva do Destino (Boon of Fate); Dádiva da Perícia (Boon of Skill); Dádiva da Visão Verdadeira (Boon of Truesight)",
+      "Impacto geral; perícias; ilusões/informação.",
+      "Nível 19+."
+    ],
+    [
+      "CORE",
+      "CO",
+      "4",
+      "Tocado pelas Fadas (Fey Touched); Especialista em Perícia (Skill Expert); Tocado pelas Sombras (Shadow Touched)",
+      "Mobilidade; scout/face; infiltração.",
+      "Telecinético disputa ação bônus do familiar."
+    ],
+    [
+      "CORE",
+      "CO",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Resiliente (Resilient) — CON; Especialista em Perícia (Skill Expert)",
+      "ASI se CAR abaixo de 20; concentração; exploração/face.",
+      "CAR18 anterior."
+    ],
+    [
+      "CORE",
+      "CO",
+      "12",
+      "Resiliente (Resilient) — CON; Especialista em Perícia (Skill Expert); Espreitador (Skulker)",
+      "Concentração; scout; furtividade e visão.",
+      "CAR20 recomendado."
+    ],
+    [
+      "CORE",
+      "CO",
+      "16",
+      "Especialista em Perícia (Skill Expert); Veloz (Speedy); Espreitador (Skulker)",
+      "Perícias; reposicionamento; furtividade.",
+      "Papel do familiar e fora de combate."
+    ],
+    [
+      "CORE",
+      "CO",
+      "19",
+      "Dádiva do Destino (Boon of Fate); Dádiva da Viagem Dimensional (Boon of Dimensional Travel); Dádiva do Espírito Noturno (Boon of the Night Spirit)",
+      "Impacto geral; mobilidade; escuridão/infiltração.",
+      "Nível 19+."
+    ],
+    [
+      "PLUS",
+      "RC",
+      "4",
+      "Atirador Mágico (Spell Sniper); Trapaceiro Feérico (Fairy Trickster); Adepto de Evocação (Evocation Adept)",
+      "Rajada pura; controle por salvaguarda; área/repertório.",
+      "CAR17; fechar CAR18."
+    ],
+    [
+      "PLUS",
+      "RC",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Trapaceiro Feérico (Fairy Trickster), se ainda não escolhido; Resiliente (Resilient) — CON",
+      "ASI se CAR abaixo de 20; controle; concentração se CAR20.",
+      "CAR18 anterior."
+    ],
+    [
+      "PLUS",
+      "RC",
+      "12",
+      "Resiliente (Resilient) — CON; Trapaceiro Feérico (Fairy Trickster), se ainda não escolhido; Resistente a Magia (Spell Resistant)",
+      "Concentração; setup ofensivo; campanha com muita magia.",
+      "CAR20 recomendado."
+    ],
+    [
+      "PLUS",
+      "RC",
+      "16",
+      "Magia de Gênio (Genie Magic); Putrefazer (Putrefy); Marca Dracônica Potente (Potent Dragonmark) — Eberron",
+      "Flexibilidade; Hex/necrótico; Eberron com Dragonmark prévia.",
+      "Pós-CAR20."
+    ],
+    [
+      "PLUS",
+      "RC",
+      "19",
+      "Dádiva da Maestria em Escola de Magia (Boon of Magic School Mastery); Dádiva da Proeza de Combate (Boon of Combat Prowess); Dádiva da Folia (Boon of Revelry)",
+      "Teto mágico; Rajada; controle.",
+      "Suplementos 2024+ habilitados."
+    ],
+    [
+      "PLUS",
+      "BL",
+      "4",
+      "Adepto de Abjuração (Abjuration Adept); Conjurador de Guerra (War Caster); Dor Deliciosa (Delicious Pain)",
+      "Defesa e Escudo; mãos ocupadas/reação; resistência física em descanso curto.",
+      "CAR17; fechar CAR18."
+    ],
+    [
+      "PLUS",
+      "BL",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Mestre de Armas (Weapon Master); Mestre de Armas Grandes (Great Weapon Master)",
+      "ASI se CAR abaixo de 20; maestria; arma Pesada.",
+      "CAR18 anterior."
+    ],
+    [
+      "PLUS",
+      "BL",
+      "12",
+      "Mestre de Armas Grandes (Great Weapon Master) com arma Pesada ou Mestre de Armas (Weapon Master) sem arma Pesada; Dor Deliciosa (Delicious Pain), se ainda não escolhida; Duelista Defensivo (Defensive Duelist)",
+      "Arma define principal; defesa física; Acuidade.",
+      "CAR20 recomendado."
+    ],
+    [
+      "PLUS",
+      "BL",
+      "16",
+      "Dor Deliciosa (Delicious Pain), se ainda não escolhida; Resistente a Magia (Spell Resistant); Mestre de Armas de Haste (Polearm Master)",
+      "Defesa física; magia; arma/ação bônus.",
+      "Não repetir; BL16 geral aberta."
+    ],
+    [
+      "PLUS",
+      "BL",
+      "19",
+      "Dádiva da Proeza de Combate (Boon of Combat Prowess); Dádiva do Bebedor de Almas (Boon of the Soul Drinker); Dádiva da Mente de Ferro (Boon of the Iron Mind)",
+      "Acerto; sustentação; concentração crítica.",
+      "Suplementos 2024+ habilitados."
+    ],
+    [
+      "PLUS",
+      "TO",
+      "4",
+      "Adepto de Transmutação (Transmutation Adept); Conhecedor de Magia (Magic Connoisseur) — se possui Iniciado em Magia; Magia de Gênio (Genie Magic)",
+      "Amplitude; cadeia Magic Initiate; flexibilidade sem cadeia.",
+      "CAR17; Conhecedor exige Iniciado em Magia na Origem."
+    ],
+    [
+      "PLUS",
+      "TO",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Líder Inspirador (Inspiring Leader); Resiliente (Resilient) — CON",
+      "ASI se CAR abaixo de 20; suporte; concentração.",
+      "CAR18 anterior."
+    ],
+    [
+      "PLUS",
+      "TO",
+      "12",
+      "Magia de Gênio (Genie Magic), se ainda não escolhida; Líder Inspirador (Inspiring Leader); Resiliente (Resilient) — CON",
+      "Repertório; grupo; concentração.",
+      "CAR20 recomendado."
+    ],
+    [
+      "PLUS",
+      "TO",
+      "16",
+      "Especialista em Perícia (Skill Expert); Tocado pelo Vampiro (Vampire Touched); Conhecedor de Magia (Magic Connoisseur), se pré-requisito e ainda não escolhido",
+      "Utilidade; dois recursos mágicos; cadeia Iniciado em Magia.",
+      "Não repetir níveis 4/12."
+    ],
+    [
+      "PLUS",
+      "TO",
+      "19",
+      "Dádiva da Maestria em Escola de Magia (Boon of Magic School Mastery); Dádiva do Destino (Boon of Fate); Dádiva da Folia (Boon of Revelry)",
+      "Repertório; impacto geral; controle.",
+      "Suplementos 2024+ habilitados."
+    ],
+    [
+      "PLUS",
+      "CO",
+      "4",
+      "Familiar Guerreiro (Warlike Familiar); Familiar Extraplanar (Otherworldly Familiar); Familiar Elemental (Elemental Familiar)",
+      "Defesa/tática; scout; controle ofensivo.",
+      "Requer Amigo do Familiar (Familiar Friend) na Origem."
+    ],
+    [
+      "PLUS",
+      "CO",
+      "8",
+      "Aumento no Valor de Habilidade (Ability Score Improvement) +2 CAR; Resiliente (Resilient) — CON; Resistente a Magia (Spell Resistant)",
+      "ASI se CAR abaixo de 20; concentração; salvaguardas mágicas.",
+      "Amigo do Familiar e CAR18 anterior."
+    ],
+    [
+      "PLUS",
+      "CO",
+      "12",
+      "Familiar Extraplanar (Otherworldly Familiar), se ainda não escolhido; Familiar Elemental (Elemental Familiar); Resiliente (Resilient) — CON",
+      "Exploração; pressão/controle; sobrevivência.",
+      "Amigo do Familiar para duas primeiras opções."
+    ],
+    [
+      "PLUS",
+      "CO",
+      "16",
+      "Resistente a Magia (Spell Resistant); Especialista em Perícia (Skill Expert); Magia de Gênio (Genie Magic)",
+      "Defesa; scout/face; flexibilidade sem competir com cadeia familiar.",
+      "Papel do familiar e pressão da campanha."
+    ],
+    [
+      "PLUS",
+      "CO",
+      "19",
+      "Dádiva do Destino (Boon of Fate); Dádiva da Maestria em Escola de Magia (Boon of Magic School Mastery); Dádiva da Viagem Dimensional (Boon of Dimensional Travel)",
+      "Impacto geral; teto mágico; reposicionamento sem ação bônus.",
+      "Suplementos 2024+ habilitados."
+    ]
+  ],
+  "items": [
+    [
+      "ITEM-1339",
+      "Varinha do Mago de Guerra (Wand of the War Mage)",
+      "1–5/6–10/11–16",
+      "Incomum/raro/muito raro",
+      "Conjurador",
+      "Ataques de magia; ignora meia cobertura, não aumenta CD."
+    ],
+    [
+      "ITEM-1184",
+      "Pérola do Poder (Pearl of Power)",
+      "1–5/6",
+      "Incomum",
+      "Conjurador",
+      "Recupera espaço gasto até 3º círculo; Bruxo puro 1–6, não recuperar slots de pacto 4º/5º."
+    ],
+    [
+      "ITEM-1061",
+      "Manto de Proteção (Cloak of Protection)",
+      "1–20",
+      "Incomum",
+      "Qualquer",
+      "+1 CA e salvaguardas; consome sintonia."
+    ],
+    [
+      "ITEM-1259",
+      "Bastão do Guardião do Pacto (Rod of the Pact Keeper)",
+      "1–5/6–10/11–16",
+      "Incomum/raro/muito raro",
+      "Bruxo",
+      "Bônus à CD e ataques das magias de Bruxo; recupera um espaço por ação de Magia, uso limitado. Variante +1/+2/+3."
+    ],
+    [
+      "ITEM-1238",
+      "Anel de Armazenamento de Magias (Ring of Spell Storing)",
+      "6–10",
+      "Raro",
+      "Qualquer",
+      "Capacidade 5 níveis de magia; depósito gasta slot, usuário conjura e mantém concentração; slot de pacto 5º ocupa toda capacidade."
+    ],
+    [
+      "ITEM-1057",
+      "Manto do Deslocamento (Cloak of Displacement)",
+      "6–10",
+      "Raro",
+      "Qualquer",
+      "Defesa contra ataques até sofrer dano; não protege automaticamente contra salvaguardas."
+    ],
+    [
+      "ITEM-1290",
+      "Cajado do Poder (Staff of Power)",
+      "11–16",
+      "Muito raro",
+      "Bruxo/Feiticeiro/Mago",
+      "20 cargas, +2 CA/salvaguardas/ataques de magia enquanto segura; não CD; arma mágica de bordão."
+    ],
+    [
+      "ITEM-1251",
+      "Robe do Arquimago (Robe of the Archmagi)",
+      "17–20",
+      "Lendário",
+      "Bruxo/Feiticeiro/Mago",
+      "CA base 15+DES sem armadura, vantagem em salvaguardas contra magia, +2 CD e ataque de magia."
+    ],
+    [
+      "ITEM-1340",
+      "Varinha de Teia (Wand of Web)",
+      "1–10",
+      "Incomum",
+      "Conjurador",
+      "Controle por cargas com CD fixa 13 e concentração, não usa CD própria."
+    ],
+    [
+      "ITEM-1289",
+      "Cajado de Cura (Staff of Healing)",
+      "Excluído",
+      "Raro",
+      "Bardo/Clérigo/Druida",
+      "Não elegível Bruxo puro, inclusive Celestial; não recomendar como equipamento de Bruxo."
+    ],
+    [
+      "ITEM-1126",
+      "Chapéu do Disfarce (Hat of Disguise)",
+      "1–10",
+      "Incomum",
+      "Qualquer",
+      "Utilidade social; redundante com Máscara de Muitas Faces."
+    ],
+    [
+      "ITEM-1300",
+      "Pedra da Boa Sorte (Stone of Good Luck)",
+      "1–10",
+      "Incomum",
+      "Qualquer",
+      "Bônus +1 em testes de atributo e salvaguardas; não CA nem ataque."
+    ]
+  ]
+}

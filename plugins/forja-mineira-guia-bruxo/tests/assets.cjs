@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const base = path.resolve(__dirname, '..');
 const css = fs.readFileSync(path.join(base, 'assets/css/guide.css'), 'utf8');
-for (const match of css.matchAll(/([^{}]+)\{/g)) {
+for (const match of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)) {
   for (const selector of match[1].split(',')) assert.match(selector.trim(), /^\.fmwlk-guide(?:\s|$)/);
 }
 const js = fs.readFileSync(path.join(base, 'assets/js/guide.js'), 'utf8');

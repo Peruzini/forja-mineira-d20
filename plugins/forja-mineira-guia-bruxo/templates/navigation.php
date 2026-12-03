@@ -1,0 +1,4 @@
+<?php
+if (!defined('ABSPATH')) { exit; }
+?>
+<nav aria-label="Índice do guia" class="nav" id="indice"><details id="nav-details" open=""><summary>Índice do guia</summary><small>Fundamentos</small><a href="#visao-geral">Visão geral</a><a href="#estilos">Pactos e estilos</a><a href="#criacao">Criação</a><small>Progressão e recursos</small><a href="#progressao">Progressão 1–20</a><a href="#mecanicas">Mecânicas fundamentais</a><a href="#simulador">Estimativa de espaços</a><small>Escolhas</small><a href="#patronos">Patronos e subclasses</a><a href="#magias">Magias</a><a href="#invocacoes">Invocações</a><a href="#talentos">Talentos</a><a href="#equipamentos">Equipamentos</a><small>Aplicação</small><a href="#como-jogar">Como jogar</a><a href="#multiclasse">Multiclasse</a><a href="#blueprints">Blueprints</a><small>Aprofundamento</small><a href="#faq">FAQ</a><a href="#referencias">Referências e glossário</a><a href="#escopo">Sobre esta candidata</a></details></nav>

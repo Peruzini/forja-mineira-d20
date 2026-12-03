@@ -1,10 +1,30 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
-// Apenas a estrutura de desenvolvimento. Seções reais chegam no 09C.
 ?>
-<div class="fmwlk-guide" data-fmwlk-root data-baseline="<?php echo esc_attr($contract['baseline']); ?>">
-    <section class="fmwlk-development" aria-labelledby="fmwlk-development-title">
-        <h2 id="fmwlk-development-title"><?php echo esc_html('Guia Definitivo de Bruxo — estrutura 09B'); ?></h2>
-        <p><?php echo esc_html('Prévia editorial restrita. Conteúdo homologado R25 será migrado nas etapas 09C e 09D. Não publicar.'); ?></p>
-    </section>
+<div class="fmwlk-guide" id="preview" data-fmwlk-root data-baseline="<?php echo esc_attr($contract['baseline']); ?>" data-fmwlk-stage="09C">
+  <a class="h7-skip" href="#conteudo-principal">Pular para o conteúdo do guia</a>
+  <?php require FMWLK_PATH . 'templates/hero.php'; ?>
+  <?php require FMWLK_PATH . 'templates/factbar.php'; ?>
+  <?php require FMWLK_PATH . 'templates/index-access.php'; ?>
+  <div class="layout">
+    <?php require FMWLK_PATH . 'templates/navigation.php'; ?>
+    <div class="content" id="conteudo-principal" tabindex="-1">
+    <?php require FMWLK_PATH . 'templates/sections/s01-visao-geral.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s02-estilos.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s03-criacao.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s04-progressao.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s05-mecanicas.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s06-patronos.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s07-magias.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s08-invocacoes.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s09-talentos.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s10-equipamentos.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s11-como-jogar.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s12-multiclasse.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s13-blueprints.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s15-faq.php'; ?>
+    <?php require FMWLK_PATH . 'templates/sections/s16-referencias.php'; ?>
+    </div>
+  </div>
+  <footer class="scope" id="escopo"><strong>R25-08E — migração 09C.</strong> Consulta editorial restrita; interações e artes serão integradas na 09D. S14 bloqueada. C09 adiado. Não constitui homologação normativa. <a href="#indice">Voltar ao índice</a></footer>
 </div>

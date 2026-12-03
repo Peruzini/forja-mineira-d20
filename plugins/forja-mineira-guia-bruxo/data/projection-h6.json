@@ -1,0 +1,338 @@
+{
+  "faq": [
+    [
+      "O que é um Bruxo (Warlock) em D&D 2024?",
+      "É um conjurador de Carisma cuja magia vem de um pacto com uma entidade sobrenatural. Sua identidade mecânica combina recursos de pacto e invocações que personalizam o personagem. Pode atuar à distância, no combate com armas, no controle ou no apoio, conforme suas escolhas.",
+      "#visao-geral"
+    ],
+    [
+      "Qual é a diferença entre Bruxo, Mago (Wizard) e Feiticeiro (Sorcerer)?",
+      "O Bruxo se destaca pela recuperação de recursos em descansos curtos e por invocações; o Mago pela versatilidade de seu grimório; o Feiticeiro por adaptar conjurações com Metamagia (Metamagic). Mago usa Inteligência; Bruxo e Feiticeiro, Carisma. A melhor escolha depende de como você gosta de jogar.",
+      "#visao-geral"
+    ],
+    [
+      "Como funciona a Magia de Pacto (Pact Magic)?",
+      "Os espaços de pacto têm um único círculo, determinado pelo nível de Bruxo, e alcançam o quinto. Ao gastar um deles, a magia é conjurada naquele círculo; o benefício adicional depende do texto da magia. Preparar uma magia não significa ter um espaço reservado para ela.",
+      "#mecanicas"
+    ],
+    [
+      "Quantos espaços de magia o Bruxo tem por nível?",
+      "No nível 1 de Bruxo, um; entre 2 e 10, dois; de 11 a 16, três; a partir do 17, quatro. O círculo dos espaços sobe nos níveis 3, 5, 7 e 9. Esses totais não incluem Arcanos Místicos, concessões ou espaços de outra classe. Consulte a tabela completa para acompanhar os demais ganhos.",
+      "#progressao"
+    ],
+    [
+      "Como o Bruxo recupera os espaços de magia?",
+      "A Magia de Pacto se renova ao concluir descanso curto ou longo. A partir do nível 2, Astúcia Mágica (Magical Cunning) permite recuperar até metade da capacidade de pacto, arredondada para cima, após um rito de um minuto, uma vez entre descansos longos. No nível 20, recupera todos os espaços de pacto gastos. Planeje com o grupo; não presuma descansos garantidos.",
+      "#mecanicas"
+    ],
+    [
+      "Em que nível o Bruxo escolhe seu patrono?",
+      "No nível 3 de Bruxo, você escolhe mecanicamente a subclasse. O vínculo narrativo com a entidade já pode existir no nível 1. Os patronos Core 2024 são Patrono Arquifada (Archfey Patron), Patrono Celestial (Celestial Patron), Patrono Ínfero (Fiend Patron) e Patrono Grande Antigo (Great Old One Patron). A escolha não obriga um pacto específico.",
+      "#patronos"
+    ],
+    [
+      "É possível ter mais de um pacto ao mesmo tempo?",
+      "Sim. Lâmina (Pact of the Blade), Tomo (Pact of the Tome) e Corrente (Pact of the Chain) são opções de Invocações Místicas na revisão de 2024. Você pode combinar pactos se tiver vagas e cumprir os requisitos. Cada vaga investida reduz o espaço para outras sinergias; Rajada & Controle não é um quarto pacto oficial.",
+      "#estilos"
+    ],
+    [
+      "Qual é o melhor pacto ou estilo para Bruxo?",
+      "Para dano à distância e controle de posição, comece pela Rajada Mística (Eldritch Blast). Para combater com armas, considere Lâmina; para utilidade e rituais, Tomo; para exploração e apoio tático com familiar, Corrente. Nenhuma rota é melhor em todas as mesas; escolha segundo função, risco e composição do grupo.",
+      "#estilos"
+    ],
+    [
+      "Como funcionam os Arcanos Místicos (Mystic Arcanum)?",
+      "Você obtém acesso aos círculos 6, 7, 8 e 9 nos níveis 11, 13, 15 e 17 de Bruxo, respectivamente. Cada arcano tem uma conjuração própria sem consumir espaço, renovada no descanso longo. Não é uma reserva de espaços de pacto de círculo alto; ao subir de nível de Bruxo, pode trocar um arcano por opção elegível do mesmo círculo.",
+      "#mecanicas"
+    ],
+    [
+      "O que mudou no Bruxo de 2014 para 2024?",
+      "Entre as mudanças mais relevantes estão a escolha de patrono no nível 3, pactos como invocações disponíveis desde o começo e Astúcia Mágica no nível 2. A revisão também modifica invocações e recursos de subclasses. O D&D Beyond passou a chamar o conjunto revisado de 5.5e em 2026; essa mudança de rótulo não representa outra alteração das regras.",
+      "#visao-geral"
+    ],
+    [
+      "Vale a pena fazer multiclasse de Bruxo?",
+      "Depende do objetivo. Paladino (Paladin), Feiticeiro e outras classes podem acrescentar ferramentas, mas atrasam invocações, círculos e patrono. Bruxo exige Carisma 13 para multiclasse, além dos requisitos das demais classes envolvidas. Use a progressão pura como referência antes de aceitar esse custo.",
+      "#multiclasse"
+    ],
+    [
+      "Quais atributos priorizar na criação?",
+      "Carisma (Charisma) é a prioridade habitual, seguido de Constituição (Constitution) e Destreza (Dexterity), conforme o risco e a armadura. Antecedentes 2024 determinam as opções de aumento inicial. Se a build usa talentos marciais ou multiclasse, preserve os requisitos correspondentes mesmo quando a arma usa Carisma.",
+      "#criacao"
+    ],
+    [
+      "Posso manter duas magias de concentração ao mesmo tempo?",
+      "Não. Iniciar outra conjuração que exige concentração encerra o efeito que você sustentava. Escolha entre dano sustentado e controle conforme o encontro; sofrer dano também pode interromper a concentração. Uma magia sem concentração pode coexistir com o efeito ativo se seus próprios requisitos forem atendidos.",
+      "#mecanicas"
+    ],
+    [
+      "Posso trocar minhas magias e invocações a cada descanso?",
+      "Não como regra geral da classe. Ao ganhar nível de Bruxo, você pode substituir uma magia preparada de pacto e uma invocação por escolhas elegíveis; também pode trocar um truque de pacto e, quando tiver arcanos, um deles por outro do mesmo círculo. Não remova uma invocação que sustenta outra. Concessões específicas, como Tomo, têm regras próprias.",
+      "#invocacoes"
+    ],
+    [
+      "Bruxo pode usar dois espaços para conjurar no mesmo turno?",
+      "A regra de 2024 limita a conjuração com espaços a um por turno, inclusive se houver espaços de classes diferentes. Truques e outras conjurações sem gastar espaço podem coexistir quando ações, gatilhos e demais requisitos permitem. Turno não é rodada: uma reação em outro turno pode seguir a regra daquele turno.",
+      "#mecanicas"
+    ],
+    [
+      "Existe uma build pronta de Bruxo do nível 1 ao 20?",
+      "A Forja apresenta seis modelos Core 2024: Rajada, Controle, Lâmina, Tomo, Corrente e Híbrido. São propostas de progressão com escolhas e alternativas condicionadas, não classes ou builds oficiais nem garantia de desempenho. Escolha o modelo pela função que deseja exercer e ajuste às condições da sua campanha.",
+      "#blueprints"
+    ]
+  ],
+  "glossario": [
+    [
+      "Bruxo (Warlock)",
+      "Classe de conjuração baseada em pacto.",
+      "#visao-geral"
+    ],
+    [
+      "Patrono (Patron)",
+      "Entidade associada ao pacto; a subclasse é selecionada no nível 3.",
+      "#patronos"
+    ],
+    [
+      "Subclasse (Subclass)",
+      "Especialização mecânica da classe.",
+      "#patronos"
+    ],
+    [
+      "Magia de Pacto (Pact Magic)",
+      "Sistema próprio de conjuração e recuperação.",
+      "#mecanicas"
+    ],
+    [
+      "Espaço de magia (Spell Slot)",
+      "Recurso gasto para conjurar; não é o número de magias preparadas.",
+      "#mecanicas"
+    ],
+    [
+      "Círculo de magia (Spell Level)",
+      "Grau da magia ou do espaço; distinto do nível de personagem.",
+      "#progressao"
+    ],
+    [
+      "Truque (Cantrip)",
+      "Magia de círculo zero que não gasta espaço.",
+      "#magias"
+    ],
+    [
+      "Magia preparada (Prepared Spell)",
+      "Opção disponível para conjurar segundo o recurso que a concedeu.",
+      "#magias"
+    ],
+    [
+      "Invocação Mística (Eldritch Invocation)",
+      "Escolha modular com efeitos e requisitos específicos.",
+      "#invocacoes"
+    ],
+    [
+      "Pacto da Lâmina (Pact of the Blade)",
+      "Invocação voltada à arma vinculada.",
+      "#estilos"
+    ],
+    [
+      "Pacto do Tomo (Pact of the Tome)",
+      "Invocação que oferece livro, truques e rituais.",
+      "#estilos"
+    ],
+    [
+      "Pacto da Corrente (Pact of the Chain)",
+      "Invocação que amplia opções de familiar.",
+      "#estilos"
+    ],
+    [
+      "Astúcia Mágica (Magical Cunning)",
+      "Recuperação adicional de recursos de pacto.",
+      "#mecanicas"
+    ],
+    [
+      "Contato com o Patrono (Contact Patron)",
+      "Característica de comunicação sobrenatural do nível 9.",
+      "#mecanicas"
+    ],
+    [
+      "Arcanos Místicos (Mystic Arcanum)",
+      "Conjurações de alto círculo com usos próprios.",
+      "#mecanicas"
+    ],
+    [
+      "Mestre Místico (Eldritch Master)",
+      "Aprimoramento de Astúcia Mágica no nível 20.",
+      "#mecanicas"
+    ],
+    [
+      "Rajada Mística (Eldritch Blast)",
+      "Truque ofensivo com múltiplos raios conforme nível total.",
+      "#magias"
+    ],
+    [
+      "Concentração (Concentration)",
+      "Manutenção limitada a um efeito por vez.",
+      "#mecanicas"
+    ],
+    [
+      "Ritual (Ritual)",
+      "Forma de conjurar magia elegível sem espaço, com tempo adicional e requisitos.",
+      "#magias"
+    ],
+    [
+      "Foco de conjuração (Spellcasting Focus)",
+      "Substitui determinados componentes materiais quando permitido.",
+      "#equipamentos"
+    ],
+    [
+      "Descanso curto (Short Rest)",
+      "Pausa que renova recursos de pacto ao ser concluída.",
+      "#mecanicas"
+    ],
+    [
+      "Descanso longo (Long Rest)",
+      "Descanso que renova recursos conforme sua descrição.",
+      "#mecanicas"
+    ],
+    [
+      "Ação bônus (Bonus Action)",
+      "Recurso de ação utilizado quando uma regra o permite.",
+      "#como-jogar"
+    ],
+    [
+      "Reação (Reaction)",
+      "Resposta a um gatilho, sujeita às regras de uso.",
+      "#como-jogar"
+    ],
+    [
+      "Classe de Dificuldade (CD) (Difficulty Class (DC))",
+      "Valor que uma jogada precisa alcançar para ter sucesso.",
+      "#criacao"
+    ],
+    [
+      "Talento (Feat)",
+      "Benefício com categoria e possíveis pré-requisitos.",
+      "#talentos"
+    ],
+    [
+      "Dádiva Épica (Epic Boon)",
+      "Categoria de talento de alto nível.",
+      "#talentos"
+    ],
+    [
+      "Multiclasse (Multiclassing)",
+      "Distribuição de níveis entre classes conforme requisitos.",
+      "#multiclasse"
+    ],
+    [
+      "Construção de personagem (Build)",
+      "Termo editorial para conjunto de escolhas de personagem.",
+      "#blueprints"
+    ],
+    [
+      "Modelo de progressão (Blueprint)",
+      "Termo editorial da Forja para rota completa e adaptável.",
+      "#blueprints"
+    ],
+    [
+      "Atacante (Striker)",
+      "Papel editorial focado em dano.",
+      "#estilos"
+    ],
+    [
+      "Controlador (Controller)",
+      "Papel editorial que limita opções e posição de inimigos.",
+      "#estilos"
+    ],
+    [
+      "Escaramuçador (Skirmisher)",
+      "Papel editorial de mobilidade e posicionamento.",
+      "#estilos"
+    ],
+    [
+      "Conjurador marcial (Gish)",
+      "Termo comunitário para combinação de armas e magia.",
+      "#estilos"
+    ],
+    [
+      "Utilidade (Utility)",
+      "Papel editorial de resolução de obstáculos.",
+      "#estilos"
+    ],
+    [
+      "Suporte (Support)",
+      "Papel editorial de auxílio aos aliados.",
+      "#estilos"
+    ],
+    [
+      "Batedor (Scout)",
+      "Papel editorial de observação e exploração.",
+      "#estilos"
+    ],
+    [
+      "Mestre de familiar (Pet Master)",
+      "Papel editorial de uso tático de companheiro.",
+      "#estilos"
+    ]
+  ],
+  "referencias": [
+    [
+      "D&D Beyond Basic Rules 2024 — Character Classes, Warlock",
+      "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes"
+    ],
+    [
+      "Creating a Character",
+      "https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character"
+    ],
+    [
+      "Character Origins",
+      "https://www.dndbeyond.com/sources/dnd/br-2024/character-origins"
+    ],
+    [
+      "Feats",
+      "https://www.dndbeyond.com/sources/dnd/br-2024/feats"
+    ],
+    [
+      "Spells",
+      "https://www.dndbeyond.com/sources/dnd/br-2024/spells"
+    ],
+    [
+      "Rules Glossary",
+      "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary"
+    ],
+    [
+      "Sage Advice Compendium",
+      "https://www.dndbeyond.com/sources/dnd/sae/sage-advice-compendium"
+    ],
+    [
+      "Player’s Handbook Errata",
+      "https://www.dndbeyond.com/sources/dnd/sae/players-handbook"
+    ],
+    [
+      "2024 Warlock vs. 2014 Warlock: What’s New",
+      "https://www.dndbeyond.com/posts/1756-2024-warlock-vs-2014-warlock-whats-new"
+    ],
+    [
+      "System Reference Document 5.2.1",
+      "https://www.dndbeyond.com/srd"
+    ],
+    [
+      "SRD 5.2.1 — Legal Information (PDF, primeira página)",
+      "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf"
+    ],
+    [
+      "Creative Commons Attribution 4.0 International",
+      "https://creativecommons.org/licenses/by/4.0/legalcode"
+    ],
+    [
+      "Wizards Fan Content Policy",
+      "https://company.wizards.com/pt-BR/legal/fancontentpolicy"
+    ],
+    [
+      "D&D Beyond Creator FAQ",
+      "https://www.dndbeyond.com/creator-faq"
+    ],
+    [
+      "Google Search Central — FAQ rich results",
+      "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
+    ]
+  ]
+}

@@ -1,3 +1,8 @@
 .fmwlk-guide { --fmwlk-ink: #17201d; --fmwlk-paper: #f5f0e6; color: var(--fmwlk-ink); background: var(--fmwlk-paper); }
 .fmwlk-guide, .fmwlk-guide * { box-sizing: border-box; }
-.fmwlk-guide .fmwlk-development { padding: 1rem; max-width: 1440px; margin-inline: auto; }
+.fmwlk-guide [hidden], .fmwlk-guide .h5-js { display: none !important; }
+.fmwlk-guide .hero-paint:not([src]), .fmwlk-guide #style-portrait:not([src]) { display: none; }
+/* 09C static consultation only. Full CSS and JS restored together in 09D. */
+.fmwlk-guide .content { overflow-wrap: anywhere; }
+.fmwlk-guide table { max-width: 100%; }
+.fmwlk-guide .h5-detail-body { overflow-x: auto; }
