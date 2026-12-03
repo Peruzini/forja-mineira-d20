@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Forja Mineira D20 — Guias
  * Description: Guias editoriais e Hub de Guias da Forja Mineira D20.
- * Version: 1.2.7
+ * Version: 1.2.8
  * Author: Forja Mineira D20
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FMG_VERSION', '1.2.7' );
+define( 'FMG_VERSION', '1.2.8' );
 define( 'FMG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FMG_URL', plugin_dir_url( __FILE__ ) );
 
@@ -130,6 +130,41 @@ function fmg_get_public_warlock_subclasses_guide() {
 
     if ( ! $post instanceof WP_Post
         || 343 !== (int) $post->ID
+        || 'page' !== $post->post_type
+        || 'publish' !== $post->post_status
+        || '' !== (string) $post->post_password
+        || ! shortcode_exists( $shortcode )
+        || ! has_shortcode( $post->post_content, $shortcode ) ) {
+        return null;
+    }
+
+    $url = get_permalink( $post->ID );
+    if ( ! $url || ! wp_http_validate_url( $url )
+        || 0 !== strcasecmp( (string) wp_parse_url( $url, PHP_URL_HOST ), (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) ) {
+        return null;
+    }
+
+    $canonical = trim( (string) get_post_meta( $post->ID, 'rank_math_canonical_url', true ) );
+    if ( '' !== $canonical && untrailingslashit( $canonical ) !== untrailingslashit( $url ) ) {
+        return null;
+    }
+
+    $published_at = (int) get_post_time( 'U', true, $post->ID );
+    if ( $published_at <= 0 || $published_at > time() ) {
+        return null;
+    }
+
+    return array(
+        'url'          => esc_url_raw( $url ),
+        'published_at' => $published_at,
+    );
+}
+
+/** Resolve guias introdutórios publicados, sem expor rascunhos ou canonicals divergentes. */
+function fmg_get_public_foundation_guide( $id, $shortcode ) {
+    $post = get_post( $id );
+
+    if ( ! $post instanceof WP_Post
         || 'page' !== $post->post_type
         || 'publish' !== $post->post_status
         || '' !== (string) $post->post_password
@@ -412,6 +447,52 @@ function fmg_render_guides_hub( $atts = array() ) {
         );
     }
 
+    $attributes = fmg_get_public_foundation_guide( 528, 'forja_guia_atributos_2024' );
+    if ( $attributes ) {
+        $hub_guides[] = array(
+            'title'        => 'Atributos e modificadores em D&D 2024',
+            'edition'      => 'D&D 5e 2024',
+            'url'          => $attributes['url'],
+            'published_at' => $attributes['published_at'],
+            'image'        => plugins_url( 'forja-mineira-guia-atributos/assets/images/atributos-art-hero-01-v1-aprovada.webp' ),
+            'image_pos'    => '78% center',
+            'category'     => 'Atributos',
+            'class'        => 'Geral',
+            'system'       => 'D&D 5e 2024',
+            'levels'       => '1-5 6-10 11-16 17-20',
+            'styles'       => 'Utilidade',
+            'search'       => 'atributos ability scores modificadores modifiers força destreza constituição inteligência sabedoria carisma testes perícias simulador',
+            'description'  => 'Entenda os seis atributos, consulte a tabela de modificadores e aprenda a aplicá-los nos testes e ataques.',
+            'class_icon'   => $hub_assets['classes'],
+            'class_label'  => 'Geral',
+            'meta_icon'    => $hub_assets['dnd2024'],
+            'meta_label'   => 'Atributos',
+        );
+    }
+
+    $sheet = fmg_get_public_foundation_guide( 529, 'forja_guia_ficha_2024' );
+    if ( $sheet ) {
+        $hub_guides[] = array(
+            'title'        => 'Como criar e preencher uma ficha de personagem em D&D 2024',
+            'edition'      => 'D&D 5e 2024',
+            'url'          => $sheet['url'],
+            'published_at' => $sheet['published_at'],
+            'image'        => plugins_url( 'forja-mineira-guia-ficha/assets/images/ficha-art-hero-01-v1-aprovada.webp' ),
+            'image_pos'    => '78% center',
+            'category'     => 'Ficha',
+            'class'        => 'Geral',
+            'system'       => 'D&D 5e 2024',
+            'levels'       => '1-5',
+            'styles'       => 'Utilidade',
+            'search'       => 'ficha personagem character sheet criação classe origem atributos proficiências pontos de vida equipamentos checklist iniciante',
+            'description'  => 'Preencha uma ficha de personagem do zero, com classe, origem, atributos, proficiências, pontos de vida e equipamentos.',
+            'class_icon'   => $hub_assets['classes'],
+            'class_label'  => 'Geral',
+            'meta_icon'    => $hub_assets['dnd2024'],
+            'meta_label'   => 'Ficha',
+        );
+    }
+
     fmg_sort_guides_by_publication( $hub_guides );
 
     ob_start();
@@ -499,6 +580,20 @@ function fmg_get_guides_hub_analysis_content() {
     <h3>Melhores Subclasses de Bruxo D&amp;D 5e 2024</h3>
     <p>Patronos e estilos de jogo. Compare patronos por função, magias, progressão e sinergias para escolher a subclasse que combina com sua build.</p>
     <p><a href="<?php echo esc_url( $published_subclasses['url'] ); ?>">Comparar Patronos</a></p>
+    <?php endif; ?>
+
+    <?php $published_attributes = fmg_get_public_foundation_guide( 528, 'forja_guia_atributos_2024' ); ?>
+    <?php if ( $published_attributes ) : ?>
+    <h3>Atributos e modificadores em D&amp;D 2024</h3>
+    <p>Seis atributos, tabela de modificadores e aplicação em testes e ataques.</p>
+    <p><a href="<?php echo esc_url( $published_attributes['url'] ); ?>">Ler guia de atributos e modificadores</a></p>
+    <?php endif; ?>
+
+    <?php $published_sheet = fmg_get_public_foundation_guide( 529, 'forja_guia_ficha_2024' ); ?>
+    <?php if ( $published_sheet ) : ?>
+    <h3>Como criar e preencher uma ficha de personagem em D&amp;D 2024</h3>
+    <p>Criação de personagem, atributos, proficiências, pontos de vida e equipamentos.</p>
+    <p><a href="<?php echo esc_url( $published_sheet['url'] ); ?>">Ler guia de ficha de personagem</a></p>
     <?php endif; ?>
 
     <h2>Continue na Forja</h2>
