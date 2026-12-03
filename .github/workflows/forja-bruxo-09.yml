@@ -38,3 +38,24 @@ jobs:
               done
               php tests/migration.php
             '
+
+  browser-regression:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-09'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Playwright and Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/forja-qa" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/forja-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: H3 H5 H6 and no-JavaScript regression via loopback HTTP
+        env:
+          NODE_PATH: ${{ runner.temp }}/forja-qa/node_modules
+        run: node plugins/forja-mineira-guia-bruxo/tests/regression-09e.cjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: forja-bruxo-09e-browser-regression
+          path: plugins/forja-mineira-guia-bruxo/tests/report-09e.json
+          if-no-files-found: error
