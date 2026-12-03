@@ -31,6 +31,7 @@ function wp_enqueue_style($h, $src, $dep, $ver) { $GLOBALS['styles'][] = array($
 function wp_enqueue_script($h, $src, $dep, $ver, $footer) { $GLOBALS['scripts'][] = array($h, $src, $dep, $ver, $footer); }
 function esc_attr($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function esc_html($value) { return esc_attr($value); }
+function esc_url($value) { return esc_attr($value); }
 function check($ok, $label) { if (!$ok) { fwrite(STDERR, "FAIL: $label\n"); exit(1); } ++$GLOBALS['checks']; }
 require dirname(__DIR__) . '/forja-mineira-guia-bruxo.php';
 FMWLK_Plugin::boot();
