@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "baseline": "R25-08E",
+  "htmlSha256": "ec21ee6cd1b5c672247c0f8362cb1e42db82af5ed7af63b12a42f624cc7e8e36",
+  "externalHtmlSha256": "f0363f3b8d44b77d31ff1d713b8b722fa8988d09cbf946fec98a17e1819eab52",
+  "anchors": [
+    "visao-geral",
+    "estilos",
+    "criacao",
+    "progressao",
+    "mecanicas",
+    "patronos",
+    "magias",
+    "invocacoes",
+    "talentos",
+    "equipamentos",
+    "como-jogar",
+    "multiclasse",
+    "blueprints",
+    "continue-na-forja",
+    "faq",
+    "referencias"
+  ],
+  "gates": {
+    "publicRuntime": false,
+    "cluster": false,
+    "c09": false
+  },
+  "stage": "09B"
+}

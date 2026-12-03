@@ -1,0 +1,21 @@
+name: Forja Bruxo 09 isolated checks
+on:
+  push:
+    branches: ['feature/forja-bruxo-09']
+    paths:
+      - 'plugins/forja-mineira-guia-bruxo/**'
+      - '.github/workflows/forja-bruxo-09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-09'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint and smoke (no WordPress installation)
+        run: |
+          php --version
+          node --version
+          bash plugins/forja-mineira-guia-bruxo/tests/run.sh

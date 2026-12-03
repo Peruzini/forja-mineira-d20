@@ -1,0 +1,3 @@
+.fmwlk-guide { --fmwlk-ink: #17201d; --fmwlk-paper: #f5f0e6; color: var(--fmwlk-ink); background: var(--fmwlk-paper); }
+.fmwlk-guide, .fmwlk-guide * { box-sizing: border-box; }
+.fmwlk-guide .fmwlk-development { padding: 1rem; max-width: 1440px; margin-inline: auto; }
