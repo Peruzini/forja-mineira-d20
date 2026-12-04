@@ -29,8 +29,18 @@ final class FMWLK_Plugin {
             && (int) $post->ID > 0
             && has_shortcode($post->post_content, self::SHORTCODE);
     }
+    const EDITORIAL_SLUG = 'preview-editorial-fmwlk-r44';
+    public static function is_editorial_draft() {
+        if (!self::is_target_page()) { return false; }
+        $post = get_queried_object();
+        return 'draft' === $post->post_status && self::EDITORIAL_SLUG === $post->post_name
+            && 0 === (int) $post->post_parent;
+    }
     public static function can_render() {
-        return self::is_target_page() && current_user_can('edit_post', (int) get_queried_object()->ID);
+        if (!self::is_target_page() || !current_user_can('edit_post', (int) get_queried_object()->ID)) { return false; }
+        // Real-host candidate is strictly a temporary draft. Keep existing local QA path.
+        return self::is_editorial_draft() || (function_exists('wp_get_environment_type')
+            && 'local' === wp_get_environment_type());
     }
     public static function enqueue() {
         if (self::can_render() && FMWLK_Data::load()) { FMWLK_Assets::enqueue(); }
