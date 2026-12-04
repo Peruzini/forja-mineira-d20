@@ -22,13 +22,15 @@ final class FMWLK_Plugin {
             && $shortcode_tags[self::SHORTCODE] === array('FMWLK_Renderer', 'render');
     }
     // 09B: nunca entregar o esqueleto a visitantes; autorização por página.
-    public static function can_render() {
+    public static function is_target_page() {
         if (!self::owns_shortcode() || !is_singular('page')) { return false; }
         $post = get_queried_object();
         return $post instanceof WP_Post && 'page' === $post->post_type
             && (int) $post->ID > 0
-            && has_shortcode($post->post_content, self::SHORTCODE)
-            && current_user_can('edit_post', (int) $post->ID);
+            && has_shortcode($post->post_content, self::SHORTCODE);
+    }
+    public static function can_render() {
+        return self::is_target_page() && current_user_can('edit_post', (int) get_queried_object()->ID);
     }
     public static function enqueue() {
         if (self::can_render() && FMWLK_Data::load()) { FMWLK_Assets::enqueue(); }
