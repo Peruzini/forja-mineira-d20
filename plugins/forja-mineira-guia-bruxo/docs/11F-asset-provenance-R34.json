@@ -1,0 +1,113 @@
+{
+  "revision": "R34",
+  "baseline": "R25-08E",
+  "method": "Compare SHA-256 values recorded in three canonical Drive manifests with frozen integration-09d.json; no remote image rehash claimed. Prior CI verified file bytes.",
+  "records": [
+    {
+      "name": "hero.webp",
+      "sha256": "cc5c2bf751a560184b90a15dcca44c4a1083259ff00377de485813b86f68fafc",
+      "manifest": "https://drive.google.com/open?id=1qqkHTXsM25lsFW-97ec5akWSAYRyoWnP",
+      "group": "hero",
+      "matchesIntegration": true
+    },
+    {
+      "name": "maera-s02-recorte-aprovada.webp",
+      "sha256": "0bf5ee4e22191bde74c8d272bfe70fddafd43c4c39023ed1e7bd0d168e23c04f",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "maera-s02-recorte-300w-aprovada.webp",
+      "sha256": "c32a02514a928593b26d843ae8b9ceb283c8909737e7f881c39dd8dea6d26c70",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "rhazek-s02-recorte-aprovada.webp",
+      "sha256": "e1d70c9f72553f12842e9df1414787b5ae5aab5ce8ea48815ae75adf8e9270bf",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "rhazek-s02-recorte-300w-aprovada.webp",
+      "sha256": "0ee6db4e5308febe2f8170ce21b019175a8b2caf69582fbaec838308df350c6b",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "elyra-s02-recorte-aprovada.webp",
+      "sha256": "f8f3285e3c12a96eb36571c63fe70ed1e5825719d2b7a1712a9f1e60ece96f42",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "elyra-s02-recorte-300w-aprovada.webp",
+      "sha256": "c0877c9eb26acf1a8dbd061a05eb0e2a749a2da23872ae3874b9f6d3a6eb136f",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "vaeros-s02-recorte-aprovada.webp",
+      "sha256": "a4be12f0ae09107b394bbde996221f78669619f65cbdcb00d831543d5ea8d546",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "vaeros-s02-recorte-300w-aprovada.webp",
+      "sha256": "3988a860b962faedefba367fc8802dbc994a64a4c809bfe1b5eb1e64f5fff8dd",
+      "manifest": "https://drive.google.com/file/d/17GxZFHmj4-58j1C6d_AtxXkMUsDvlPI0/view",
+      "group": "styles",
+      "matchesIntegration": true
+    },
+    {
+      "name": "magias-s14-desktop-aprovada.webp",
+      "sha256": "93eac65419980d63e59e92d3271ed506606db62c4fb7104f823e8d5f6d33e4a9",
+      "manifest": "https://drive.google.com/file/d/1lbhNlRqWXXmJHvRNfzdhTK22OP75q0HN/view",
+      "group": "s14",
+      "matchesIntegration": true
+    },
+    {
+      "name": "magias-s14-compacto-aprovada.webp",
+      "sha256": "95dec502be06d24f9151a4fd9f77ba2ee84d22284cbdad02f3ed333548624dbe",
+      "manifest": "https://drive.google.com/file/d/1lbhNlRqWXXmJHvRNfzdhTK22OP75q0HN/view",
+      "group": "s14",
+      "matchesIntegration": true
+    },
+    {
+      "name": "invocacoes-s14-desktop-aprovada.webp",
+      "sha256": "61b171b9f00c51f2e516bea0179857db4b6a5ac1a3d67d1df587580bb145fbc5",
+      "manifest": "https://drive.google.com/file/d/1lbhNlRqWXXmJHvRNfzdhTK22OP75q0HN/view",
+      "group": "s14",
+      "matchesIntegration": true
+    },
+    {
+      "name": "invocacoes-s14-compacto-aprovada.webp",
+      "sha256": "254da5f7bfa33dc782a72f4e5bcf53bb63b1bc72197800bd463572f2664732b8",
+      "manifest": "https://drive.google.com/file/d/1lbhNlRqWXXmJHvRNfzdhTK22OP75q0HN/view",
+      "group": "s14",
+      "matchesIntegration": true
+    },
+    {
+      "name": "talentos-s14-desktop-aprovada.webp",
+      "sha256": "a464d4ad2e886270aff638cf6d27a8a2f84c673c90c30fe366cf81811366737e",
+      "manifest": "https://drive.google.com/file/d/1lbhNlRqWXXmJHvRNfzdhTK22OP75q0HN/view",
+      "group": "s14",
+      "matchesIntegration": true
+    },
+    {
+      "name": "talentos-s14-compacto-aprovada.webp",
+      "sha256": "8673bd032dd56a684851d55ff8c92cfa2dd62e312a627607b06de958f1274854",
+      "manifest": "https://drive.google.com/file/d/1lbhNlRqWXXmJHvRNfzdhTK22OP75q0HN/view",
+      "group": "s14",
+      "matchesIntegration": true
+    }
+  ],
+  "limitations": "Provenance and visual approval do not establish rights to original/reference material; licensing gate remains."
+}
