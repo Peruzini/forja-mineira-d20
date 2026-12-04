@@ -71,6 +71,9 @@ final class FMWLK_Integration {
             'body.fmwlk-editor-fullwidth .fmwlk-guide button[aria-pressed=true]{background:var(--emerald)!important;color:white!important;border-color:var(--emerald)!important}' .
             'body.fmwlk-editor-fullwidth .fmwlk-guide [data-fmwlk-srd-attribution] a{overflow-wrap:anywhere;word-break:normal}' .
             'body.fmwlk-editor-fullwidth .fmwlk-guide :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #fffdf8!important;outline-offset:0!important;box-shadow:0 0 0 5px #17201d!important;scroll-margin-block:96px 16px}' .
+            'body.admin-bar.fmwlk-editor-fullwidth .fmwlk-guide .h7-skip:focus{top:40px;z-index:100001}' .
+            '@media(max-width:782px){body.admin-bar.fmwlk-editor-fullwidth .fmwlk-guide .h7-skip:focus{top:54px}}' .
+            '@media(max-width:600px){body.fmwlk-editor-fullwidth .fmwlk-guide .hero-copy>.eyebrow{color:#f5dfa8}}' .
             '@media(forced-colors:active){body.fmwlk-editor-fullwidth .fmwlk-guide :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid Highlight!important;outline-offset:2px!important;box-shadow:none!important}}');
     }
 }
