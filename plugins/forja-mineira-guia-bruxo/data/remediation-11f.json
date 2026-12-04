@@ -1,7 +1,7 @@
 {
   "baseline": "R25-08E",
   "parent": "6d64862a32ca21c9c068849832021823d4127532",
-  "scope": "reversible semantic groups and SRD attribution; visual CSS, JS and WebP unchanged",
+  "scope": "reversible semantic groups, SRD attribution and mobile picture source; original R25 artwork/CSS/JS unchanged",
   "edits": {
     "templates/factbar.php": {
       "before": "<div aria-label=\"Ficha rápida\" class=\"factbar\">",
@@ -22,6 +22,23 @@
     "templates/sections/s16-referencias.php": {
       "before": "<strong>Escopo e licenciamento · HOLD</strong>",
       "after": "<strong>Escopo e licenciamento · HOLD</strong><p lang=\"en\" data-fmwlk-srd-attribution>This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <a href=\"https://www.dndbeyond.com/srd\">https://www.dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\">https://creativecommons.org/licenses/by/4.0/legalcode</a>.</p><p>Adaptação editorial: tradução, seleção, organização e exemplos próprios. A atribuição aplica-se ao material derivado do SRD; não estende a licença a suplementos, marcas ou artes de terceiros.</p>"
+    },
+    "templates/hero.php": {
+      "before": "<?php\nif (!defined('ABSPATH')) { exit; }\n?>\n<header class=\"hero\"><img <?php if (is_file(FMWLK_PATH . 'assets/images/hero.webp')) { echo 'src=\"' . esc_url(FMWLK_URL . 'assets/images/hero.webp') . '\"'; } else { echo 'hidden'; } ?> alt=\"\" class=\"hero-paint\" data-fmwlk-asset=\"hero.webp\" decoding=\"async\" fetchpriority=\"high\" height=\"793\" width=\"1983\"/><div class=\"hero-copy\"><div class=\"eyebrow\">Forja Mineira D20 · D&amp;D 2024</div><h1>Guia Definitivo de Bruxo <span>(Warlock)</span></h1><p>Entenda a classe, escolha seu estilo e evolua do nível 1 ao 20.</p><div class=\"actions\"><a class=\"cta\" href=\"#criacao\">Criar meu Bruxo <span aria-hidden=\"true\">→</span></a><a class=\"cta secondary\" href=\"#progressao\">Ver progressão 1–20</a></div></div></header>\n",
+      "after": "<?php\nif (!defined('ABSPATH')) { exit; }\n?>\n<header class=\"hero\"><picture><?php if (is_file(FMWLK_PATH . 'assets/images/hero-mobile-1200w.webp')) { ?><source media=\"(max-width: 600px)\" srcset=\"<?php echo esc_url(FMWLK_URL . 'assets/images/hero-mobile-1200w.webp'); ?>\"/><?php } ?><img <?php if (is_file(FMWLK_PATH . 'assets/images/hero.webp')) { echo 'src=\"' . esc_url(FMWLK_URL . 'assets/images/hero.webp') . '\"'; } else { echo 'hidden'; } ?> alt=\"\" class=\"hero-paint\" data-fmwlk-asset=\"hero.webp\" decoding=\"async\" fetchpriority=\"high\" height=\"793\" width=\"1983\"/></picture><div class=\"hero-copy\"><div class=\"eyebrow\">Forja Mineira D20 · D&amp;D 2024</div><h1>Guia Definitivo de Bruxo <span>(Warlock)</span></h1><p>Entenda a classe, escolha seu estilo e evolua do nível 1 ao 20.</p><div class=\"actions\"><a class=\"cta\" href=\"#criacao\">Criar meu Bruxo <span aria-hidden=\"true\">→</span></a><a class=\"cta secondary\" href=\"#progressao\">Ver progressão 1–20</a></div></div></header>\n"
     }
+  },
+  "additionalAsset": {
+    "path": "assets/images/hero-mobile-1200w.webp",
+    "sha256": "56640ee7a7996d9ad7527de9e647b6f4e12f1846906c4c48e8c5146331658c25",
+    "bytes": 177074,
+    "source": "assets/images/hero.webp",
+    "media": "(max-width: 600px)",
+    "dimensions": [
+      1200,
+      480
+    ],
+    "method": "Pillow 11.1.0 Lanczos q92 method6; verified R34 experiment",
+    "scope": "candidate only"
   }
 }
