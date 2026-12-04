@@ -1,0 +1,132 @@
+name: Forja Bruxo 12 editorial acceptance preview
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f-perf']
+    paths: ['.github/workflows/forja-bruxo-12-homolog.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-11f-perf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bf600df802a4318198c3e4aa30e6cc4e26a5b785
+          persist-credentials: false
+      - name: Verify frozen source and generate offline preview
+        run: |
+          set -euo pipefail
+          cd plugins/forja-mineira-guia-bruxo
+          mkdir -p "$RUNNER_TEMP/forja-preview/capturas"
+          export OUT="$RUNNER_TEMP/forja-preview"
+          python3 - <<'PY'
+          import pathlib, os, json, hashlib, base64, subprocess, shutil
+          p=pathlib.Path('.')
+          out=pathlib.Path(os.environ['OUT'])
+          manifest=json.loads((p/'data/integration-09d.json').read_text())
+          overlay=json.loads((p/'data/remediation-11f.json').read_text())
+          for f,h in manifest['files'].items():
+              b=(p/f).read_bytes()
+              if f in overlay['edits']:
+                  e=overlay['edits'][f]
+                  assert b.count(e['after'].encode())==1, f
+                  b=b.replace(e['after'].encode(),e['before'].encode(),1)
+              assert hashlib.sha256(b).hexdigest()==h, f
+          extra=overlay['additionalAsset']
+          assert hashlib.sha256((p/extra['path']).read_bytes()).hexdigest()==extra['sha256']
+          contract=json.loads((p/'data/contract.json').read_text())
+          assert contract['gates']=={'publicRuntime':False,'cluster':False,'c09':False}
+          php="""define('ABSPATH',getcwd()); define('FMWLK_PATH',getcwd().'/'); define('FMWLK_URL',''); function esc_attr($v){return htmlspecialchars($v,ENT_QUOTES,'UTF-8');} function esc_url($v){return esc_attr($v);} function esc_html($v){return esc_attr($v);} require FMWLK_PATH.'includes/class-data.php'; $contract=FMWLK_Data::load(); if(!$contract){exit(1);} require FMWLK_PATH.'templates/guide.php';"""
+          fragment=subprocess.check_output(['php','-r',php]).decode()
+          assert 'data-fmwlk-root' in fragment and 'continue-na-forja' not in fragment
+          head='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Forja Mineira D20 | Guia Definitivo de Bruxo — Homologação editorial R37</title>'
+          # Replay only the explicit scoped integration CSS from R35, with no host theme claim.
+          import re
+          code=(p/'includes/class-integration.php').read_text()
+          rules=re.findall(r"^\s*'(body\.fmwlk-editor-fullwidth[^']*|body\.admin-bar[^']*|@media[^']*)'\s*(?:\.|\);)",code,re.M)
+          assert len(rules)==11, len(rules)
+          shell='<style>html,body{margin:0;min-width:0}'+''.join(rules)+'</style>'
+          (out/'index-external.html').write_text(head+shell+'<link rel="stylesheet" href="assets/css/guide.css"><script defer src="assets/js/guide.js"></script></head><body class="fmwlk-editor-fullwidth">'+fragment+'</body></html>',encoding='utf-8')
+          shutil.copytree(p/'assets',out/'assets',ignore=shutil.ignore_patterns('*-s14-*'))
+          css=(p/'assets/css/guide.css').read_text()
+          js=(p/'assets/js/guide.js').read_text()
+          images={i.name:'data:image/webp;base64,'+base64.b64encode(i.read_bytes()).decode() for i in (p/'assets/images').glob('*.webp') if '-s14-' not in i.name}
+          assert len(images)==10
+          assert 'function artPath(n){return root.dataset.fmwlkAssets+n}' in js
+          js=js.replace('function artPath(n){return root.dataset.fmwlkAssets+n}','const previewImages='+json.dumps(images,separators=(',',':'))+';function artPath(n){return previewImages[n]}')
+          fragment=fragment.replace('src="assets/images/hero.webp"','src="'+images['hero.webp']+'"').replace('srcset="assets/images/hero-mobile-1200w.webp"','srcset="'+images['hero-mobile-1200w.webp']+'"')
+          assert 'src="data:image/webp;base64,' in fragment
+          assert '</script' not in js.lower()
+          (out/'index.html').write_text(head+shell+'<style>'+css+'</style></head><body class="fmwlk-editor-fullwidth">'+fragment+'<script>'+js+'</script></body></html>',encoding='utf-8')
+          (out/'LEIA-ME.txt').write_text('FORJA-BRUXO-01 | BLOCO 12 | R37\nFonte: bf600df802a4318198c3e4aa30e6cc4e26a5b785\nAbra index.html diretamente em um navegador local (autônomo, sem instalação). index-external.html usa os assets originais separados. S14 e C09 permanecem bloqueados; não publique. Candidata editorial; licenciamento pendente. Não é pacote de instalação WordPress. Preview editorial isolado, sem shell WordPress real. R36 patch do tema separado; performance não medida neste arquivo. Capturas das jornadas em 1440, 768 e 390 px. O adaptador de imagem existe apenas no HTML autônomo; os assets originais permanecem intactos.\n',encoding='utf-8')
+          print('PASS: 18 hashes baseline (overlay reversível); derivado verificado; 10 imagens ativas; S14 não empacotada nesta prévia.')
+          PY
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/forja-preview-qa" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/forja-preview-qa/node_modules/.bin/playwright" install chromium
+      - name: Editorial journeys, not a general regression
+        env:
+          NODE_PATH: ${{ runner.temp }}/forja-preview-qa/node_modules
+          OUT: ${{ runner.temp }}/forja-preview
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright');
+          const out=process.env.OUT,report={scope:'three editorial journeys; not general QA or normative certification',journeys:[],links:[]};
+          (async()=>{const b=await chromium.launch({headless:true});try{
+          for(const [name,w,h] of [['iniciante',390,844],['campanha',768,1024],['otimizador',1440,1000]]){
+            const p=await b.newPage({viewport:{width:w,height:h}}),errors=[],requests=[];
+            p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.url()));
+            await p.route(/^https?:\/\//,r=>r.abort());
+            await p.goto(pathToFileURL(path.join(out,'index.html')).href);await p.locator('[data-fmwlk-ready=true]').waitFor();await p.locator('.hero-paint').evaluate(x=>x.decode());
+            const result={name,width:w,steps:[]};const check=(ok,step,observed)=>{if(!ok)throw Error(name+' '+step+' '+JSON.stringify(observed));result.steps.push({step,observed})};
+            const capture=async(s,tag)=>{await p.locator(s).scrollIntoViewIfNeeded();await p.screenshot({path:path.join(out,'capturas',name+'-'+tag+'.png'),animations:'disabled'})};
+            const click=async s=>p.locator(s).evaluate(e=>e.click());
+            check(await p.locator('h1').count()===1,'Entrada e título',await p.locator('h1').innerText());
+            await capture('.hero','hero');
+            if(name==='iniciante'){
+              await click('.hero a[href="#criacao"]');check(await p.locator('#criacao').count()===1,'CTA de criação','destino S03');
+              await click('[data-style="3"]');await p.locator('#style-portrait').evaluate(x=>x.decode());check((await p.locator('#style-title').innerText()).includes('Tomo'),'Escolher estilo','Tomo / Elyra');
+              await capture('#estilos','estilos');
+              await click('[data-level="3"]');check(await p.locator('#level-label').innerText()==='3','Chegar ao patrono no nível 3',await p.locator('#level-feature').innerText());
+              await capture('#progressao','progressao');
+              await p.locator('#faq-search').fill('patrono');const n=await p.locator('#faq-list [data-faq]:visible').count();check(n>0&&n<16,'Localizar dúvida no FAQ',n);
+              await click('#faq-reset');check(await p.locator('#faq-list [data-faq]:visible').count()===16,'Limpar busca',16);
+            } else if(name==='campanha'){
+              await click('[data-level="5"]');await p.locator('#rest-count').selectOption('2');await p.locator('#cunning').check();
+              check(await p.locator('#sim-total').innerText()==='7','Estimar recursos de uma jornada',await p.locator('#sim-total').innerText());
+              await capture('#simulador','recursos');
+              await p.locator('#spell-style').selectOption('Rajada & Controle');await p.locator('#spell-level').selectOption('5');
+              check(await p.locator('.spell-card:visible').count()===1,'Escolha contextual de magia',await p.locator('.spell-card:visible h3').innerText());await click('#reset-spell');check(await p.locator('.spell-card:visible').count()===20,'Reset de magias',20);
+              await click('[data-scene-mode="E"]');await click('[data-scene-style="CO"]');check(await p.locator('#scene-view [data-scene-card]').getAttribute('data-scene-card')==='CO-E','Aplicar cenário de exploração','CO-E');await capture('#scene-view','cenario');
+              await p.locator('#multi-route').selectOption('0');check(await p.locator('#multi-view [data-multi-card]').getAttribute('data-total')==='5','Comparar multiclasses','nível total 5');
+            } else {
+              await click('[data-patron="0"]');await click('[data-patron="1"]');await click('[data-patron="2"]');check(await p.locator('#patron-count').innerText()==='2/2','Limite de dois patronos',await p.locator('#patron-status').innerText());await capture('#patron-panel','patronos');
+              await click('[data-level="12"]');await click('[data-bp="LAMINA"]');await p.locator('#bp-level').selectOption('20');check(await p.locator('#bp-panel [data-bp-state]').getAttribute('data-bp-state')==='LAMINA-20'&&await p.locator('#level-label').innerText()==='12','Blueprint independente','Lâmina 20 / progressão 12');await capture('#bp-panel','blueprint');
+              await click('#bp-sync');check(await p.locator('#bp-level').inputValue()==='12','Sincronização explícita','12');await click('[data-level="13"]');check(await p.locator('#bp-level').inputValue()==='12','Sem sincronização permanente','12');await click('#bp-reset');check(await p.locator('#bp-panel [data-bp-state]').count()===0,'Limpar blueprint','sem modelo');
+              await click('[data-source="PLUS"]');check((await p.locator('#source-msg').innerText()).includes('HOLD'),'Suplementos condicionados',await p.locator('#source-msg').innerText());await click('#reset-source');check(await p.locator('[data-source="CORE"]').getAttribute('aria-pressed')==='true','Restaurar Core','Core');
+            }
+            check(await p.locator('#continue-na-forja').count()===0,'S14 bloqueada',0);check(!errors.length&&!requests.some(x=>/^https?:/.test(x)||/-s14-/.test(x)),'Sem erros ou requisições externas/S14',errors);
+            report.journeys.push(result);
+            if(name==='otimizador'){report.links=await p.locator('.fmwlk-guide a[href^="https://forjamineirad20.com.br/"]').evaluateAll(a=>[...new Set(a.map(e=>e.href))]);}
+            await p.close();
+          }
+          // Modular preview: verify the actual mobile asset rather than the embedded wrapper.
+          const p=await b.newPage({viewport:{width:390,height:844}});await p.goto(pathToFileURL(path.join(out,'index-external.html')).href);await p.locator('.hero-paint').evaluate(e=>e.decode());report.modularMobile=await p.locator('.hero-paint').evaluate(e=>({width:e.naturalWidth,src:e.currentSrc.split('/').pop()}));if(report.modularMobile.width!==1200)throw Error('mobile derivative');await p.close();
+          }finally{await b.close()}
+          fs.writeFileSync(path.join(out,'relatorio-homologacao.json'),JSON.stringify(report,null,2));console.log('HOMOLOG '+JSON.stringify(report));})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Write preview hashes
+        run: |
+          cd "$RUNNER_TEMP/forja-preview"
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r37-preview
+          path: ${{ runner.temp }}/forja-preview/
+          retention-days: 30
+          if-no-files-found: error
