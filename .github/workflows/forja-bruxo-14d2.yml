@@ -1,0 +1,102 @@
+name: Forja Bruxo 14D2 isolated S14 integration
+on:
+  push:
+    branches: ['feature/forja-bruxo-14d2-s14']
+    paths: ['.github/workflows/forja-bruxo-14d2.yml','qa/forja-bruxo-14d2/**','plugins/forja-mineira-guia-bruxo/**']
+permissions:
+  contents: read
+jobs:
+  wp-local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint and frozen default-off smoke
+        run: |
+          set -euo pipefail
+          find plugins/forja-mineira-guia-bruxo -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+          for case in editor public absent wrongtype collision replace; do php plugins/forja-mineira-guia-bruxo/tests/smoke.php "$case"; done
+          php qa/forja-bruxo-14d/test-adapter.php
+      - name: Start disposable WordPress and MariaDB on loopback
+        run: |
+          set -euo pipefail
+          docker network create forja-r41
+          docker run -d --name r41-db --network forja-r41 -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name r41-wp --network forja-r41 -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=r41-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WP_ENVIRONMENT_TYPE=local -e FORJA_QA_S14=1 -e "WORDPRESS_CONFIG_EXTRA=define('FMWLK_R41_EDITORIAL_S14', getenv('FORJA_QA_S14') === '1');" -v "$PWD/plugins/forja-mineira-guia-bruxo:/var/www/html/wp-content/plugins/forja-mineira-guia-bruxo:ro" -v "$PWD/plugins/forja-mineira-clusters:/var/www/html/wp-content/plugins/forja-mineira-clusters:ro" -v "$PWD/qa/forja-bruxo-14d2:/qa:ro" wordpress:6.8.3-php8.3-apache
+          ready=0
+          for i in $(seq 1 90); do
+            if docker exec r41-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec r41-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = 1
+          docker exec -i r41-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja QA local','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');
+          update_option('home','http://127.0.0.1:8087');
+          update_option('blog_public',1);
+          foreach (['forja-mineira-clusters/forja-mineira-clusters.php','forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php'] as $plugin) {
+            $r=activate_plugin($plugin); if(is_wp_error($r)) throw new Exception($r->get_error_message());
+          }
+          foreach (['editor','sub'] as $role) {
+            $id=wp_insert_user(['user_login'=>'qa'.$role,'user_pass'=>'qa-local-'.$role.'-pass','user_email'=>'qa'.$role.'@example.invalid','role'=>$role==='sub'?'subscriber':'editor']);
+            if(is_wp_error($id))throw new Exception('fixture user');
+          }
+          $p=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>'guia-bruxo-5e-2024','post_title'=>'QA Guide fixture','post_content'=>'[forja_guia_bruxo_2024] [forja_guia_bruxo_2024]']);
+          $q=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Plain fixture','post_content'=>'Plain page']);
+          if(!$p||!$q) throw new Exception('fixture pages');
+          echo "PASS isolated WP fixture ".get_bloginfo('version')." PHP ".PHP_VERSION.PHP_EOL;
+          PHP
+      - name: Verify actual registry, gates and capability
+        run: |
+          set -euo pipefail
+          for mode in on off nonlocal; do
+            case "$mode" in on) flag=1; env=local;; off) flag=0; env=local;; nonlocal) flag=1; env=production;; esac
+            docker exec -e FORJA_QA_S14="$flag" -e WP_ENVIRONMENT_TYPE="$env" r41-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";require "/qa/wp-check.php";'
+          done
+      - name: Verify authorized HTML, isolation and headers
+        run: |
+          set -euo pipefail
+          origin=http://127.0.0.1:8087
+          page=$(docker exec r41-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";echo get_page_by_path("guia-bruxo-5e-2024")->ID;')
+          mkdir evidence
+          curl -fsS -D evidence/anonymous.headers "$origin/?page_id=$page" > evidence/anonymous.html
+          for who in editor sub; do
+            curl -fsS -c "$RUNNER_TEMP/r41-$who" "$origin/wp-login.php" >/dev/null
+            curl -fsS -b "$RUNNER_TEMP/r41-$who" -c "$RUNNER_TEMP/r41-$who" -L --data-urlencode "log=qa$who" --data-urlencode "pwd=qa-local-$who-pass" --data-urlencode "redirect_to=$origin/wp-admin/" --data 'testcookie=1&wp-submit=Log+In' "$origin/wp-login.php" >/dev/null
+            curl -fsS -b "$RUNNER_TEMP/r41-$who" -D "evidence/$who.headers" "$origin/?page_id=$page" > "evidence/$who.html"
+          done
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('evidence')
+          h=(p/'editor.html').read_text()
+          assert h.count('data-fmwlk-root')==1
+          assert h.count('id="continue-na-forja"')==1
+          s=h.split('id="continue-na-forja"',1)[1].split('</section>',1)[0]
+          assert re.findall(r'data-node="([^"]+)"',s)==['invocacoes','magias','talentos']
+          assert 'href=' not in s and s.count('<picture')==3 and s.count('aria-disabled="true"')==3
+          assert 'pillar-s14.css' in h and 'href="#continue-na-forja"' in h
+          for who in ['anonymous','sub']:
+              n=(p/(who+'.html')).read_text()
+              assert 'data-fmwlk-root' not in n and 'id="continue-na-forja"' not in n and 'pillar-s14.css' not in n
+          for who in ['anonymous','editor','sub']:
+              headers=(p/(who+'.headers')).read_text().lower()
+              assert 'x-robots-tag: noindex, nofollow, noarchive' in headers and 'no-store' in headers
+          print('PASS actual editor HTML matrix, one slot, inactive links, denied visitors and noindex/no-store')
+          PY
+          curl -fsS "$origin/wp-content/plugins/forja-mineira-guia-bruxo/assets/css/pillar-s14.css" >/dev/null
+          for key in invocacoes magias talentos; do for variant in desktop compacto; do
+            curl -fsS "$origin/wp-content/plugins/forja-mineira-guia-bruxo/assets/images/$key-s14-$variant-aprovada.webp" -o "$RUNNER_TEMP/$key-$variant.webp"
+            cmp "$RUNNER_TEMP/$key-$variant.webp" "plugins/forja-mineira-guia-bruxo/assets/images/$key-s14-$variant-aprovada.webp"
+          done; done
+          echo 'PASS CSS and all six approved WebP bytes served by disposable WordPress'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-r41-local-evidence
+          path: evidence/
+          retention-days: 7
