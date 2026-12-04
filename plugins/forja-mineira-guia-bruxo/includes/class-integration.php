@@ -60,6 +60,7 @@ final class FMWLK_Integration {
             'body.fmwlk-editor-fullwidth #conteudo,body.fmwlk-editor-fullwidth #primary,body.fmwlk-editor-fullwidth .site-content,body.fmwlk-editor-fullwidth main.site-main{box-sizing:border-box;width:100%;max-width:none;margin-inline:auto;padding-inline:0}' .
             'body.fmwlk-editor-fullwidth .fmwlk-host-page{box-sizing:border-box;width:100%;max-width:none!important;margin:0 auto;padding:0}' .
             'body.fmwlk-editor-fullwidth .fmwlk-guide button:not([aria-pressed=true]){background:var(--panel)!important;color:var(--ink)!important;border-color:#817763!important}' .
-            'body.fmwlk-editor-fullwidth .fmwlk-guide button[aria-pressed=true]{background:var(--emerald)!important;color:white!important;border-color:var(--emerald)!important}');
+            'body.fmwlk-editor-fullwidth .fmwlk-guide button[aria-pressed=true]{background:var(--emerald)!important;color:white!important;border-color:var(--emerald)!important}' .
+            'body.fmwlk-editor-fullwidth .fmwlk-guide [data-fmwlk-srd-attribution] a{overflow-wrap:anywhere;word-break:normal}');
     }
 }
