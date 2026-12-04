@@ -1,0 +1,92 @@
+name: Forja Bruxo 13 exact archive activation
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f-perf']
+    paths: ['.github/workflows/forja-bruxo-13-activation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wordpress-qa:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-11f-perf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: forja-bruxo-r38-installable
+          run-id: 47331031051
+          github-token: ${{ github.token }}
+          path: verified-archive
+      - name: Extract exact validated ZIP into isolated plugin directory
+        run: |
+          echo '2fd8b75fd75b47d14bd4fb978b415300191613420f6b9c6b31103adf69760b39  verified-archive/forja-mineira-guia-bruxo-0.1.3-candidate.zip' | sha256sum -c -
+          mkdir -p plugins
+          unzip -q verified-archive/forja-mineira-guia-bruxo-0.1.3-candidate.zip -d plugins
+          test "$(find plugins/forja-mineira-guia-bruxo -type f | wc -l)" -eq 54
+      - name: Start disposable WordPress and MariaDB (loopback only)
+        run: |
+          set -euo pipefail
+          docker network create forja-qa
+          docker run -d --name forja-db --network forja-qa -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name forja-wp --network forja-qa -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=forja-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DEBUG=1 -v "$PWD/plugins/forja-mineira-guia-bruxo:/var/www/html/wp-content/plugins/forja-mineira-guia-bruxo:ro" wordpress:6.8.3-php8.3-apache
+          for i in $(seq 1 90); do
+            if docker exec forja-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec forja-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsSL --retry 2 https://downloads.wordpress.org/theme/twentytwentyone.2.5.zip -o "$RUNNER_TEMP/classic-theme.zip"
+          unzip -q "$RUNNER_TEMP/classic-theme.zip" -d "$RUNNER_TEMP/classic-theme"
+          docker cp "$RUNNER_TEMP/classic-theme/twentytwentyone" forja-wp:/var/www/html/wp-content/themes/twentytwentyone
+          docker exec -i forja-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          $_SERVER['REQUEST_URI']='/';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja QA local','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');
+          update_option('home','http://127.0.0.1:8087');
+          update_option('blog_public',1); // isolated fixture only: prove targeted noindex independently
+          switch_theme('twentytwentyone');
+          update_option('WPLANG','pt_BR');
+          $plugin='forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php';
+          $r=activate_plugin($plugin); if(is_wp_error($r)) throw new Exception($r->get_error_message());
+          $editor=wp_insert_user(['user_login'=>'qaeditor','user_pass'=>'qa-local-editor-pass','user_email'=>'qaeditor@example.invalid','role'=>'editor']);
+          $sub=wp_insert_user(['user_login'=>'qasub','user_pass'=>'qa-local-sub-pass','user_email'=>'qasub@example.invalid','role'=>'subscriber']);
+          if(is_wp_error($editor)||is_wp_error($sub))throw new Exception('users');
+          $page=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Guide fixture','post_content'=>'[forja_guia_bruxo_2024] [forja_guia_bruxo_2024]']);
+          $plain=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Plain fixture','post_content'=>'Plain page']);
+          $post=wp_insert_post(['post_type'=>'post','post_status'=>'publish','post_title'=>'QA Post fixture','post_content'=>'[forja_guia_bruxo_2024]']);
+          if(!$page||!$plain||!$post)throw new Exception('fixture ids');
+          update_post_meta($page,'_wp_page_template','fmwlk-guide-fullwidth.php');
+          echo json_encode(['wp'=>get_bloginfo('version'),'php'=>PHP_VERSION,'theme'=>get_stylesheet(),'page'=>$page,'plain'=>$plain,'post'=>$post]),PHP_EOL;
+          PHP
+          mkdir -p "$RUNNER_TEMP/forja-qa11"
+          docker exec forja-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087"; require "/var/www/html/wp-load.php"; foreach(["QA Guide fixture","QA Plain fixture","QA Post fixture"] as $title){$p=get_posts(["title"=>$title,"post_type"=>["page","post"],"post_status"=>"publish"]); if(count($p)!==1)exit(2); $ids[]=$p[0]->ID;} echo json_encode(["wp"=>get_bloginfo("version"),"php"=>PHP_VERSION,"theme"=>get_stylesheet(),"page"=>$ids[0],"plain"=>$ids[1],"post"=>$ids[2]]);' > "$RUNNER_TEMP/forja-qa11/fixture.json"
+          cat "$RUNNER_TEMP/forja-qa11/fixture.json"
+      - name: Verify exact package activation and one authorized render
+        run: |
+          set -euo pipefail
+          docker exec -i forja-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          $plugin='forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php';
+          if(!is_plugin_active($plugin)||FMWLK_VERSION!=='0.1.3-candidate'||!FMWLK_Data::load())throw new Exception('activation/contract');
+          echo 'ACTIVATION '.json_encode(['active'=>true,'version'=>FMWLK_VERSION,'gates'=>FMWLK_Data::load()['gates']]),PHP_EOL;
+          PHP
+          origin=http://127.0.0.1:8087
+          page=$(python3 -c 'import json,os;print(json.load(open(os.environ["RUNNER_TEMP"]+"/forja-qa11/fixture.json"))["page"])')
+          curl -fsS -c "$RUNNER_TEMP/r38-cookies" "$origin/wp-login.php" >/dev/null
+          curl -fsS -b "$RUNNER_TEMP/r38-cookies" -c "$RUNNER_TEMP/r38-cookies" -L --data-urlencode 'log=qaeditor' --data-urlencode 'pwd=qa-local-editor-pass' --data-urlencode "redirect_to=$origin/wp-admin/" --data 'testcookie=1&wp-submit=Log+In' "$origin/wp-login.php" >/dev/null
+          curl -fsS -b "$RUNNER_TEMP/r38-cookies" "$origin/?page_id=$page" > "$RUNNER_TEMP/r38-editor.html"
+          python3 - <<'PY'
+          import pathlib,os
+          h=(pathlib.Path(os.environ['RUNNER_TEMP'])/'r38-editor.html').read_text()
+          assert h.count('data-fmwlk-root')==1 and 'hero-mobile-1200w.webp' in h
+          print('PASS exact extracted ZIP activated in disposable WordPress and editor render')
+          PY
