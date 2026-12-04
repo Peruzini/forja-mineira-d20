@@ -25,7 +25,7 @@ jobs:
           out=P.Path(os.environ['OUT']); ev=P.Path(os.environ['EVID'])
           inv=json.loads((ev/'inventory.json').read_text()); rows=inv['runtimeFiles']
           assert len(rows)==54
-          expected={'forja-mineira-guia-bruxo.php','readme.txt','data/contract.json',*(f'data/projection-h{i}.json' for i in range(3,7)),*(f'includes/class-{x}.php' for x in ['data','assets','renderer','plugin','integration']),'assets/css/guide.css','assets/js/guide.js',*(f'templates/{x}.php' for x in ['guide','hero','factbar','index-access','navigation','scope-source','wp-fullwidth']),*(f'templates/blueprints/{x}.php' for x in ['rajada','controle','lamina','tomo','corrente','hibrido'])}
+          expected={'forja-mineira-guia-bruxo.php','readme.txt','data/contract.json',*(f'data/projection-h{i}.json' for i in range(3,7)),*(f'includes/class-{x}.php' for x in ['data','assets','renderer','plugin','integration']),'assets/css/guide.css','assets/js/guide.js','templates/sections/README.md','assets/images/README.md',*(f'templates/{x}.php' for x in ['guide','hero','factbar','index-access','navigation','scope-source','wp-fullwidth']),*(f'templates/blueprints/{x}.php' for x in ['rajada','controle','lamina','tomo','corrente','hibrido'])}
           contract=json.loads((root/'data/contract.json').read_text())
           assert contract['gates']=={'publicRuntime':False,'cluster':False,'c09':False}
           expected.update(f'templates/sections/s{i:02d}-{x}.php' for i,x in enumerate(contract['anchors'],1) if i!=14)
