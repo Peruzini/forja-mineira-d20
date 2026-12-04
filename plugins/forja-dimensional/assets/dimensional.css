@@ -1,0 +1,92 @@
+/* Forja dimensional v1.0.0 — B+C. Apenas adaptadores opt-in. */
+:root {
+  --forja-width-editorial: 1440px;
+  --forja-reading-editorial: 780px;
+  --forja-sidebar-editorial: 260px;
+  --forja-gap-editorial: 32px;
+  --forja-tool-editorial: 1200px;
+  --forja-width-expanded: 1600px;
+  --forja-reading-expanded: 800px;
+  --forja-sidebar-expanded: 280px;
+  --forja-gap-expanded: 36px;
+  --forja-tool-expanded: 1400px;
+  --forja-gutter: clamp(16px, 2.2vw, 32px);
+  --forja-inner-padding: 24px;
+}
+
+/* B: NEWS-18, somente o template nativo conhecido. */
+body.postid-532:has(.forja-news18) main#conteudo.wrap:has(.forja-news18) {
+  width: min(var(--forja-width-editorial), calc(100% - 2 * var(--forja-gutter))) !important;
+  max-width: var(--forja-width-editorial) !important;
+}
+body.postid-532 .forja-news18 {
+  max-width: var(--forja-width-editorial);
+}
+body.postid-532 .forja-news18 .reading {
+  box-sizing: border-box;
+  max-width: var(--forja-width-editorial);
+  min-width: 0;
+}
+body.postid-532 .forja-news18 .prose {
+  min-width: 0;
+}
+body.postid-532 .forja-news18 .prose > .editorial:not(.lab),
+body.postid-532 .forja-news18 .lab > h2,
+body.postid-532 .forja-news18 .lab > p,
+body.postid-532 .forja-news18 .prose > footer {
+  max-width: var(--forja-reading-editorial);
+}
+body.postid-532 .forja-news18 .lab-shell {
+  width: 100%;
+  max-width: var(--forja-tool-editorial);
+  min-width: 0;
+}
+@media screen and (min-width: 1001px) {
+  body.postid-532 .forja-news18 .reading {
+    grid-template-columns: var(--forja-sidebar-editorial) minmax(0, 1fr);
+    gap: var(--forja-gap-editorial);
+    padding-inline: var(--forja-inner-padding);
+  }
+  body.postid-532 .forja-news18 .reading:has(> .toc > details:not([open])) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  body.postid-532 .forja-news18 .reading:has(> .toc > details:not([open])) > .toc {
+    position: static;
+    width: min(100%, var(--forja-sidebar-editorial));
+  }
+}
+
+/* C: ferramenta independente NEWS-12, não o artigo editorial. */
+body.page-id-419:has(#fm-news12-tool) main#conteudo.wrap {
+  box-sizing: border-box;
+  width: min(var(--forja-width-expanded), calc(100% - 2 * var(--forja-gutter)));
+  max-width: var(--forja-width-expanded);
+}
+body.page-id-419:has(#fm-news12-tool) #conteudo > article.article {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+body.page-id-419:has(#fm-news12-tool) #conteudo > article.article > h1 {
+  max-width: var(--forja-reading-expanded);
+  margin-inline: auto;
+}
+body.page-id-419 #fm-news12-tool.fm-news12-tool {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--forja-tool-expanded);
+  margin-inline: auto;
+  min-width: 0;
+}
+body.page-id-419 #fm-news12-tool .tool-intro,
+body.page-id-419 #fm-news12-tool .fm-news12-gate {
+  max-width: var(--forja-reading-expanded);
+}
+body.page-id-419 #fm-news12-tool .fct-mount,
+body.page-id-419 #fm-news12-tool .fct-root {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Não modificar os breakpoints internos, cores, tipografia ou runtime. */
