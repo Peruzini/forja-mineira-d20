@@ -1,0 +1,17 @@
+# R42 — Plano de implantação controlada do Builds (14E1)
+Status: planejamento, não autorização de implantação. Candidata 2.3.34-candidate; versão 2.3.33 ativa confirmada por WPZOOM site_info em 04/12/2026. A igualdade de versão não prova igualdade de arquivos.
+## Antes de autorizar
+1. Confirmar autorização específica para atualização do Builds apenas. Não instalar Guia de Bruxo, criar draft, alterar tema/Rank Math/Clusters nem ativar readiness.
+2. Obter backup integral do plugin realmente instalado, manifesto SHA256 dos arquivos, estado de ativação e snapshot de segurança do banco/configuração conforme política do host. Guardar fora da raiz pública. O ZIP 2.3.33 gerado do commit a76a037c é referência de laboratório, não substitui backup real.
+3. Comparar arquivos reais com baseline a76a037c. Se divergência fora do delta ou alteração concorrente, HOLD; portar somente o resolver/versionamento sobre a versão efetiva e revalidar. Preservar opções, votação e dados.
+4. Confirmar conteúdo/atributos de [forja_build nome="voldemort"] (guia_url), [forja_builds_hub] (guia_url), Home (guide_url explícito para Itens quando aplicável). Overrides explícitos não passam pelo resolver; não apontar para rascunho. R39 WPZOOM leitura de conteúdo retornou vazia; confirmar antes de qualquer implantação. Guardar HTML/HTTP/canonical e URLs dos CTAs reais; verificar nenhum filtro habilita forja_d20_guia_bruxo_public_ready.
+5. Confirmar ZIP candidato R42 e SHA256, diretório raiz correto, PHP compatível, instalação/backup disponível e janela aprovada. Não usar workflow genérico package-builds-plugin.yml: ainda declara versão 2.3.28 e rollback 2.3.27.
+## Execução futura (só após autorização)
+- Aplicar atualização por mecanismo de hospedagem/WordPress aprovado com backup verificado, sem reescrever conteúdo nem banco. Se igualdade integral com baseline for comprovada, usar ZIP R42; caso contrário HOLD para delta específico.
+- Conferir plugin ativo e versão, ausência de erros PHP, Voldemort, Hub, Home, Doom e Duncan (quando elegível), votação e CSS/JS. Comparar CTA Guia da classe Bruxo com fallback /?s=Bruxo em sessão anônima; nenhum destino de pilar, draft ou alias; preservar canonical e demais links. Limpar exclusivamente caches relevantes após alteração e confirmar HTTP anônimo e sessão autenticada, sem ativar novos gates.
+- Se qualquer discrepância, abortar antes de criar draft. Não avançar Bloco 15.
+## Rollback futuro
+- Restaurar backup real do plugin e estado de ativação; quando mudança restrita comprovada, repor os dois arquivos anteriores de forma controlada. Não substituir banco inteiro por snapshot salvo se dano comprovado e autorização específica; preservar alterações concorrentes. Limpar caches específicos e OPcache conforme mecanismo do host, verificar hashes, versão, render e links anteriores.
+- A versão antiga possui resolver sem guarda de publicação. Portanto, se um draft do pilar tiver sido criado em operação posterior, não restaurar resolver antigo sem primeiro eliminar a exposição do CTA por uma medida editorial autorizada. Não criar draft até implantação do resolver confirmada. Não deletar páginas ou dados automaticamente.
+## Escopo
+Sem produção, merge, alteração de conteúdo, nova arte ou Worker. PublicRuntime/cluster/C09 false e G01–G10/direitos/cache/Rank Math/R36 preservados. Próxima etapa depende do resultado do teste e da autorização expressa do usuário.
