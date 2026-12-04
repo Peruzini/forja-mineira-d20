@@ -11,5 +11,6 @@ final class FMWLK_Assets {
         wp_enqueue_style(self::HANDLE, FMWLK_URL . $css, array(), FMWLK_VERSION);
         wp_enqueue_script(self::HANDLE, FMWLK_URL . $js, array(), FMWLK_VERSION, true);
         self::$enqueued = true;
+        FMWLK_S14::enqueue();
     }
 }
