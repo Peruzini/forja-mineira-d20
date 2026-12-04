@@ -9,6 +9,7 @@ final class FMWLK_Integration {
         self::$booted = true;
         add_action('template_redirect', array(__CLASS__, 'protect'), 0);
         add_filter('wp_robots', array(__CLASS__, 'robots'), 99);
+        add_filter('rank_math/frontend/robots', array(__CLASS__, 'rank_math_robots'), 99);
         add_filter('theme_page_templates', array(__CLASS__, 'page_templates'));
         add_filter('template_include', array(__CLASS__, 'template'), 99);
         add_filter('body_class', array(__CLASS__, 'body_class'));
@@ -30,6 +31,13 @@ final class FMWLK_Integration {
         $robots['noindex'] = true;
         $robots['nofollow'] = true;
         $robots['noarchive'] = true;
+        return $robots;
+    }
+    public static function rank_math_robots($robots) {
+        if (!FMWLK_Plugin::is_target_page()) { return $robots; }
+        $robots['index'] = 'noindex';
+        $robots['follow'] = 'nofollow';
+        $robots['archive'] = 'noarchive';
         return $robots;
     }
     private static function classic_theme() {
@@ -61,6 +69,8 @@ final class FMWLK_Integration {
             'body.fmwlk-editor-fullwidth .fmwlk-host-page{box-sizing:border-box;width:100%;max-width:none!important;margin:0 auto;padding:0}' .
             'body.fmwlk-editor-fullwidth .fmwlk-guide button:not([aria-pressed=true]){background:var(--panel)!important;color:var(--ink)!important;border-color:#817763!important}' .
             'body.fmwlk-editor-fullwidth .fmwlk-guide button[aria-pressed=true]{background:var(--emerald)!important;color:white!important;border-color:var(--emerald)!important}' .
-            'body.fmwlk-editor-fullwidth .fmwlk-guide [data-fmwlk-srd-attribution] a{overflow-wrap:anywhere;word-break:normal}');
+            'body.fmwlk-editor-fullwidth .fmwlk-guide [data-fmwlk-srd-attribution] a{overflow-wrap:anywhere;word-break:normal}' .
+            'body.fmwlk-editor-fullwidth .fmwlk-guide :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #fffdf8!important;outline-offset:0!important;box-shadow:0 0 0 5px #17201d!important;scroll-margin-block:96px 16px}' .
+            '@media(forced-colors:active){body.fmwlk-editor-fullwidth .fmwlk-guide :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid Highlight!important;outline-offset:2px!important;box-shadow:none!important}}');
     }
 }
