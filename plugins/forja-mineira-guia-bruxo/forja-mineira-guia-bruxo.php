@@ -1,15 +1,15 @@
 <?php
 /**
  * Plugin Name: Forja Mineira D20 — Guia Definitivo de Bruxo
- * Description: Candidata isolada R41, somente para avaliação editorial. Não publicar.
- * Version: 0.1.4-candidate
+ * Description: Candidata R44 para rascunho editorial temporário. Não publicar.
+ * Version: 0.1.5-candidate
  * Requires PHP: 7.4
  * Author: Forja Mineira D20
  * Text Domain: forja-mineira-guia-bruxo
  */
 if (!defined('ABSPATH') || PHP_VERSION_ID < 70400) { exit; }
 if (defined('FMWLK_VERSION') || class_exists('FMWLK_Plugin', false)) { return; }
-define('FMWLK_VERSION', '0.1.4-candidate');
+define('FMWLK_VERSION', '0.1.5-candidate');
 define('FMWLK_PATH', plugin_dir_path(__FILE__));
 define('FMWLK_URL', plugin_dir_url(__FILE__));
 foreach (array('data', 'assets', 'renderer', 'plugin', 'integration', 's14') as $part) {
