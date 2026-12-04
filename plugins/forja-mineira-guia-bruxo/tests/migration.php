@@ -20,7 +20,7 @@ function original_hash($path) {
 function check($ok, $label) { if (!$ok) { fwrite(STDERR, "FAIL: $label\n"); exit(1); } ++$GLOBALS['checks']; }
 $contract = FMWLK_Data::load();
 check(is_array($contract), 'contract valid');
-check($overlay['baseline']==='R25-08E' && count($overlay['edits'])===5, 'explicit reversible remediation overlay');
+check($overlay['baseline']==='R25-08E' && count($overlay['edits'])===6, 'explicit reversible remediation overlay');
 $manifest = json_decode(file_get_contents(FMWLK_PATH . 'data/migration-09c.json'), true);
 check($manifest['baseline'] === 'R25-08E' && $manifest['sourceChecksums'] === 102, 'source manifest');
 $integration = json_decode(file_get_contents(FMWLK_PATH . 'data/integration-09d.json'), true);
@@ -29,7 +29,9 @@ check(count($integration['files']) === 18, 'integration files');
 foreach ($integration['files'] as $path => $sha) {
     check(is_file(FMWLK_PATH . $path) && original_hash($path) === $sha, 'integration hash ' . $path);
 }
-check(count(glob(FMWLK_PATH . 'assets/images/*.webp')) === 15, '15 WebP files');
+check(count(glob(FMWLK_PATH . 'assets/images/*.webp')) === 16, '15 frozen WebPs plus one mobile derivative');
+$extra=$overlay['additionalAsset'];
+check(is_file(FMWLK_PATH.$extra['path']) && hash_file('sha256', FMWLK_PATH.$extra['path'])===$extra['sha256'], 'mobile derivative exact hash');
 foreach ($manifest['files'] as $path => $sha) {
     if (in_array($path, $integration['supersedes09C'], true)) { continue; }
     check(is_file(FMWLK_PATH . $path) && original_hash($path) === $sha, 'migration hash ' . $path);
@@ -66,6 +68,7 @@ foreach ($h5['routes'] as $route) { for($level=1;$level<=20;$level++){check(in_a
 check(substr_count($html,'<h1>')===1 && strpos($html,'<main')===false, 'standalone one H1 and no nested main');
 check(strpos($html,'continue-na-forja')===false && strpos($html,'h6-show-cluster')===false && strpos($html,'<script')===false, 'QA and S14 absent');
 check(strpos($html,'src="assets/')===false, 'no relative asset requests');
+check(substr_count($html,'<source media="(max-width: 600px)"')===1 && substr_count($html,'hero-mobile-1200w.webp')===1, 'responsive source and fallback');
 check(is_file(FMWLK_PATH.'templates/sections/s14-continue-na-forja.php'), 'S14 archived');
 check(strpos($html,'<noscript>')!==false && strpos($html,'bp-fallback')!==false, 'static fallbacks preserved');
 check(substr_count($html,'data-fmwlk-srd-attribution')===1, 'SRD attribution present once');
