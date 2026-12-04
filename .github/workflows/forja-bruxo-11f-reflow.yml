@@ -1,0 +1,92 @@
+name: Forja Bruxo 11F reflow diagnosis
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f']
+    paths: ['.github/workflows/forja-bruxo-11f-reflow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wordpress-qa:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-11f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b7139e1586a8ee6b18ad46c8ee49461308483064
+          persist-credentials: false
+      - name: Start disposable WordPress and MariaDB (loopback only)
+        run: |
+          set -euo pipefail
+          docker network create forja-qa
+          docker run -d --name forja-db --network forja-qa -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name forja-wp --network forja-qa -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=forja-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DEBUG=1 -v "$PWD/plugins/forja-mineira-guia-bruxo:/var/www/html/wp-content/plugins/forja-mineira-guia-bruxo:ro" wordpress:6.8.3-php8.3-apache
+          for i in $(seq 1 90); do
+            if docker exec forja-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec forja-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsSL --retry 2 https://downloads.wordpress.org/theme/twentytwentyone.2.5.zip -o "$RUNNER_TEMP/classic-theme.zip"
+          unzip -q "$RUNNER_TEMP/classic-theme.zip" -d "$RUNNER_TEMP/classic-theme"
+          docker cp "$RUNNER_TEMP/classic-theme/twentytwentyone" forja-wp:/var/www/html/wp-content/themes/twentytwentyone
+          docker exec -i forja-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          $_SERVER['REQUEST_URI']='/';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja QA local','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');
+          update_option('home','http://127.0.0.1:8087');
+          update_option('blog_public',1); // isolated fixture only: prove targeted noindex independently
+          switch_theme('twentytwentyone');
+          update_option('WPLANG','pt_BR');
+          $plugin='forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php';
+          $r=activate_plugin($plugin); if(is_wp_error($r)) throw new Exception($r->get_error_message());
+          $editor=wp_insert_user(['user_login'=>'qaeditor','user_pass'=>'qa-local-editor-pass','user_email'=>'qaeditor@example.invalid','role'=>'editor']);
+          $sub=wp_insert_user(['user_login'=>'qasub','user_pass'=>'qa-local-sub-pass','user_email'=>'qasub@example.invalid','role'=>'subscriber']);
+          if(is_wp_error($editor)||is_wp_error($sub))throw new Exception('users');
+          $page=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Guide fixture','post_content'=>'[forja_guia_bruxo_2024] [forja_guia_bruxo_2024]']);
+          $plain=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Plain fixture','post_content'=>'Plain page']);
+          $post=wp_insert_post(['post_type'=>'post','post_status'=>'publish','post_title'=>'QA Post fixture','post_content'=>'[forja_guia_bruxo_2024]']);
+          if(!$page||!$plain||!$post)throw new Exception('fixture ids');
+          update_post_meta($page,'_wp_page_template','fmwlk-guide-fullwidth.php');
+          echo json_encode(['wp'=>get_bloginfo('version'),'php'=>PHP_VERSION,'theme'=>get_stylesheet(),'page'=>$page,'plain'=>$plain,'post'=>$post]),PHP_EOL;
+          PHP
+          mkdir -p "$RUNNER_TEMP/forja-qa11"
+          docker exec forja-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087"; require "/var/www/html/wp-load.php"; foreach(["QA Guide fixture","QA Plain fixture","QA Post fixture"] as $title){$p=get_posts(["title"=>$title,"post_type"=>["page","post"],"post_status"=>"publish"]); if(count($p)!==1)exit(2); $ids[]=$p[0]->ID;} echo json_encode(["wp"=>get_bloginfo("version"),"php"=>PHP_VERSION,"theme"=>get_stylesheet(),"page"=>$ids[0],"plain"=>$ids[1],"post"=>$ids[2]]);' > "$RUNNER_TEMP/forja-qa11/fixture.json"
+          cat "$RUNNER_TEMP/forja-qa11/fixture.json"
+      - name: Chromium only
+        run: |
+          npm install --prefix "$RUNNER_TEMP/forja-reflow" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/forja-reflow/node_modules/.bin/playwright" install chromium
+      - name: Identify actual overflowing descendants and isolate theme cascade
+        env:
+          NODE_PATH: ${{ runner.temp }}/forja-reflow/node_modules
+          OUT: ${{ runner.temp }}/forja-qa11
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');const out=process.env.OUT,f=JSON.parse(fs.readFileSync(path.join(out,'fixture.json'))),origin='http://127.0.0.1:8087',guide=origin+'/?page_id='+f.page;
+          (async()=>{const b=await chromium.launch({headless:true}),ctx=await b.newContext();
+          try{const login=await ctx.newPage();await login.goto(origin+'/wp-login.php');await login.locator('#user_login').fill('qaeditor');await login.locator('#user_pass').fill('qa-local-editor-pass');await login.locator('#wp-submit').click();await login.waitForURL(u=>!u.pathname.endsWith('/wp-login.php'));await login.close();const report=[];
+          for(const width of [390,320]){const p=await ctx.newPage({viewport:{width,height:900}});await p.setViewportSize({width,height:900});await p.goto(guide);await p.locator('[data-fmwlk-ready=true]').waitFor();
+          const measure=()=>p.evaluate(()=>{const vw=document.documentElement.clientWidth,root=document.querySelector('.fmwlk-guide');const list=[...document.querySelectorAll('body *')].flatMap(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(!r.width||!r.height||cs.display==='none'||cs.visibility==='hidden'||r.right<=vw+1||r.left<0)return [];let parent=e.parentElement,clipped=false;while(parent&&parent!==document.body){if(['auto','scroll','hidden','clip'].includes(getComputedStyle(parent).overflowX)&&parent.getBoundingClientRect().right<=vw+1){clipped=true;break;}parent=parent.parentElement;}if(clipped)return [];return [{tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),parent:String(e.parentElement?.className).slice(0,100),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,guide:root.contains(e),text:e.textContent.trim().slice(0,90),css:{padding:cs.padding,margin:cs.margin,minWidth:cs.minWidth,whiteSpace:cs.whiteSpace,overflow:cs.overflowX,display:cs.display,font:cs.fontSize}}]});return {viewport:vw,doc:document.documentElement.scrollWidth,guide:root.getBoundingClientRect().width,offenders:list.sort((a,b)=>b.right-a.right).slice(0,30)}});
+          const before=await measure();
+          const css=await p.evaluate(()=>{const sheet=[...document.styleSheets].find(s=>s.href?.includes('/forja-mineira-guia-bruxo/assets/css/guide.css'));const rules=rs=>[...rs].map(r=>{if(r.selectorText)return r.selectorText.split(',').map(s=>'body.fmwlk-editor-fullwidth '+s.trim()).join(',')+'{'+r.style.cssText+'}';if(r.cssRules)return r.cssText.split('{')[0]+'{'+rules(r.cssRules)+'}';return r.cssText;}).join('\n');return rules(sheet.cssRules)});
+          const tag=await p.addStyleTag({content:css});const prefixed=await measure();await tag.evaluate(e=>e.remove());const baseline={before,prefixed};
+          report.push({width,...baseline});console.log('REFLOW '+JSON.stringify({width,before,prefixed}));await p.close();}
+          fs.writeFileSync(path.join(out,'reflow.json'),JSON.stringify(report,null,2));
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forja-11f-reflow
+          path: ${{ runner.temp }}/forja-qa11/
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f forja-wp forja-db || true
+          docker network rm forja-qa || true
