@@ -1,0 +1,81 @@
+name: Forja Bruxo 13 package
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f-perf']
+    paths: ['.github/workflows/forja-bruxo-13-package.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7babe06adb5ef9e932b2a096d37a8c82839d06ef
+          persist-credentials: false
+      - name: Create runtime ZIP and source evidence ZIP from R36 inventory
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r38" "$RUNNER_TEMP/r38-evidence"
+          export OUT="$RUNNER_TEMP/r38" EVID="$RUNNER_TEMP/r38-evidence"
+          python3 plugins/forja-mineira-guia-bruxo/tests/inventory-runtime-11f-perf.py > "$EVID/inventory.json"
+          python3 - <<'PY'
+          import pathlib as P, os,json,hashlib,zipfile
+          root=P.Path('plugins/forja-mineira-guia-bruxo')
+          out=P.Path(os.environ['OUT']); ev=P.Path(os.environ['EVID'])
+          inv=json.loads((ev/'inventory.json').read_text()); rows=inv['runtimeFiles']
+          assert len(rows)==54
+          expected={'forja-mineira-guia-bruxo.php','readme.txt','data/contract.json',*(f'data/projection-h{i}.json' for i in range(3,7)),*(f'includes/class-{x}.php' for x in ['data','assets','renderer','plugin','integration']),'assets/css/guide.css','assets/js/guide.js',*(f'templates/{x}.php' for x in ['guide','hero','factbar','index-access','navigation','wp-fullwidth']),*(f'templates/blueprints/{x}.php' for x in ['rajada','controle','lamina','tomo','corrente','hibrido'])}
+          contract=json.loads((root/'data/contract.json').read_text())
+          assert contract['gates']=={'publicRuntime':False,'cluster':False,'c09':False}
+          expected.update(f'templates/sections/s{i:02d}-{x}.php' for i,x in enumerate(contract['anchors'],1) if i!=14)
+          expected.update('assets/images/'+x.name for x in (root/'assets/images').glob('*.webp') if '-s14-' not in x.name)
+          assert expected=={x['path'] for x in rows}
+          assert len([x for x in rows if x['path'].endswith('.webp')])==10
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def build(dest,items):
+              with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+                  for x in sorted(items,key=lambda x:x['path']):
+                      b=(root/x['path']).read_bytes();assert sha(b)==x['sha256']
+                      i=zipfile.ZipInfo(root.name+'/'+x['path'],(2026,12,4,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.external_attr=0o100644<<16
+                      z.writestr(i,b,compresslevel=9)
+              with zipfile.ZipFile(dest) as z:
+                  assert z.testzip() is None and len(z.namelist())==len(items)
+                  for x in items: assert sha(z.read(root.name+'/'+x['path']))==x['sha256']
+              return {'name':dest.name,'bytes':dest.stat().st_size,'sha256':sha(dest.read_bytes()),'entries':len(items)}
+          archive=build(out/'forja-mineira-guia-bruxo-0.1.3-candidate.zip',rows)
+          full=build(ev/'forja-bruxo-r38-source-evidence.zip',rows+inv['retainedOutsideRuntime'])
+          m={'revision':'R38','sourceCommit':'7babe06adb5ef9e932b2a096d37a8c82839d06ef','version':'0.1.3-candidate','status':'EDITORIAL ONLY — NOT AUTHORIZED FOR PRODUCTION','baseline':'R25-08E','gates':contract['gates'],'runtime':rows,'excluded':inv['retainedOutsideRuntime'],'archive':archive,'sourceEvidence':full,'inventory':inv['totals'],'themePatch':'R36 separate; not included'}
+          (ev/'manifest-R38.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          (ev/'SHA256SUMS-runtime.txt').write_text(''.join(x['sha256']+'  '+root.name+'/'+x['path']+'\n' for x in rows))
+          print('PACKAGE '+json.dumps({k:v for k,v in m.items() if k not in ('runtime','excluded')}))
+          PY
+      - name: Extract and lint exact package; render read-only standalone contract
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r38-extracted"
+          unzip -q "$RUNNER_TEMP/r38/forja-mineira-guia-bruxo-0.1.3-candidate.zip" -d "$RUNNER_TEMP/r38-extracted"
+          cd "$RUNNER_TEMP/r38-extracted/forja-mineira-guia-bruxo"
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -r 'define("ABSPATH",getcwd());define("FMWLK_PATH",getcwd()."/");define("FMWLK_URL","https://example.invalid/");function esc_attr($v){return htmlspecialchars($v,ENT_QUOTES,"UTF-8");}function esc_url($v){return esc_attr($v);}function esc_html($v){return esc_attr($v);}require FMWLK_PATH."includes/class-data.php";$contract=FMWLK_Data::load();if(!$contract)exit(2);require FMWLK_PATH."templates/guide.php";' > "$RUNNER_TEMP/r38-render.html"
+          python3 - <<'PY'
+          import os,json,pathlib,re
+          t=pathlib.Path(os.environ['RUNNER_TEMP']); h=(t/'r38-render.html').read_text()
+          assert h.count('data-fmwlk-root')==1
+          assert len(set(re.findall(r'data-bp-state="([^"]+)"',h)))==120
+          assert 'continue-na-forja' not in h and 'hero-mobile-1200w.webp' in h
+          assert h.count('data-fmwlk-srd-attribution')==1
+          r={'phpLint':'PASS','contract':'PASS','render':'PASS','blueprintStates':120,'S14Absent':True,'scope':'exact extracted ZIP; no production installation'}
+          (t/'r38-evidence'/'package-check.json').write_text(json.dumps(r,indent=2))
+          print('CHECK '+json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r38-installable
+          path: ${{ runner.temp }}/r38/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r38-evidence
+          path: ${{ runner.temp }}/r38-evidence/
+          if-no-files-found: error
