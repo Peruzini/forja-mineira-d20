@@ -92,7 +92,7 @@ jobs:
           $p=get_page_by_path('preview-editorial-fmwlk-r44');
           wp_set_current_user((int)get_user_by('login','qaadmin')->ID);
           $GLOBALS['wp_query']=new WP_Query(['page_id'=>$p->ID,'post_status'=>'any']);$GLOBALS['wp_the_query']=$GLOBALS['wp_query'];
-          verify44(FMWLK_Integration::selected(),'explicit fullwidth template');
+          verify44(FMWLK_Integration::selected()===!wp_is_block_theme(),'fullwidth template only for classic theme');
           PHP
           origin=http://127.0.0.1:8087
           page=$(docker exec r44-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";echo get_page_by_path("preview-editorial-fmwlk-r44")->ID;')
