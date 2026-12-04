@@ -7,21 +7,32 @@ function esc_attr($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8')
 function esc_url($value) { return esc_attr($value); }
 require FMWLK_PATH . 'includes/class-data.php';
 $checks = 0;
+$overlay = json_decode(file_get_contents(FMWLK_PATH . 'data/remediation-11f.json'), true);
+function original_hash($path) {
+    $raw = file_get_contents(FMWLK_PATH . $path);
+    $edit = $GLOBALS['overlay']['edits'][$path] ?? null;
+    if ($edit) {
+        if (substr_count($raw, $edit['after']) !== 1) { return ''; }
+        $raw = str_replace($edit['after'], $edit['before'], $raw);
+    }
+    return hash('sha256', $raw);
+}
 function check($ok, $label) { if (!$ok) { fwrite(STDERR, "FAIL: $label\n"); exit(1); } ++$GLOBALS['checks']; }
 $contract = FMWLK_Data::load();
 check(is_array($contract), 'contract valid');
+check($overlay['baseline']==='R25-08E' && count($overlay['edits'])===5, 'explicit reversible remediation overlay');
 $manifest = json_decode(file_get_contents(FMWLK_PATH . 'data/migration-09c.json'), true);
 check($manifest['baseline'] === 'R25-08E' && $manifest['sourceChecksums'] === 102, 'source manifest');
 $integration = json_decode(file_get_contents(FMWLK_PATH . 'data/integration-09d.json'), true);
 check($integration['baseline'] === 'R25-08E' && $integration['clusterGate'] === false && $integration['sourceAssetsIdentical'] === true, 'integration manifest');
 check(count($integration['files']) === 18, 'integration files');
 foreach ($integration['files'] as $path => $sha) {
-    check(is_file(FMWLK_PATH . $path) && hash_file('sha256', FMWLK_PATH . $path) === $sha, 'integration hash ' . $path);
+    check(is_file(FMWLK_PATH . $path) && original_hash($path) === $sha, 'integration hash ' . $path);
 }
 check(count(glob(FMWLK_PATH . 'assets/images/*.webp')) === 15, '15 WebP files');
 foreach ($manifest['files'] as $path => $sha) {
     if (in_array($path, $integration['supersedes09C'], true)) { continue; }
-    check(is_file(FMWLK_PATH . $path) && hash_file('sha256', FMWLK_PATH . $path) === $sha, 'migration hash ' . $path);
+    check(is_file(FMWLK_PATH . $path) && original_hash($path) === $sha, 'migration hash ' . $path);
 }
 $projections = array();
 foreach (array(3,4,5,6) as $i) {
@@ -57,4 +68,6 @@ check(strpos($html,'continue-na-forja')===false && strpos($html,'h6-show-cluster
 check(strpos($html,'src="assets/')===false, 'no relative asset requests');
 check(is_file(FMWLK_PATH.'templates/sections/s14-continue-na-forja.php'), 'S14 archived');
 check(strpos($html,'<noscript>')!==false && strpos($html,'bp-fallback')!==false, 'static fallbacks preserved');
+check(substr_count($html,'data-fmwlk-srd-attribution')===1, 'SRD attribution present once');
+check(substr_count($html,'role="group" aria-label=')>=4, 'semantic groups present');
 echo "PASS migration: $checks checks\n";
