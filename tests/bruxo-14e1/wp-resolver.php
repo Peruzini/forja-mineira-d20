@@ -2,6 +2,7 @@
 // Disposable WordPress only. No production requests.
 if (!defined('ABSPATH') || !defined('FMB_VERSION') || FMB_VERSION !== '2.3.34-candidate') { throw new RuntimeException('candidate not active'); }
 function r42assert($ok,$label) { if (!$ok) throw new RuntimeException($label); echo "PASS ".$label.PHP_EOL; }
+wp_set_current_user((int)get_user_by('login','qaadmin')->ID);
 $m=new ReflectionMethod('FMB_Build_Shortcode','default_guide_url');$m->setAccessible(true);
 $fallback=home_url('/?s=Bruxo');$target=home_url('/guia-bruxo-5e-2024/');
 function r42check($name,$expected) {
@@ -21,14 +22,17 @@ r42assert(!is_wp_error($id)&&$id>0,'pillar fixture');
 $ready=true;$seen=null;
 $gate=function($value,$page_id) use (&$ready,&$seen){$seen=$page_id;return $ready;};
 add_filter('forja_d20_guia_bruxo_public_ready',$gate,10,2);
-function r42update($args) {global $id;$r=wp_update_post(array_merge(['ID'=>$id,'edit_date'=>true],$args),true);if(is_wp_error($r))throw new RuntimeException($r->get_error_message());clean_post_cache($id);}
+function r42update($args) {global $id;$r=wp_update_post(array_merge(['ID'=>$id,'edit_date'=>true,'post_name'=>'guia-bruxo-5e-2024'],$args),true);if(is_wp_error($r))throw new RuntimeException($r->get_error_message());clean_post_cache($id);}
 foreach(['draft','pending','future','private'] as $status) {
     $date=$status==='future'?'2035-01-01 12:00:00':'2026-01-01 12:00:00';
     r42update(['post_status'=>$status,'post_date'=>$date,'post_date_gmt'=>$date]);
     r42assert(get_post_status($id)===$status,'fixture status '.$status);
+    $located=get_page_by_path('guia-bruxo-5e-2024',OBJECT,'page');
+    r42assert($located instanceof WP_Post && (int)$located->ID===$id,'exact slug located '.$status);
     r42check($status,$fallback);
 }
 r42update(['post_status'=>'publish','post_date'=>'2026-01-01 12:00:00','post_date_gmt'=>'2026-01-01 12:00:00','post_password'=>'secret']);
+$located=get_page_by_path('guia-bruxo-5e-2024',OBJECT,'page');r42assert($located instanceof WP_Post && (int)$located->ID===$id,'exact published slug located');
 r42check('password',$fallback);
 r42update(['post_password'=>'','post_content'=>'[other]']);
 r42check('wrong shortcode',$fallback);
