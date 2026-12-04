@@ -1,0 +1,152 @@
+name: Forja Bruxo 11F remediation QA
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f']
+    paths: ['.github/workflows/forja-bruxo-11f.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wordpress-qa:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-11f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2a1da7ab03b61ddb3db93eb5f89e2d5d3dfbd007
+          persist-credentials: false
+      - name: Verify targeted delta and frozen assets
+        run: bash plugins/forja-mineira-guia-bruxo/tests/run.sh
+      - name: Start disposable WordPress and MariaDB (loopback only)
+        run: |
+          set -euo pipefail
+          docker network create forja-qa
+          docker run -d --name forja-db --network forja-qa -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name forja-wp --network forja-qa -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=forja-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DEBUG=1 -v "$PWD/plugins/forja-mineira-guia-bruxo:/var/www/html/wp-content/plugins/forja-mineira-guia-bruxo:ro" wordpress:6.8.3-php8.3-apache
+          for i in $(seq 1 90); do
+            if docker exec forja-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec forja-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsSL --retry 2 https://downloads.wordpress.org/theme/twentytwentyone.2.5.zip -o "$RUNNER_TEMP/classic-theme.zip"
+          unzip -q "$RUNNER_TEMP/classic-theme.zip" -d "$RUNNER_TEMP/classic-theme"
+          docker cp "$RUNNER_TEMP/classic-theme/twentytwentyone" forja-wp:/var/www/html/wp-content/themes/twentytwentyone
+          docker exec -i forja-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          $_SERVER['REQUEST_URI']='/';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja QA local','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');
+          update_option('home','http://127.0.0.1:8087');
+          update_option('blog_public',1); // isolated fixture only: prove targeted noindex independently
+          switch_theme('twentytwentyone');
+          update_option('WPLANG','pt_BR');
+          $plugin='forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php';
+          $r=activate_plugin($plugin); if(is_wp_error($r)) throw new Exception($r->get_error_message());
+          $editor=wp_insert_user(['user_login'=>'qaeditor','user_pass'=>'qa-local-editor-pass','user_email'=>'qaeditor@example.invalid','role'=>'editor']);
+          $sub=wp_insert_user(['user_login'=>'qasub','user_pass'=>'qa-local-sub-pass','user_email'=>'qasub@example.invalid','role'=>'subscriber']);
+          if(is_wp_error($editor)||is_wp_error($sub))throw new Exception('users');
+          $page=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Guide fixture','post_content'=>'[forja_guia_bruxo_2024] [forja_guia_bruxo_2024]']);
+          $plain=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Plain fixture','post_content'=>'Plain page']);
+          $post=wp_insert_post(['post_type'=>'post','post_status'=>'publish','post_title'=>'QA Post fixture','post_content'=>'[forja_guia_bruxo_2024]']);
+          if(!$page||!$plain||!$post)throw new Exception('fixture ids');
+          update_post_meta($page,'_wp_page_template','fmwlk-guide-fullwidth.php');
+          echo json_encode(['wp'=>get_bloginfo('version'),'php'=>PHP_VERSION,'theme'=>get_stylesheet(),'page'=>$page,'plain'=>$plain,'post'=>$post]),PHP_EOL;
+          PHP
+          mkdir -p "$RUNNER_TEMP/forja-qa11"
+          docker exec forja-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087"; require "/var/www/html/wp-load.php"; foreach(["QA Guide fixture","QA Plain fixture","QA Post fixture"] as $title){$p=get_posts(["title"=>$title,"post_type"=>["page","post"],"post_status"=>"publish"]); if(count($p)!==1)exit(2); $ids[]=$p[0]->ID;} echo json_encode(["wp"=>get_bloginfo("version"),"php"=>PHP_VERSION,"theme"=>get_stylesheet(),"page"=>$ids[0],"plain"=>$ids[1],"post"=>$ids[2]]);' > "$RUNNER_TEMP/forja-qa11/fixture.json"
+          cat "$RUNNER_TEMP/forja-qa11/fixture.json"
+      - name: Install pinned browser and axe
+        run: |
+          npm install --prefix "$RUNNER_TEMP/forja-qa11-deps" --no-save --package-lock=false playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/forja-qa11-deps/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+      - name: Audit WordPress HTTP, permissions, SEO, browser compatibility and accessibility
+        env:
+          NODE_PATH: ${{ runner.temp }}/forja-qa11-deps/node_modules
+          OUT: ${{ runner.temp }}/forja-qa11
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),{chromium,firefox,webkit}=require('playwright');
+          const out=process.env.OUT,f=JSON.parse(fs.readFileSync(path.join(out,'fixture.json'))),origin='http://127.0.0.1:8087',guide=origin+'/?page_id='+f.page;
+          const report={fixture:f,access:[],seo:[],accessibility:[],performance:[],browsers:[],findings:[],coldMobile:null};
+          const check=(ok,m)=>{if(!ok)throw Error(m)};
+          async function login(ctx,user,password){
+            const p=await ctx.newPage();await p.goto(origin+'/wp-login.php');await p.locator('#user_login').fill(user);await p.locator('#user_pass').fill(password);await p.locator('#wp-submit').click();await p.waitForURL(u=>!u.pathname.endsWith('/wp-login.php'));await p.close();
+          }
+          async function inspect(ctx,label,url,expected){
+            const p=await ctx.newPage(),r=await p.goto(url,{waitUntil:'load'});const v=await p.evaluate(()=>({roots:document.querySelectorAll('[data-fmwlk-root]').length,css:document.querySelectorAll('link[id="forja-mineira-guia-bruxo-css"]').length,js:document.querySelectorAll('script[id="forja-mineira-guia-bruxo-js"]').length,h1:[...document.querySelectorAll('h1')].map(x=>({text:x.textContent.trim(),visible:!!x.getClientRects().length})),robots:[...document.querySelectorAll('meta[name=robots]')].map(e=>e.content),canonical:[...document.querySelectorAll('link[rel=canonical]')].map(e=>e.href),title:document.title,lang:document.documentElement.lang,host:document.body.classList.contains('fmwlk-editor-fullwidth')}));
+            const headers=r.headers();check(r.status()===200,label+' status');check(v.roots===expected,label+' roots '+v.roots);check(v.css===expected&&v.js===expected,label+' assets '+JSON.stringify(v));const target=url===guide; if(target){check((headers['cache-control']||'').includes('no-store'),label+' no-store');check((headers['x-robots-tag']||'').includes('noindex'),label+' X-Robots');check(v.host===!!expected,label+' scoped template');} else {check(!(headers['x-robots-tag']||'').includes('noindex'),label+' unrelated noindex');check(!v.host,label+' unrelated template');} report.access.push({label,status:r.status(),expected,...v,cacheControl:headers['cache-control']||null,xRobotsTag:headers['x-robots-tag']||null});await p.close();return v;
+          }
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           try{
+            const anon=await browser.newContext(),ed=await browser.newContext(),sub=await browser.newContext();
+            await login(ed,'qaeditor','qa-local-editor-pass');await login(sub,'qasub','qa-local-sub-pass');
+            await inspect(anon,'anonymous guide',guide,0);
+            await inspect(sub,'subscriber guide',guide,0);
+            const e=await inspect(ed,'editor guide duplicate shortcode',guide,1);
+            await inspect(ed,'editor plain page',origin+'/?page_id='+f.plain,0);
+            await inspect(ed,'editor post',origin+'/?p='+f.post,0);
+            await inspect(anon,'anonymous after editor',guide,0);
+            const rest=await anon.request.get(origin+'/?rest_route=/wp/v2/pages/'+f.page);const body=await rest.text();
+            check(!body.includes('data-fmwlk-root'),'REST leaks rendered guide');report.access.push({label:'anonymous REST',status:rest.status(),renderedGuide:false});
+            report.seo.push({h1:e.h1,robots:e.robots,canonical:e.canonical,title:e.title,lang:e.lang});
+            check(e.h1.length===1&&e.h1[0].text.includes('Guia Definitivo'), 'single guide H1 '+JSON.stringify(e.h1));
+            check(e.robots.some(x=>x.includes('noindex')),'target noindex meta');
+            const axePath=require.resolve('axe-core/axe.min.js');
+            for(const width of [1440,768,390,320]){
+              const p=await ed.newPage({viewport:{width,height:900}});await p.setViewportSize({width,height:900});
+              const errors=[],failed=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().includes('forja-mineira-guia-bruxo'))failed.push(r.url())});
+              await p.addInitScript(()=>{window.__qaPerf={lcp:0,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__qaPerf.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__qaPerf.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}});
+              await p.goto(guide,{waitUntil:'load'});await p.locator('[data-fmwlk-ready=true]').waitFor();await p.locator('.hero-paint').evaluate(img=>img.decode());
+              await p.waitForTimeout(750);
+              const perf=await p.evaluate(()=>{const nav=performance.getEntriesByType('navigation')[0],assets=performance.getEntriesByType('resource').filter(e=>e.name.includes('forja-mineira-guia-bruxo'));const r=document.querySelector('[data-fmwlk-root]');return {ttfbMs:nav.responseStart,domContentLoadedMs:nav.domContentLoadedEventEnd,loadMs:nav.loadEventEnd,htmlDecodedBytes:nav.decodedBodySize,assetTransferBytes:assets.reduce((s,e)=>s+e.transferSize,0),assetDecodedBytes:assets.reduce((s,e)=>s+e.decodedBodySize,0),assetRequests:assets.length,lcpMs:window.__qaPerf.lcp,cls:window.__qaPerf.cls,domNodes:r.querySelectorAll('*').length,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,guideWidth:r.getBoundingClientRect().width}});
+              report.performance.push({width,...perf});check(perf.guideWidth>=Math.min(width,1440)*0.95,'fullwidth '+JSON.stringify(perf));if(perf.documentWidth>width+1)report.findings.push({id:'REFLOW-'+width,severity:'high',detail:'Horizontal page overflow',width,documentWidth:perf.documentWidth});
+              await p.addScriptTag({path:axePath});
+              const scan=async state=>{const a=await p.evaluate(async()=>{const r=await axe.run(document.querySelector('[data-fmwlk-root]'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length,details:v.nodes.map(n=>({target:n.target,summary:n.failureSummary,html:n.html.slice(0,500)}))})),passes:r.passes.length}});check(!a.violations.length,'axe violation '+JSON.stringify(a.violations));check(!a.incomplete.some(v=>v.id==='aria-prohibited-attr'),'ARIA remains '+JSON.stringify(a.incomplete.filter(v=>v.id==='aria-prohibited-attr')));report.accessibility.push({width,state,...a});};
+              await scan('initial');
+              await p.locator('[data-style="1"]').evaluate(e=>e.click());await p.locator('[data-level="20"]').evaluate(e=>e.click());await p.locator('[data-bp="RAJADA"]').evaluate(e=>e.click());await p.locator('#bp-level').selectOption('20');
+              await p.locator('#faq-list details').first().evaluate(e=>e.open=true);
+              await scan('interactive');
+              await p.locator('.h7-skip').focus();await p.keyboard.press('Enter');const focus=await p.evaluate(()=>({hash:location.hash,active:document.activeElement.id}));report.accessibility.push({width,state:'keyboard skip',...focus});
+              if(focus.hash!=='#conteudo-principal')report.findings.push({id:'SKIP-'+width,severity:'medium',detail:'Skip link did not navigate'});
+              check(errors.length===0,'JS '+JSON.stringify(errors));check(failed.length===0,'assets '+JSON.stringify(failed));await p.close();
+            }
+            // Cold cache, simulated mid-tier mobile network/CPU, one controlled sample.
+            const cold=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+            await login(cold,'qaeditor','qa-local-editor-pass');
+            const p=await cold.newPage(),cdp=await cold.newCDPSession(p);
+            await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+            await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+            await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+            await p.addInitScript(()=>{window.__m={lcp:0,cls:0,events:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__m.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__m.cls+=e.value}).observe({type:'layout-shift',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(e.interactionId)window.__m.events.push({name:e.name,duration:e.duration})}).observe({type:'event',buffered:true,durationThreshold:16})}catch{}});
+            await p.goto(guide,{waitUntil:'load',timeout:90000});await p.locator('[data-fmwlk-ready=true]').waitFor();await p.locator('.hero-paint').evaluate(img=>img.decode());
+            await p.waitForTimeout(1000);
+            const timing=await p.evaluate(()=>{const nav=performance.getEntriesByType('navigation')[0],res=performance.getEntriesByType('resource').filter(e=>e.name.includes('forja-mineira-guia-bruxo'));return {lcpMs:window.__m.lcp,cls:window.__m.cls,ttfbMs:nav.responseStart,loadMs:nav.loadEventEnd,htmlDecodedBytes:nav.decodedBodySize,htmlTransferBytes:nav.transferSize,pluginTransferBytes:res.reduce((a,b)=>a+b.transferSize,0),pluginDecodedBytes:res.reduce((a,b)=>a+b.decodedBodySize,0),viewport:innerWidth}});
+            await p.locator('[data-level="20"]').click();await p.locator('[data-bp="RAJADA"]').click();await p.locator('#bp-level').selectOption('20');await p.waitForTimeout(500);
+            const interactions=await p.evaluate(()=>window.__m.events);
+            report.coldMobile={profile:{latencyMs:150,downloadBytesPerSec:200000,cpuSlowdown:4,cacheDisabled:true},...timing,interactions};await cold.close();
+            await ed.close();await anon.close();await sub.close();
+           }finally{await browser.close()}
+           for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
+             try{const b=await engine.launch({headless:true});try{const c=await b.newContext({viewport:{width:390,height:844}});await login(c,'qaeditor','qa-local-editor-pass');const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(guide,{waitUntil:'load'});await p.locator('[data-fmwlk-ready=true]').waitFor({timeout:15000});await p.locator('[data-level="20"]').evaluate(e=>e.click());check(await p.locator('#level-label').textContent()==='20','progression');await p.locator('[data-style="1"]').evaluate(e=>e.click());await p.locator('#style-portrait').evaluate(img=>img.decode());check(!errs.length,'JS '+errs.join(';'));report.browsers.push({name,version:b.version(),status:'PASS'});}finally{await b.close()}}catch(e){report.browsers.push({name,status:'FAIL',error:e.message});}
+           }
+           fs.writeFileSync(path.join(out,'qa-report.json'),JSON.stringify(report,null,2));
+           console.log('QA SUMMARY '+JSON.stringify({fixture:f,access:report.access,seo:report.seo,performance:report.performance,coldMobile:report.coldMobile,browsers:report.browsers,axe:report.accessibility.map(a=>({width:a.width,state:a.state,violations:a.violations?.map(v=>({id:v.id,nodes:v.nodes.length,impact:v.impact})),incomplete:a.incomplete?.map(v=>({id:v.id,nodes:v.nodes})),active:a.active,hash:a.hash})),findings:report.findings}));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forja-bruxo-11f-qa
+          path: ${{ runner.temp }}/forja-qa11/
+          if-no-files-found: warn
+      - name: Cleanup isolated containers
+        if: always()
+        run: |
+          docker rm -f forja-wp forja-db || true
+          docker network rm forja-qa || true
