@@ -1,0 +1,36 @@
+{
+  "revision": "R41",
+  "editorialApproval": "2026-12-04 — alternative B approved in chat",
+  "supersedes": "R39 proposed outbound S14 only",
+  "status": "EDITORIAL_ONLY_LOCAL",
+  "node": {
+    "id": "guia_bruxo",
+    "role": "pillar",
+    "path": "/guia-bruxo-5e-2024/",
+    "page_id": null,
+    "shortcode": "forja_guia_bruxo_2024",
+    "publicationReady": false
+  },
+  "editorialTargets": [
+    "invocacoes",
+    "magias",
+    "talentos"
+  ],
+  "futureContextualTarget": "itens",
+  "gate": {
+    "editorialOptIn": "FMWLK_R41_EDITORIAL_S14 === true and WP environment local + page edit capability",
+    "publicRuntime": false,
+    "cluster": false,
+    "c09": false
+  },
+  "preserve": [
+    "R38",
+    "existing FMC matrices",
+    "R39 resolver branch",
+    "G01–G10",
+    "R36 theme patch",
+    "Rank Math/cache/rights",
+    "no production deploy"
+  ],
+  "notes": "Registry node only exists in opt-in editor context; no executable ID/shortcode/fallback or effective relations. Itens contextual link not activated. Future public activation requires separate implementation and authorization."
+}
