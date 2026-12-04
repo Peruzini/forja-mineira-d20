@@ -1,0 +1,128 @@
+name: Forja Bruxo 14F editorial package
+on:
+  push:
+    branches: ['feature/forja-bruxo-14f-editorial-package']
+    paths: ['.github/workflows/forja-bruxo-14f.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build exact allowlisted runtime
+        run: |
+          set -euo pipefail
+          mkdir -p dist evidence extracted
+          python3 - <<'PY'
+          import pathlib as P,json,hashlib,zipfile,subprocess
+          root=P.Path('plugins/forja-mineira-guia-bruxo')
+          contract=json.loads((root/'data/contract.json').read_text())
+          assert contract['gates']=={'publicRuntime':False,'cluster':False,'c09':False}
+          expected={'forja-mineira-guia-bruxo.php','readme.txt','data/contract.json',*(f'data/projection-h{i}.json' for i in range(3,7)),*(f'includes/class-{x}.php' for x in ['data','assets','renderer','plugin','integration','s14']),'assets/css/guide.css','assets/css/pillar-s14.css','assets/js/guide.js','templates/sections/README.md','assets/images/README.md',*(f'templates/{x}.php' for x in ['guide','hero','factbar','index-access','navigation','scope-source','wp-fullwidth']),*(f'templates/blueprints/{x}.php' for x in ['rajada','controle','lamina','tomo','corrente','hibrido'])}
+          expected.update(f'templates/sections/s{i:02d}-{x}.php' for i,x in enumerate(contract['anchors'],1))
+          expected.update('assets/images/'+x.name for x in (root/'assets/images').glob('*.webp'))
+          assert len(expected)==63,len(expected)
+          assert len([x for x in expected if x.endswith('.webp')])==16
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          arts={'magias-s14-desktop-aprovada.webp':'93eac65419980d63e59e92d3271ed506606db62c4fb7104f823e8d5f6d33e4a9','magias-s14-compacto-aprovada.webp':'95dec502be06d24f9151a4fd9f77ba2ee84d22284cbdad02f3ed333548624dbe','invocacoes-s14-desktop-aprovada.webp':'61b171b9f00c51f2e516bea0179857db4b6a5ac1a3d67d1df587580bb145fbc5','invocacoes-s14-compacto-aprovada.webp':'254da5f7bfa33dc782a72f4e5bcf53bb63b1bc72197800bd463572f2664732b8','talentos-s14-desktop-aprovada.webp':'a464d4ad2e886270aff638cf6d27a8a2f84c673c90c30fe366cf81811366737e','talentos-s14-compacto-aprovada.webp':'8673bd032dd56a684851d55ff8c92cfa2dd62e312a627607b06de958f1274854'}
+          for name,h in arts.items(): assert sha((root/'assets/images'/name).read_bytes())==h,name
+          rows=[]; dest=P.Path('dist/forja-mineira-guia-bruxo-0.1.5-candidate.zip')
+          with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for path in sorted(expected):
+                  b=(root/path).read_bytes()
+                  i=zipfile.ZipInfo(root.name+'/'+path,(2026,12,4,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.external_attr=0o100644<<16
+                  z.writestr(i,b,compresslevel=9);rows.append({'path':path,'bytes':len(b),'sha256':sha(b)})
+          with zipfile.ZipFile(dest) as z:
+              assert z.testzip() is None and len(z.namelist())==63
+              for row in rows:assert sha(z.read(root.name+'/'+row['path']))==row['sha256']
+          manifest={'revision':'R44','sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'version':'0.1.5-candidate','status':'EDITORIAL DRAFT ONLY; NOT PUBLICATION','slug':'preview-editorial-fmwlk-r44','gates':contract['gates'],'archive':{'name':dest.name,'bytes':dest.stat().st_size,'sha256':sha(dest.read_bytes()),'entries':len(rows)},'runtime':rows}
+          P.Path('evidence/manifest-R44.json').write_text(json.dumps(manifest,indent=2))
+          print('PACKAGE '+json.dumps(manifest['archive']))
+          PY
+          unzip -q dist/*.zip -d extracted
+          find extracted -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install exact extracted ZIP in disposable nonlocal WordPress
+        run: |
+          set -euo pipefail
+          docker network create r44-net
+          docker run -d --name r44-db --network r44-net -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name r44-wp --network r44-net -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=r44-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WP_ENVIRONMENT_TYPE=production -v "$PWD/extracted/forja-mineira-guia-bruxo:/var/www/html/wp-content/plugins/forja-mineira-guia-bruxo:ro" wordpress:6.8.3-php8.3-apache
+          ready=0; for i in $(seq 1 90); do if docker exec r44-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec r44-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then ready=1; break; fi; sleep 2; done; test "$ready" = 1
+          docker exec -i r44-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja R44 QA','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');update_option('home','http://127.0.0.1:8087');
+          wp_set_current_user((int)get_user_by('login','qaadmin')->ID);
+          $r=activate_plugin('forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php');if(is_wp_error($r))throw new Exception($r->get_error_message());
+          foreach ([['preview-editorial-fmwlk-r44','draft'],['other-editorial-test','draft'],['guia-bruxo-5e-2024','publish']] as $f){
+              $id=wp_insert_post(['post_type'=>'page','post_status'=>$f[1],'post_name'=>$f[0],'post_title'=>$f[0],'post_content'=>'[forja_guia_bruxo_2024]'],true);
+              if(is_wp_error($id)||get_post($id)->post_name!==$f[0])throw new Exception('fixture slug');
+              update_post_meta($id,'_wp_page_template','fmwlk-guide-fullwidth.php');
+          }
+          $sub=wp_insert_user(['user_login'=>'qasub','user_pass'=>'qa-local-sub-pass','user_email'=>'qasub@example.invalid','role'=>'subscriber']);
+          if(is_wp_error($sub))throw new Exception('subscriber');
+          echo 'PASS WP fixture installed'.PHP_EOL;
+          PHP
+      - name: Focused real-host editorial access and actual HTML
+        run: |
+          set -euo pipefail
+          docker exec -i r44-wp php <<'PHP' | tee evidence/access.txt
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';require '/var/www/html/wp-load.php';
+          function verify44($ok,$label){if(!$ok)throw new Exception($label);echo 'PASS '.$label.PHP_EOL;}
+          verify44(FMWLK_VERSION==='0.1.5-candidate' && wp_get_environment_type()==='production','candidate and nonlocal');
+          verify44(!class_exists('FMC_Registry')&&!has_filter('forja_d20_cluster_nodes',[FMWLK_S14::class,'registry']),'standalone; no cluster hook');
+          verify44(!has_filter('forja_d20_guia_bruxo_public_ready'),'no readiness hook');
+          verify44(FMWLK_Data::load()['gates']===['publicRuntime'=>false,'cluster'=>false,'c09'=>false],'frozen gates');
+          foreach ([['preview-editorial-fmwlk-r44','qaadmin',true],['preview-editorial-fmwlk-r44','qasub',false],['preview-editorial-fmwlk-r44','',false],['other-editorial-test','qaadmin',false],['guia-bruxo-5e-2024','qaadmin',false]] as $c){
+              wp_set_current_user($c[1]?(int)get_user_by('login',$c[1])->ID:0);
+              $p=get_page_by_path($c[0]);if(!$p)throw new Exception('fixture missing');
+              $GLOBALS['wp_query']=new WP_Query(['page_id'=>$p->ID,'post_status'=>'any']);$GLOBALS['wp_the_query']=$GLOBALS['wp_query'];
+              verify44(FMWLK_Plugin::can_render()===$c[2]&&FMWLK_S14::available()===$c[2],implode('/',$c));
+          }
+          $p=get_page_by_path('preview-editorial-fmwlk-r44');
+          wp_set_current_user((int)get_user_by('login','qaadmin')->ID);
+          $GLOBALS['wp_query']=new WP_Query(['page_id'=>$p->ID,'post_status'=>'any']);$GLOBALS['wp_the_query']=$GLOBALS['wp_query'];
+          verify44(FMWLK_Integration::selected(),'explicit fullwidth template');
+          PHP
+          origin=http://127.0.0.1:8087
+          page=$(docker exec r44-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";echo get_page_by_path("preview-editorial-fmwlk-r44")->ID;')
+          curl -fsS -c "$RUNNER_TEMP/r44-admin" "$origin/wp-login.php" >/dev/null
+          curl -fsSL -b "$RUNNER_TEMP/r44-admin" -c "$RUNNER_TEMP/r44-admin" --data-urlencode 'log=qaadmin' --data-urlencode 'pwd=qa-local-admin-pass' --data-urlencode "redirect_to=$origin/wp-admin/" --data 'testcookie=1&wp-submit=Log+In' "$origin/wp-login.php" >/dev/null
+          curl -fsSL -b "$RUNNER_TEMP/r44-admin" -D evidence/editor.headers "$origin/?page_id=$page&preview=true" > evidence/editor.html
+          curl -sSL -D evidence/anonymous.headers "$origin/?page_id=$page&preview=true" > evidence/anonymous.html
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('evidence');h=(p/'editor.html').read_text()
+          assert h.count('data-fmwlk-root')==1
+          assert len(set(re.findall(r'data-bp-state="([^"]+)"',h)))==120
+          assert h.count('id="continue-na-forja"')==1
+          s=h.split('id="continue-na-forja"',1)[1].split('</section>',1)[0]
+          assert re.findall(r'data-node="([^"]+)"',s)==['invocacoes','magias','talentos'] and 'href=' not in s
+          assert s.count('<picture')==3 and s.count('aria-disabled="true"')==3
+          assert 'pillar-s14.css' in h and h.count('data-fmwlk-srd-attribution')==1
+          headers=(p/'editor.headers').read_text().lower();assert 'x-robots-tag: noindex, nofollow, noarchive' in headers and 'no-store' in headers
+          assert 'data-fmwlk-root' not in (p/'anonymous.html').read_text()
+          print('PASS complete editor draft, 120 states, inert S14, denied anonymous, noindex/no-store')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r44-installable
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-bruxo-r44-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
