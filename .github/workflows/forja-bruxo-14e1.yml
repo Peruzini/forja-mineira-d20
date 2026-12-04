@@ -69,12 +69,23 @@ jobs:
           set -euo pipefail
           docker exec r42-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";require "/qa/wp-resolver.php";' | tee evidence/wp-checks.txt
           page=$(docker exec r42-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";echo get_page_by_path("qa-build")->ID;')
-          curl -fsS "http://127.0.0.1:8087/?page_id=$page" > evidence/anonymous-build.html
+          curl -fsSL --max-redirs 5 -w "%{http_code} %{url_effective}\n" -o evidence/anonymous-build.html "http://127.0.0.1:8087/?page_id=$page" | tee evidence/anonymous-http.txt
           python3 - <<'PY'
           from pathlib import Path
           h=Path('evidence/anonymous-build.html').read_text()
-          assert 'href="http://127.0.0.1:8087/?s=Bruxo">Guia da classe Bruxo</a>' in h
-          assert 'href="http://127.0.0.1:8087/guia-bruxo-5e-2024/">Guia da classe Bruxo</a>' not in h
+          from html.parser import HTMLParser
+          class CTA(HTMLParser):
+              def __init__(self): super().__init__(); self.href=None; self.found=[]
+              def handle_starttag(self,t,a):
+                  if t=='a': self.href=dict(a).get('href')
+              def handle_data(self,d):
+                  if d.strip()=='Guia da classe Bruxo': self.found.append(self.href)
+              def handle_endtag(self,t):
+                  if t=='a': self.href=None
+          p=CTA();p.feed(h)
+          print('CTA URLs:',p.found,'HTML bytes:',len(h))
+          assert Path('evidence/anonymous-http.txt').read_text().startswith('200 ')
+          assert p.found==['http://127.0.0.1:8087/?s=Bruxo']
           print('PASS anonymous HTTP CTA remains fallback')
           PY
       - name: Rehearse source rollback on disposable instance only
