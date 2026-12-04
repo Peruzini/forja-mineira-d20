@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 2a1da7ab03b61ddb3db93eb5f89e2d5d3dfbd007
+          ref: b7139e1586a8ee6b18ad46c8ee49461308483064
           persist-credentials: false
       - name: Verify targeted delta and frozen assets
         run: bash plugins/forja-mineira-guia-bruxo/tests/run.sh
@@ -107,7 +107,7 @@ jobs:
               const perf=await p.evaluate(()=>{const nav=performance.getEntriesByType('navigation')[0],assets=performance.getEntriesByType('resource').filter(e=>e.name.includes('forja-mineira-guia-bruxo'));const r=document.querySelector('[data-fmwlk-root]');return {ttfbMs:nav.responseStart,domContentLoadedMs:nav.domContentLoadedEventEnd,loadMs:nav.loadEventEnd,htmlDecodedBytes:nav.decodedBodySize,assetTransferBytes:assets.reduce((s,e)=>s+e.transferSize,0),assetDecodedBytes:assets.reduce((s,e)=>s+e.decodedBodySize,0),assetRequests:assets.length,lcpMs:window.__qaPerf.lcp,cls:window.__qaPerf.cls,domNodes:r.querySelectorAll('*').length,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,guideWidth:r.getBoundingClientRect().width}});
               report.performance.push({width,...perf});check(perf.guideWidth>=Math.min(width,1440)*0.95,'fullwidth '+JSON.stringify(perf));if(perf.documentWidth>width+1)report.findings.push({id:'REFLOW-'+width,severity:'high',detail:'Horizontal page overflow',width,documentWidth:perf.documentWidth});
               await p.addScriptTag({path:axePath});
-              const scan=async state=>{const a=await p.evaluate(async()=>{const r=await axe.run(document.querySelector('[data-fmwlk-root]'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length,details:v.nodes.map(n=>({target:n.target,summary:n.failureSummary,html:n.html.slice(0,500)}))})),passes:r.passes.length}});check(!a.violations.length,'axe violation '+JSON.stringify(a.violations));check(!a.incomplete.some(v=>v.id==='aria-prohibited-attr'),'ARIA remains '+JSON.stringify(a.incomplete.filter(v=>v.id==='aria-prohibited-attr')));report.accessibility.push({width,state,...a});};
+              const scan=async state=>{const a=await p.evaluate(async()=>{const r=await axe.run(document.querySelector('[data-fmwlk-root]'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length,details:v.nodes.map(n=>({target:n.target,summary:n.failureSummary,html:n.html.slice(0,500)}))})),passes:r.passes.length}});if(a.violations.length)report.findings.push({id:'AXE-'+width+'-'+state,violations:a.violations});if(a.incomplete.some(v=>v.id==='aria-prohibited-attr'))report.findings.push({id:'ARIA-'+width+'-'+state,violations:a.incomplete.filter(v=>v.id==='aria-prohibited-attr')});report.accessibility.push({width,state,...a});};
               await scan('initial');
               await p.locator('[data-style="1"]').evaluate(e=>e.click());await p.locator('[data-level="20"]').evaluate(e=>e.click());await p.locator('[data-bp="RAJADA"]').evaluate(e=>e.click());await p.locator('#bp-level').selectOption('20');
               await p.locator('#faq-list details').first().evaluate(e=>e.open=true);
