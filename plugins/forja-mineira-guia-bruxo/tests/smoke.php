@@ -38,7 +38,7 @@ function check($ok, $label) { if (!$ok) { fwrite(STDERR, "FAIL: $label\n"); exit
 require dirname(__DIR__) . '/forja-mineira-guia-bruxo.php';
 FMWLK_Plugin::boot(); FMWLK_Integration::boot();
 check(count($actions['init']) === 1 && count($actions['wp_enqueue_scripts']) === 2 && count($actions['template_redirect']) === 1, 'idempotent hooks');
-check(count($actions) === 3 && count($filters) === 4, 'scoped integration hooks only');
+check(count($actions) === 3 && count($filters) === 5, 'scoped integration hooks only');
 FMWLK_Plugin::register(); FMWLK_Plugin::register();
 if ('replace' === $scenario) { $shortcode_tags['forja_guia_bruxo_2024'] = 'other_callback'; }
 $editor = 'editor' === $scenario;
@@ -47,6 +47,8 @@ $target = $editor || 'public' === $scenario;
 check(FMWLK_Plugin::is_target_page() === $target, 'target independent of capability');
 $robots = FMWLK_Integration::robots(array('index'=>true,'follow'=>true));
 check($target ? isset($robots['noindex'],$robots['nofollow'],$robots['noarchive']) && !isset($robots['index'],$robots['follow']) : isset($robots['index'],$robots['follow']) && !isset($robots['noindex']), 'scoped robots');
+$rank = FMWLK_Integration::rank_math_robots(array('index'=>'index','follow'=>'follow','archive'=>'archive','max-snippet'=>'max-snippet:-1'));
+check($rank['index'] === ($target ? 'noindex' : 'index') && $rank['follow'] === ($target ? 'nofollow' : 'follow') && $rank['archive'] === ($target ? 'noarchive' : 'archive') && $rank['max-snippet']==='max-snippet:-1', 'scoped Rank Math robots');
 if ('collision' === $scenario) { check('existing_callback' === $shortcode_tags['forja_guia_bruxo_2024'], 'collision intact'); }
 elseif ('replace' === $scenario) { check('other_callback' === $shortcode_tags['forja_guia_bruxo_2024'], 'replacement intact'); }
 else { check(array('FMWLK_Renderer','render') === $shortcode_tags['forja_guia_bruxo_2024'], 'shortcode registered'); }
