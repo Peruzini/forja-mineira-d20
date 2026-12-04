@@ -22,9 +22,10 @@ if (!defined('ABSPATH')) { exit; }
     <?php require FMWLK_PATH . 'templates/sections/s11-como-jogar.php'; ?>
     <?php require FMWLK_PATH . 'templates/sections/s12-multiclasse.php'; ?>
     <?php require FMWLK_PATH . 'templates/sections/s13-blueprints.php'; ?>
+    <?php if (FMWLK_S14::available()) { require FMWLK_PATH . 'templates/sections/s14-continue-na-forja.php'; } ?>
     <?php require FMWLK_PATH . 'templates/sections/s15-faq.php'; ?>
     <?php require FMWLK_PATH . 'templates/sections/s16-referencias.php'; ?>
     </div>
   </div>
-  <footer class="scope" id="escopo"><strong>R25-08E — integração 09D.</strong> Consulta editorial restrita; artes e interações integradas; validação técnica em curso. S14 bloqueada. C09 adiado. Não constitui homologação normativa. <a href="#indice">Voltar ao índice</a></footer>
+  <footer class="scope" id="escopo"><strong>R25-08E — integração 09D.</strong> Consulta editorial restrita; artes e interações integradas; validação técnica em curso. S14 sem ativação pública. C09 adiado. Não constitui homologação normativa. <a href="#indice">Voltar ao índice</a></footer>
 </div>
