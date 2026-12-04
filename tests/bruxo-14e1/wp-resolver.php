@@ -6,7 +6,9 @@ $m=new ReflectionMethod('FMB_Build_Shortcode','default_guide_url');$m->setAccess
 $fallback=home_url('/?s=Bruxo');$target=home_url('/guia-bruxo-5e-2024/');
 function r42check($name,$expected) {
     global $m;
-    r42assert($m->invoke(null)===$expected,'resolver '.$name);
+    $actual=$m->invoke(null);
+    if($actual!==$expected){$p=get_page_by_path('guia-bruxo-5e-2024',OBJECT,'page');echo 'DIAGNOSTIC '.json_encode(['actual'=>$actual,'expected'=>$expected,'id'=>$p?$p->ID:null,'slug'=>$p?$p->post_name:null,'status'=>$p?$p->post_status:null,'parent'=>$p?$p->post_parent:null,'password'=>$p?$p->post_password:null,'content'=>$p?$p->post_content:null,'permalink'=>$p?get_permalink($p):null,'canonical'=>$p?wp_get_canonical_url($p):null,'registered'=>shortcode_exists('forja_guia_bruxo_2024'),'ready'=>$p?apply_filters('forja_d20_guia_bruxo_public_ready',false,(int)$p->ID):null,'permalink_structure'=>get_option('permalink_structure')]).PHP_EOL;}
+    r42assert($actual===$expected,'resolver '.$name);
     $html=do_shortcode('[forja_build nome="voldemort"]');
     r42assert(strpos($html,'href="'.esc_url($expected).'">Guia da classe Bruxo</a>')!==false,'Voldemort CTA '.$name);
 }
@@ -43,6 +45,9 @@ $alter=function($url,$post_id) use($id){return (int)$post_id===$id?home_url('/wr
 add_filter('page_link',$alter,10,2);r42check('wrong permalink',$fallback);remove_filter('page_link',$alter,10);
 $canonical=function($url,$post) use($id){return (int)$post->ID===$id?home_url('/wrong-canonical/'):$url;};
 add_filter('get_canonical_url',$canonical,10,2);r42check('wrong canonical',$fallback);remove_filter('get_canonical_url',$canonical,10);
+// Set permalink configuration through WP_Rewrite, rather than assuming option update alone resets the in-memory rewrite state.
+$GLOBALS['wp_rewrite']->set_permalink_structure('/%postname%/');
+$GLOBALS['wp_rewrite']->init();
 r42check('hypothetical fully approved fixture',$target);
 r42assert($seen===$id,'readiness filter receives correct page ID');
 $ready=false;r42check('revoked readiness same request',$fallback);
