@@ -74,6 +74,7 @@ final class FMWLK_Integration {
             'body.admin-bar.fmwlk-editor-fullwidth .fmwlk-guide .h7-skip:focus{top:40px;z-index:100001}' .
             '@media(max-width:782px){body.admin-bar.fmwlk-editor-fullwidth .fmwlk-guide .h7-skip:focus{top:54px}}' .
             '@media(max-width:600px){body.fmwlk-editor-fullwidth .fmwlk-guide .hero-copy>.eyebrow{color:#f5dfa8}}' .
+            '@media(max-width:360px){body.fmwlk-editor-fullwidth .fmwlk-guide .hero-copy>.eyebrow{color:#fff0c7}}' .
             '@media(forced-colors:active){body.fmwlk-editor-fullwidth .fmwlk-guide :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid Highlight!important;outline-offset:2px!important;box-shadow:none!important}}');
     }
 }
