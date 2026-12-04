@@ -1,0 +1,44 @@
+name: Retain R35 responsive asset (editorial only)
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f']
+    paths: ['.github/workflows/forja-bruxo-11f-retain.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-11f'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: forja-11f-acceptance
+          run-id: 47326368066
+          github-token: ${{ github.token }}
+          path: validated
+      - name: Retain exact derivative after responsive and contrast PASS; performance remains HOLD
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('validated/acceptance.json').read_text())
+          assert d['targetMet'] is False and d['medianLcp']==2792
+          assert [x['width'] for x in d['checks']]==[320,390,601,1440]
+          for x in d['checks']:
+              assert x['h1']==x['main']==1 and x['target']=='MAIN' and x['doc']==x['width']
+              if x['width']<=600: assert x['contrast']>=4.5 and x['src']=='hero-mobile-1200w.webp'
+              else: assert x['src']=='hero.webp'
+          PY
+          p=plugins/forja-mineira-guia-bruxo/assets/images/hero-mobile-1200w.webp
+          echo '56640ee7a7996d9ad7527de9e647b6f4e12f1846906c4c48e8c5146331658c25  validated/hero-mobile-1200w.webp' | sha256sum -c -
+          cp validated/hero-mobile-1200w.webp "$p"
+          git add -- "$p"
+          test "$(git diff --cached --name-only)" = "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '11F R35: retain mobile derivative; production performance gate remains HOLD'
+          git push origin HEAD:refs/heads/feature/forja-bruxo-11f
