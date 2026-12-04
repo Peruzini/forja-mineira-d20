@@ -1,0 +1,96 @@
+name: Forja Bruxo 14E1 Builds resolver isolated acceptance
+on:
+  push:
+    branches: ['feature/forja-bruxo-14e1-resolver']
+    paths: ['.github/workflows/forja-bruxo-14e1.yml','tests/bruxo-14e1/**']
+permissions:
+  contents: read
+jobs:
+  wp-local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact delta and generate versioned candidates
+        run: |
+          set -euo pipefail
+          plugin=plugins/forja-mineira-builds
+          baseline=a76a037c876289850b6223cd37d95155e8818944
+          git diff --name-only "$baseline" HEAD -- "$plugin" | sort > /tmp/r42-delta
+          printf '%s\n' "$plugin/forja-mineira-builds.php" "$plugin/includes/class-build-shortcode.php" | sort | diff - /tmp/r42-delta
+          php -l "$plugin/forja-mineira-builds.php"
+          php -l "$plugin/includes/class-build-shortcode.php"
+          php tests/bruxo-14/resolver.php
+          mkdir -p evidence candidate rollback
+          git archive --format=zip --prefix=forja-mineira-builds/ HEAD:"$plugin" > evidence/forja-mineira-builds-2.3.34-candidate.zip
+          git archive --format=zip --prefix=forja-mineira-builds/ "$baseline:$plugin" > evidence/forja-mineira-builds-2.3.33-repo-baseline.zip
+          unzip -tq evidence/forja-mineira-builds-2.3.34-candidate.zip
+          unzip -tq evidence/forja-mineira-builds-2.3.33-repo-baseline.zip
+          unzip -q evidence/forja-mineira-builds-2.3.34-candidate.zip -d candidate
+          unzip -q evidence/forja-mineira-builds-2.3.33-repo-baseline.zip -d rollback
+          (cd evidence && sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd candidate/forja-mineira-builds && find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/candidate-files.sha256
+          (cd rollback/forja-mineira-builds && find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/baseline-files.sha256
+          diff -u evidence/baseline-files.sha256 evidence/candidate-files.sha256 > evidence/delta.txt || test "$?" = 1
+      - name: Start disposable WordPress on loopback
+        run: |
+          set -euo pipefail
+          docker network create forja-r42
+          docker run -d --name r42-db --network forja-r42 -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name r42-wp --network forja-r42 -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=r42-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WP_ENVIRONMENT_TYPE=local -v "$PWD/candidate/forja-mineira-builds:/var/www/html/wp-content/plugins/forja-mineira-builds:ro" -v "$PWD/rollback/forja-mineira-builds:/baseline:ro" -v "$PWD/tests/bruxo-14e1:/qa:ro" wordpress:6.8.3-php8.3-apache
+          ready=0
+          for i in $(seq 1 90); do
+            if docker exec r42-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec r42-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = 1
+          docker exec -i r42-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja QA local','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');
+          update_option('home','http://127.0.0.1:8087');
+          update_option('permalink_structure','/%postname%/');
+          flush_rewrite_rules(false);
+          $r=activate_plugin('forja-mineira-builds/forja-mineira-builds.php'); if(is_wp_error($r)) throw new Exception($r->get_error_message());
+          $id=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_name'=>'qa-build','post_title'=>'QA Build','post_content'=>'[forja_build nome="voldemort"]'],true);
+          if(is_wp_error($id))throw new Exception($id->get_error_message());
+          echo 'PASS activated candidate WP '.get_bloginfo('version').' PHP '.PHP_VERSION.PHP_EOL;
+          PHP
+      - name: Real WordPress resolver and rendered CTA tests
+        run: |
+          set -euo pipefail
+          docker exec r42-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";require "/qa/wp-resolver.php";' | tee evidence/wp-checks.txt
+          page=$(docker exec r42-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";echo get_page_by_path("qa-build")->ID;')
+          curl -fsS "http://127.0.0.1:8087/?page_id=$page" > evidence/anonymous-build.html
+          python3 - <<'PY'
+          from pathlib import Path
+          h=Path('evidence/anonymous-build.html').read_text()
+          assert 'href="http://127.0.0.1:8087/?s=Bruxo">Guia da classe Bruxo</a>' in h
+          assert 'href="http://127.0.0.1:8087/guia-bruxo-5e-2024/">Guia da classe Bruxo</a>' not in h
+          print('PASS anonymous HTTP CTA remains fallback')
+          PY
+      - name: Rehearse source rollback on disposable instance only
+        run: |
+          set -euo pipefail
+          # Both directories extracted locally from versioned archives. Only the two changed files restored.
+          cp rollback/forja-mineira-builds/forja-mineira-builds.php candidate/forja-mineira-builds/forja-mineira-builds.php
+          cp rollback/forja-mineira-builds/includes/class-build-shortcode.php candidate/forja-mineira-builds/includes/class-build-shortcode.php
+          (cd candidate/forja-mineira-builds && sha256sum -c ../../evidence/baseline-files.sha256 >/dev/null)
+          docker exec r42-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";if(FMB_VERSION!=="2.3.33"||!shortcode_exists("forja_build"))throw new Exception("rollback");if(strlen(do_shortcode("[forja_build nome=\"voldemort\"]"))<100)throw new Exception("render");echo "PASS 2.3.33 repository baseline restored, hashes and build render".PHP_EOL;' | tee evidence/rollback.txt
+          # Reapply candidate after rollback rehearsal, verify full tree.
+          unzip -oq evidence/forja-mineira-builds-2.3.34-candidate.zip -d candidate
+          (cd candidate/forja-mineira-builds && sha256sum -c ../../evidence/candidate-files.sha256 >/dev/null)
+          docker exec r42-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087";require "/var/www/html/wp-load.php";if(FMB_VERSION!=="2.3.34-candidate")throw new Exception("reapply");echo "PASS candidate restored".PHP_EOL;'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forja-r42-builds-local-evidence
+          path: evidence/
+          retention-days: 14
