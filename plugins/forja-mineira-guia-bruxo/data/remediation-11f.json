@@ -1,0 +1,27 @@
+{
+  "baseline": "R25-08E",
+  "parent": "6d64862a32ca21c9c068849832021823d4127532",
+  "scope": "reversible semantic groups and SRD attribution; visual CSS, JS and WebP unchanged",
+  "edits": {
+    "templates/factbar.php": {
+      "before": "<div aria-label=\"Ficha rápida\" class=\"factbar\">",
+      "after": "<div role=\"group\" aria-label=\"Ficha rápida\" class=\"factbar\">"
+    },
+    "templates/sections/s02-estilos.php": {
+      "before": "<div aria-label=\"Estilos de jogo\" class=\"selectors\">",
+      "after": "<div role=\"group\" aria-label=\"Estilos de jogo\" class=\"selectors\">"
+    },
+    "templates/sections/s03-criacao.php": {
+      "before": "<div aria-label=\"Exemplos de criação\" class=\"example-buttons\">",
+      "after": "<div role=\"group\" aria-label=\"Exemplos de criação\" class=\"example-buttons\">"
+    },
+    "templates/sections/s04-progressao.php": {
+      "before": "<div aria-label=\"Níveis de Bruxo\" class=\"level-buttons\">",
+      "after": "<div role=\"group\" aria-label=\"Níveis de Bruxo\" class=\"level-buttons\">"
+    },
+    "templates/sections/s16-referencias.php": {
+      "before": "<strong>Escopo e licenciamento · HOLD</strong>",
+      "after": "<strong>Escopo e licenciamento · HOLD</strong><p lang=\"en\" data-fmwlk-srd-attribution>This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <a href=\"https://www.dndbeyond.com/srd\">https://www.dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\">https://creativecommons.org/licenses/by/4.0/legalcode</a>.</p><p>Adaptação editorial: tradução, seleção, organização e exemplos próprios. A atribuição aplica-se ao material derivado do SRD; não estende a licença a suplementos, marcas ou artes de terceiros.</p>"
+    }
+  }
+}
