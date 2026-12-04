@@ -41,12 +41,24 @@ final class FMB_Build_Shortcode {
     }
 
     private static function default_guide_url() {
-        $slugs = array( 'guia-bruxo-5e-2024', 'bruxo-5e-2024', 'guia-do-bruxo' );
-        foreach ( $slugs as $slug ) {
-            $page = get_page_by_path( $slug );
-            if ( $page ) { return get_permalink( $page ); }
+        // The future pillar is editorial-only until a separate publication decision.
+        // Retain the current search fallback and never expose an unapproved page.
+        $page = get_page_by_path( 'guia-bruxo-5e-2024', OBJECT, 'page' );
+        if ( ! $page instanceof WP_Post || 'page' !== $page->post_type
+            || 'publish' !== $page->post_status || ! empty( $page->post_password )
+            || 'guia-bruxo-5e-2024' !== $page->post_name || (int) $page->post_parent !== 0
+            || ! has_shortcode( $page->post_content, 'forja_guia_bruxo_2024' )
+            || ! shortcode_exists( 'forja_guia_bruxo_2024' )
+            || true !== apply_filters( 'forja_d20_guia_bruxo_public_ready', false, (int) $page->ID ) ) {
+            return home_url( '/?s=Bruxo' );
         }
-        return home_url( '/?s=Bruxo' );
+        $url = get_permalink( $page );
+        $expected = home_url( '/guia-bruxo-5e-2024/' );
+        if ( ! is_string( $url ) || $url !== $expected
+            || ( function_exists( 'wp_get_canonical_url' ) && wp_get_canonical_url( $page ) !== $url ) ) {
+            return home_url( '/?s=Bruxo' );
+        }
+        return $url;
     }
 
     private static function default_invocations_url() {
