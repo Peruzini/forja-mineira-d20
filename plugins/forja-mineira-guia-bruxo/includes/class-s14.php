@@ -28,12 +28,16 @@ final class FMWLK_S14 {
         return $clusters;
     }
     public static function available() {
-        if (!self::enabled() || !FMWLK_Plugin::can_render() || !FMWLK_Data::load()
-            || !class_exists('FMC_Registry')) { return false; }
-        $node = FMC_Registry::get_node('bruxo','guia_bruxo');
-        if (!is_array($node) || empty($node['editorial_only']) || false !== ($node['publicationReady'] ?? null)
-            || self::MATRIX !== ($node['editorial_targets'] ?? null)
-            || !empty($node['page_id']) || !empty($node['shortcode']) || !empty($node['fallback_path']) || !empty($node['fallback_query'])) { return false; }
+        if (!FMWLK_Plugin::can_render() || !FMWLK_Data::load()) { return false; }
+        // On a real host, render the approved inert matrix directly in the temporary draft.
+        // Never register a cluster node outside the original local QA opt-in.
+        if (!FMWLK_Plugin::is_editorial_draft()) {
+            if (!self::enabled() || !class_exists('FMC_Registry')) { return false; }
+            $node = FMC_Registry::get_node('bruxo','guia_bruxo');
+            if (!is_array($node) || empty($node['editorial_only']) || false !== ($node['publicationReady'] ?? null)
+                || self::MATRIX !== ($node['editorial_targets'] ?? null)
+                || !empty($node['page_id']) || !empty($node['shortcode']) || !empty($node['fallback_path']) || !empty($node['fallback_query'])) { return false; }
+        }
         if (!is_readable(FMWLK_PATH . 'assets/css/pillar-s14.css') || !is_readable(FMWLK_PATH . 'templates/sections/s14-continue-na-forja.php')) { return false; }
         foreach (self::MATRIX as $key) {
             foreach (array('desktop','compacto') as $variant) {
