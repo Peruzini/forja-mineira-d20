@@ -1,0 +1,26 @@
+{
+  "scope": "separate theme candidate patch; never install automatically",
+  "target": "wp-content/themes/forja-mineira-d20/header.php",
+  "sourceAsset": "assets/marca.png",
+  "sourceSHA256": "951050a8df08d699629a211103ecac4e2488c839347d16b5a886a6ead3c3f00c",
+  "sourceDimensions": [
+    1600,
+    800
+  ],
+  "before": "<img src=\"<?php echo esc_url(get_theme_file_uri('/assets/marca.png')); ?>\" alt=\"Forja Mineira\" width=\"1776\" height=\"888\">",
+  "after": "<img src=\"<?php echo esc_url(get_theme_file_uri('/assets/marca.png')); ?>\" srcset=\"<?php echo esc_url(get_theme_file_uri('/assets/marca-384w.webp')); ?> 384w, <?php echo esc_url(get_theme_file_uri('/assets/marca-660w.webp')); ?> 660w, <?php echo esc_url(get_theme_file_uri('/assets/marca.png')); ?> 1600w\" sizes=\"(max-width: 600px) 175px, 220px\" alt=\"Forja Mineira\" width=\"1600\" height=\"800\">",
+  "derivatives": [
+    {
+      "name": "marca-384w.webp",
+      "width": 384,
+      "expectedSHA256": "42dafb89e78dba2dbee498752ae706edc5d3ae5f9b32eeabad9a9f5436f57ba9"
+    },
+    {
+      "name": "marca-660w.webp",
+      "width": 660
+    }
+  ],
+  "method": "Pillow 11.1.0, Lanczos, RGBA, lossless WebP method6; original untouched",
+  "guard": "exact one header replacement and exact original SHA; on custom_logo path no change; deploy only after separate approval and backup",
+  "rollback": "restore original header, remove only added derivatives after checking references, purge relevant cache; original PNG preserved"
+}
