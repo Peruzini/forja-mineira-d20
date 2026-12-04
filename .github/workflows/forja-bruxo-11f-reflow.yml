@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b7139e1586a8ee6b18ad46c8ee49461308483064
+          ref: 5346c051bfa393a21781cf20d6845e789661a5db
           persist-credentials: false
       - name: Start disposable WordPress and MariaDB (loopback only)
         run: |
@@ -74,9 +74,8 @@ jobs:
           for(const width of [390,320]){const p=await ctx.newPage({viewport:{width,height:900}});await p.setViewportSize({width,height:900});await p.goto(guide);await p.locator('[data-fmwlk-ready=true]').waitFor();
           const measure=()=>p.evaluate(()=>{const vw=document.documentElement.clientWidth,root=document.querySelector('.fmwlk-guide');const list=[...document.querySelectorAll('body *')].flatMap(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(!r.width||!r.height||cs.display==='none'||cs.visibility==='hidden'||r.right<=vw+1||r.left<0)return [];let parent=e.parentElement,clipped=false;while(parent&&parent!==document.body){if(['auto','scroll','hidden','clip'].includes(getComputedStyle(parent).overflowX)&&parent.getBoundingClientRect().right<=vw+1){clipped=true;break;}parent=parent.parentElement;}if(clipped)return [];return [{tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),parent:String(e.parentElement?.className).slice(0,100),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,guide:root.contains(e),text:e.textContent.trim().slice(0,90),css:{padding:cs.padding,margin:cs.margin,minWidth:cs.minWidth,whiteSpace:cs.whiteSpace,overflow:cs.overflowX,display:cs.display,font:cs.fontSize}}]});return {viewport:vw,doc:document.documentElement.scrollWidth,guide:root.getBoundingClientRect().width,offenders:list.sort((a,b)=>b.right-a.right).slice(0,30)}});
           const before=await measure();
-          const css=await p.evaluate(()=>{const sheet=[...document.styleSheets].find(s=>s.href?.includes('/forja-mineira-guia-bruxo/assets/css/guide.css'));const rules=rs=>[...rs].map(r=>{if(r.selectorText)return r.selectorText.split(',').map(s=>'body.fmwlk-editor-fullwidth '+s.trim()).join(',')+'{'+r.style.cssText+'}';if(r.cssRules)return r.cssText.split('{')[0]+'{'+rules(r.cssRules)+'}';return r.cssText;}).join('\n');return rules(sheet.cssRules)});
-          const tag=await p.addStyleTag({content:css});const prefixed=await measure();await tag.evaluate(e=>e.remove());const baseline={before,prefixed};
-          report.push({width,...baseline});console.log('REFLOW '+JSON.stringify({width,before,prefixed}));await p.close();}
+          report.push({width,...before});console.log('REFLOW '+JSON.stringify({width,before}));await p.close();}
+          if(report.some(r=>r.doc>r.viewport+1||r.offenders.length))throw new Error('Mobile overflow remains');
           fs.writeFileSync(path.join(out,'reflow.json'),JSON.stringify(report,null,2));
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
           JS
