@@ -1,0 +1,198 @@
+name: Forja Bruxo 11F performance targeted A-B
+on:
+  push:
+    branches: ['feature/forja-bruxo-11f-perf']
+    paths: ['.github/workflows/forja-bruxo-11f-perf.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wordpress-qa:
+    if: github.ref == 'refs/heads/feature/forja-bruxo-11f-perf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e56902bb6e3b50b17d7e01432ce57982380f2cc8
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f55327e259dfec0277326760a4d583f2bf932ddf
+          path: archived-theme
+          sparse-checkout: tests/home-11d/fixtures
+          persist-credentials: false
+      - name: Start disposable WordPress and MariaDB (loopback only)
+        run: |
+          set -euo pipefail
+          docker network create forja-qa
+          docker run -d --name forja-db --network forja-qa -e MARIADB_ROOT_PASSWORD=qa-local-root -e MARIADB_DATABASE=wordpress -e MARIADB_USER=wordpress -e MARIADB_PASSWORD=qa-local-db mariadb:10.11
+          docker run -d --name forja-wp --network forja-qa -p 127.0.0.1:8087:80 -e WORDPRESS_DB_HOST=forja-db -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=qa-local-db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DEBUG=1 -v "$PWD/plugins/forja-mineira-guia-bruxo:/var/www/html/wp-content/plugins/forja-mineira-guia-bruxo:ro" wordpress:6.8.3-php8.3-apache
+          for i in $(seq 1 90); do
+            if docker exec forja-db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && docker exec forja-wp test -f /var/www/html/wp-config.php && curl -fsSL http://127.0.0.1:8087/wp-admin/install.php >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsSL --retry 2 https://downloads.wordpress.org/theme/twentytwentyone.2.5.zip -o "$RUNNER_TEMP/classic-theme.zip"
+          unzip -q "$RUNNER_TEMP/classic-theme.zip" -d "$RUNNER_TEMP/classic-theme"
+          docker cp "$RUNNER_TEMP/classic-theme/twentytwentyone" forja-wp:/var/www/html/wp-content/themes/twentytwentyone
+          docker exec -i forja-wp php <<'PHP'
+          <?php
+          $_SERVER['HTTP_HOST']='127.0.0.1:8087';
+          $_SERVER['REQUEST_URI']='/';
+          define('WP_INSTALLING',true);
+          require '/var/www/html/wp-load.php';
+          require_once ABSPATH.'wp-admin/includes/upgrade.php';
+          require_once ABSPATH.'wp-admin/includes/plugin.php';
+          wp_install('Forja QA local','qaadmin','qaadmin@example.invalid',false,'','qa-local-admin-pass');
+          update_option('siteurl','http://127.0.0.1:8087');
+          update_option('home','http://127.0.0.1:8087');
+          update_option('blog_public',1); // isolated fixture only: prove targeted noindex independently
+          switch_theme('twentytwentyone');
+          update_option('WPLANG','pt_BR');
+          $plugin='forja-mineira-guia-bruxo/forja-mineira-guia-bruxo.php';
+          $r=activate_plugin($plugin); if(is_wp_error($r)) throw new Exception($r->get_error_message());
+          $editor=wp_insert_user(['user_login'=>'qaeditor','user_pass'=>'qa-local-editor-pass','user_email'=>'qaeditor@example.invalid','role'=>'editor']);
+          $sub=wp_insert_user(['user_login'=>'qasub','user_pass'=>'qa-local-sub-pass','user_email'=>'qasub@example.invalid','role'=>'subscriber']);
+          if(is_wp_error($editor)||is_wp_error($sub))throw new Exception('users');
+          $page=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Guide fixture','post_content'=>'[forja_guia_bruxo_2024] [forja_guia_bruxo_2024]']);
+          $plain=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'QA Plain fixture','post_content'=>'Plain page']);
+          $post=wp_insert_post(['post_type'=>'post','post_status'=>'publish','post_title'=>'QA Post fixture','post_content'=>'[forja_guia_bruxo_2024]']);
+          if(!$page||!$plain||!$post)throw new Exception('fixture ids');
+          update_post_meta($page,'_wp_page_template','fmwlk-guide-fullwidth.php');
+          echo json_encode(['wp'=>get_bloginfo('version'),'php'=>PHP_VERSION,'theme'=>get_stylesheet(),'page'=>$page,'plain'=>$plain,'post'=>$post]),PHP_EOL;
+          PHP
+          mkdir -p "$RUNNER_TEMP/forja-qa11"
+          docker exec forja-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087"; require "/var/www/html/wp-load.php"; foreach(["QA Guide fixture","QA Plain fixture","QA Post fixture"] as $title){$p=get_posts(["title"=>$title,"post_type"=>["page","post"],"post_status"=>"publish"]); if(count($p)!==1)exit(2); $ids[]=$p[0]->ID;} echo json_encode(["wp"=>get_bloginfo("version"),"php"=>PHP_VERSION,"theme"=>get_stylesheet(),"page"=>$ids[0],"plain"=>$ids[1],"post"=>$ids[2]]);' > "$RUNNER_TEMP/forja-qa11/fixture.json"
+          cat "$RUNNER_TEMP/forja-qa11/fixture.json"
+      - name: Prepare read-only Forja theme CSS comparison and isolated reconstructed shell
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/forja-qa11"
+          mkdir -p "$OUT" "$RUNNER_TEMP/forja-theme-fixture/assets"
+          cp archived-theme/tests/home-11d/fixtures/theme-style.css "$OUT/theme-archived.css"
+          cp archived-theme/tests/home-11d/fixtures/theme-navigation.js "$RUNNER_TEMP/forja-theme-fixture/assets/navigation.js"
+          cp "$OUT/theme-archived.css" "$RUNNER_TEMP/forja-theme-fixture/style.css"
+          echo "Archived CSS verified identical to public CSS in run 47236081573" > "$OUT/theme-css-source.txt"
+          echo '8f68103502b02508194c1baf69be7332a7af3bf8a15e8d7f7e49c29006c8fff0  '"$OUT/theme-archived.css" | sha256sum -c -
+          cat > "$RUNNER_TEMP/forja-theme-fixture/functions.php" <<'PHP'
+          <?php
+          add_action('wp_enqueue_scripts',function(){wp_enqueue_style('forja-qa-theme',get_stylesheet_uri());wp_enqueue_script('forja-qa-nav',get_stylesheet_directory_uri().'/assets/navigation.js',[],null,true);});
+          add_theme_support('title-tag');
+          function fmd20_fallback_menu(){echo '<ul><li><a href="/">Início</a></li><li><a href="/guias/">Guias</a></li></ul>';}
+          PHP
+          cat > "$RUNNER_TEMP/forja-theme-fixture/header.php" <<'PHP'
+          <?php defined('ABSPATH') || exit; ?><!doctype html>
+          <html <?php language_attributes(); ?>>
+          <head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <!-- PERF-ITENS-07: evita o deslocamento do header antes do JS de navegação (mobile). -->
+          <style id="fmd20-nav-first-paint">
+          @media (max-width: 600px) {
+            html.fmd20-nav-early .site-header .menu-toggle { display: block; }
+            html.fmd20-nav-early .site-header .menu-toggle[aria-expanded="false"] + #menu-principal { display: none; }
+          }
+          </style>
+          <script id="fmd20-nav-first-paint-init">document.documentElement.classList.add('fmd20-nav-early');</script>
+          <?php wp_head(); ?></head>
+          <body <?php body_class(); ?>><?php wp_body_open(); ?>
+          <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+          <header class="site-header"><div class="wrap header-row">
+          <?php if(has_custom_logo()): the_custom_logo(); else: ?>
+          <a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Forja Mineira D20 — início"><img src="<?php echo esc_url(get_theme_file_uri('/assets/marca.png')); ?>" alt="Forja Mineira" width="1776" height="888"><span>D20</span></a>
+          <?php endif; ?>
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+          <nav class="site-nav" id="menu-principal" aria-label="Menu principal"><?php wp_nav_menu(array('theme_location'=>'principal','container'=>false,'fallback_cb'=>'fmd20_fallback_menu','depth'=>2)); ?></nav>
+          </div></header>
+          PHP
+          cat > "$RUNNER_TEMP/forja-theme-fixture/footer.php" <<'PHP'
+          <footer class="site-footer"><div class="wrap">Forja Mineira D20 · RPG com raízes brasileiras</div></footer><?php wp_footer(); ?></body></html>
+          PHP
+          cat > "$RUNNER_TEMP/forja-theme-fixture/index.php" <<'PHP'
+          <?php get_header(); ?><main class="wrap" id="conteudo"><article class="article"><?php while(have_posts()){the_post();the_title('<h1>','</h1>');the_content();} ?></article></main><?php get_footer(); ?>
+          PHP
+          cp "$RUNNER_TEMP/forja-theme-fixture/index.php" "$RUNNER_TEMP/forja-theme-fixture/page.php"
+          curl -fsSL --max-time 20 'https://forjamineirad20.com.br/wp-content/themes/forja-mineira-d20/assets/marca.png' -o "$RUNNER_TEMP/forja-theme-fixture/assets/marca.png"
+          docker cp "$RUNNER_TEMP/forja-theme-fixture" forja-wp:/var/www/html/wp-content/themes/forja-mineira-d20
+      - name: Install Chromium and image sampler
+        run: |
+          npm install --prefix "$RUNNER_TEMP/forja-final-deps" --no-save --package-lock=false playwright@1.51.1 pngjs@7.0.0
+          "$RUNNER_TEMP/forja-final-deps/node_modules/.bin/playwright" install chromium
+      - name: Inventory and isolated performance variants
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet Pillow==11.1.0
+          python <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          from PIL import Image
+          root=Path('plugins/forja-mineira-guia-bruxo')
+          out=Path(os.environ['RUNNER_TEMP'])/'forja-qa11'
+          logo=Path(os.environ['RUNNER_TEMP'])/'forja-theme-fixture/assets/marca.png'
+          im=Image.open(logo).convert('RGBA')
+          # Candidate logo derivative only inside disposable fixture, no theme change on the site.
+          dst=logo.with_name('marca-384w-qa.webp')
+          im.resize((384,round(im.height*384/im.width)),Image.Resampling.LANCZOS).save(dst,'WEBP',lossless=True,method=6)
+          files=[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size} for p in root.rglob('*') if p.is_file()]
+          inventory={'files':len(files),'totalBytes':sum(x['bytes'] for x in files),'groups':{},'logo':{'originalBytes':logo.stat().st_size,'size':im.size,'sha256':hashlib.sha256(logo.read_bytes()).hexdigest(),'derivativeBytes':dst.stat().st_size,'derivativeSize':Image.open(dst).size,'derivativeSha256':hashlib.sha256(dst.read_bytes()).hexdigest()},'blueprintTemplates':sum(x['bytes'] for x in files if x['path'].startswith('templates/blueprints/')),'largest':sorted(files,key=lambda x:-x['bytes'])[:15]}
+          for f in files:
+              g=f['path'].split('/')[0];inventory['groups'][g]=inventory['groups'].get(g,0)+f['bytes']
+          (out/'inventory.json').write_text(json.dumps(inventory,indent=2))
+          print('INVENTORY '+json.dumps(inventory))
+          PY
+          docker cp "$RUNNER_TEMP/forja-theme-fixture/assets/marca-384w-qa.webp" forja-wp:/var/www/html/wp-content/themes/forja-mineira-d20/assets/
+          docker exec forja-wp mkdir -p /var/www/html/wp-content/mu-plugins
+          cat > "$RUNNER_TEMP/perf-fixture.php" <<'PHP'
+          <?php
+          // QA-only experiment flags. Never shipped with the plugin.
+          function qa_variant(){return isset($_GET['qa_perf']) ? $_GET['qa_perf'] : 'A';}
+          add_action('wp_head',function(){
+            if(!FMWLK_Plugin::can_render()||!in_array(qa_variant(),['B','D'],true))return;
+            echo '<link rel="preload" as="image" href="'.esc_url(FMWLK_URL.'assets/images/hero-mobile-1200w.webp').'" media="(max-width: 600px)" fetchpriority="high">';
+            echo '<link rel="preload" as="image" href="'.esc_url(FMWLK_URL.'assets/images/hero.webp').'" media="(min-width: 601px)" fetchpriority="high">';
+          },2);
+          add_filter('theme_file_uri',function($url,$file){
+            if(FMWLK_Plugin::can_render()&&in_array(qa_variant(),['C','D'],true)&&ltrim($file,'/')==='assets/marca.png'){
+              return str_replace('marca.png','marca-384w-qa.webp',$url);
+            }
+            return $url;
+          },10,2);
+          PHP
+          docker cp "$RUNNER_TEMP/perf-fixture.php" forja-wp:/var/www/html/wp-content/mu-plugins/perf-fixture.php
+          docker exec forja-wp php -r '$_SERVER["HTTP_HOST"]="127.0.0.1:8087"; require "/var/www/html/wp-load.php"; switch_theme("forja-mineira-d20");'
+      - name: Cold A-B-C-D benchmark and payload inventory
+        env:
+          NODE_PATH: ${{ runner.temp }}/forja-final-deps/node_modules
+          OUT: ${{ runner.temp }}/forja-qa11
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),{PNG}=require('pngjs');
+          const out=process.env.OUT,f=JSON.parse(fs.readFileSync(path.join(out,'fixture.json'))),origin='http://127.0.0.1:8087',guide=origin+'/?page_id='+f.page;
+          const report={profile:{width:390,dpr:2,latency:150,downloadBytesPerSec:200000,cpu:4},variants:{A:'R35',B:'preload only',C:'logo derivative only (fixture)',D:'preload + logo derivative (fixture)'},samples:[],visual:[]};
+          async function login(c){const p=await c.newPage();await p.goto(origin+'/wp-login.php');await p.locator('#user_login').fill('qaeditor');await p.locator('#user_pass').fill('qa-local-editor-pass');await p.locator('#wp-submit').click();await p.waitForURL(u=>!u.pathname.endsWith('/wp-login.php'));await p.close();}
+          async function cold(b,v,n){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});try{await login(c);const p=await c.newPage(),cdp=await c.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+          const requests=[];cdp.on('Network.requestWillBeSent',e=>requests.push({id:e.requestId,url:e.request.url,priority:e.request.initialPriority}));
+          await p.addInitScript(()=>{window.__m={lcp:0,cls:0,lcpURL:null};new PerformanceObserver(l=>{for(const e of l.getEntries()){window.__m.lcp=e.startTime;window.__m.lcpURL=e.url||e.element?.tagName}}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__m.cls+=e.value}).observe({type:'layout-shift',buffered:true})});
+          await p.goto(guide+'&qa_perf='+v,{waitUntil:'load',timeout:90000});await p.locator('[data-fmwlk-ready=true]').waitFor();await p.locator('.hero-paint').evaluate(x=>x.decode());await p.locator('.brand img').evaluate(x=>x.decode());await p.waitForTimeout(1000);
+          const m=await p.evaluate(()=>{const h=document.querySelector('.hero-paint'),logo=document.querySelector('.brand img'),r=logo.getBoundingClientRect(),nav=performance.getEntriesByType('navigation')[0],res=performance.getEntriesByType('resource');return {...window.__m,viewport:innerWidth,doc:document.documentElement.scrollWidth,hero:h.currentSrc,logo:logo.currentSrc,logoSlot:[r.width,r.height],html:{decoded:nav.decodedBodySize,transfer:nav.transferSize,ttfb:nav.responseStart},dom:document.querySelectorAll('.fmwlk-guide *').length,resources:res.map(e=>({url:e.name.split('/').pop(),initiator:e.initiatorType,start:e.startTime,responseStart:e.responseStart,end:e.responseEnd,transfer:e.transferSize,decoded:e.decodedBodySize})),images:[...document.querySelectorAll('.fmwlk-guide img')].map(e=>({src:e.currentSrc,loading:e.loading,complete:e.complete})),blueprintFallback:document.querySelector('#bp-fallback')?.outerHTML.length,preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>({href:e.href,media:e.media}))}});
+          const heroReq=requests.filter(e=>e.url===m.hero);const logoReq=requests.filter(e=>e.url===m.logo);if(heroReq.length!==1||logoReq.length!==1||m.doc!==390||m.viewport!==390||!m.lcp)throw Error('unexpected requests '+JSON.stringify({v,heroReq,logoReq,m}));
+          if((v==='C'||v==='D')!==m.logo.endsWith('marca-384w-qa.webp'))throw Error('variant logo missing');
+          if(n===1){await p.locator('.hero').screenshot({path:path.join(out,'hero-'+v+'.png'),animations:'disabled'});await p.locator('.site-header').screenshot({path:path.join(out,'header-'+v+'.png'),animations:'disabled'});}
+          const rec={v,n,...m,heroReq,logoReq};report.samples.push(rec);console.log('PERF '+JSON.stringify({v,n,lcp:m.lcp,cls:m.cls,lcpURL:m.lcpURL,logoSlot:m.logoSlot,html:m.html,dom:m.dom,resources:m.resources,heroReq,logoReq}));
+          }finally{await c.close()}}
+          (async()=>{const b=await chromium.launch({headless:true});try{
+          for(let n=1;n<=3;n++)for(const v of (n===2?['D','C','B','A']:['A','B','C','D']))await cold(b,v,n);
+          report.summary=Object.keys(report.variants).map(v=>{const a=report.samples.filter(x=>x.v===v);return {v,lcp:a.map(x=>x.lcp),median:a.map(x=>x.lcp).sort((a,b)=>a-b)[1],cls:a.map(x=>x.cls),bytes:a.map(x=>x.html.transfer+x.resources.reduce((s,r)=>s+r.transfer,0))}});
+          function diff(a,d){a=PNG.sync.read(fs.readFileSync(path.join(out,a)));d=PNG.sync.read(fs.readFileSync(path.join(out,d)));if(a.width!==d.width||a.height!==d.height)return {sameDimensions:false};let sum=0,n=0;for(let i=0;i<a.data.length;i+=4){let delta=0;for(let c=0;c<3;c++){const z=Math.abs(a.data[i+c]-d.data[i+c]);sum+=z;delta=Math.max(delta,z)}if(delta>8)n++}return {sameDimensions:true,width:a.width,height:a.height,meanRGB:sum/(a.width*a.height*3),pixelsAbove8Pct:100*n/(a.width*a.height)}}
+          for(const v of ['B','C','D'])report.visual.push({v,hero:diff('hero-A.png','hero-'+v+'.png'),header:diff('header-A.png','header-'+v+'.png')});
+          fs.writeFileSync(path.join(out,'perf-report.json'),JSON.stringify(report,null,2));console.log('SUMMARY '+JSON.stringify({summary:report.summary,visual:report.visual}));
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forja-11f-perf
+          path: ${{ runner.temp }}/forja-qa11/
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f forja-wp forja-db || true
+          docker network rm forja-qa || true
