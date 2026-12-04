@@ -19,7 +19,7 @@ r42assert(!is_wp_error($id)&&$id>0,'pillar fixture');
 $ready=true;$seen=null;
 $gate=function($value,$page_id) use (&$ready,&$seen){$seen=$page_id;return $ready;};
 add_filter('forja_d20_guia_bruxo_public_ready',$gate,10,2);
-function r42update($args) {global $id;$r=wp_update_post(array_merge(['ID'=>$id],$args),true);if(is_wp_error($r))throw new RuntimeException($r->get_error_message());clean_post_cache($id);}
+function r42update($args) {global $id;$r=wp_update_post(array_merge(['ID'=>$id,'edit_date'=>true],$args),true);if(is_wp_error($r))throw new RuntimeException($r->get_error_message());clean_post_cache($id);}
 foreach(['draft','pending','future','private'] as $status) {
     $date=$status==='future'?'2035-01-01 12:00:00':'2026-01-01 12:00:00';
     r42update(['post_status'=>$status,'post_date'=>$date,'post_date_gmt'=>$date]);
@@ -38,10 +38,7 @@ $ready=false;r42check('false readiness',$fallback);
 $ready=1;r42check('nonboolean integer',$fallback);
 $ready='true';r42check('nonboolean string',$fallback);
 $ready=true;
-$alter=function($url,$post) use($id){return (int)$post->ID===$id?home_url('/wrong/'): $url;};
-add_filter('page_link',$alter,10,2);
-// page_link second argument is the page ID, not a post object.
-remove_filter('page_link',$alter,10);
+// page_link second argument is the page ID.
 $alter=function($url,$post_id) use($id){return (int)$post_id===$id?home_url('/wrong/'):$url;};
 add_filter('page_link',$alter,10,2);r42check('wrong permalink',$fallback);remove_filter('page_link',$alter,10);
 $canonical=function($url,$post) use($id){return (int)$post->ID===$id?home_url('/wrong-canonical/'):$url;};
