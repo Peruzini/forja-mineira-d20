@@ -1,0 +1,116 @@
+{
+  "revision": "R39",
+  "status": "PROPOSED_INACTIVE",
+  "sourceMain": "a76a037c876289850b6223cd37d95155e8818944",
+  "guideCandidate": "0.1.3-candidate",
+  "guideSource": "7babe06adb5ef9e932b2a096d37a8c82839d06ef",
+  "proposedNode": {
+    "id": "guia_bruxo",
+    "role": "pillar",
+    "title": "Bruxo D&D 5e 2024: Guia Completo da Classe (1–20)",
+    "path": "/guia-bruxo-5e-2024/",
+    "page_id": null,
+    "shortcode": "forja_guia_bruxo_2024",
+    "fallback": null,
+    "requireCanonical": true,
+    "publicationReady": false
+  },
+  "current": {
+    "talentos": 318,
+    "subclasses": 343,
+    "subclassesStatus": "draft",
+    "matrix": {
+      "magias": [
+        "invocacoes",
+        "voldemort",
+        "talentos"
+      ],
+      "invocacoes": [
+        "magias",
+        "voldemort",
+        "itens"
+      ],
+      "itens": [
+        "magias",
+        "voldemort",
+        "invocacoes"
+      ],
+      "voldemort": [
+        "magias",
+        "talentos",
+        "itens"
+      ],
+      "talentos": [
+        "magias",
+        "voldemort",
+        "invocacoes"
+      ]
+    }
+  },
+  "proposal": {
+    "outboundStructural": {
+      "guia_bruxo": [
+        "invocacoes",
+        "magias",
+        "itens"
+      ]
+    },
+    "inboundContextual": [
+      {
+        "from": "magias",
+        "placement": "introductory contextual class link outside existing structural cards"
+      },
+      {
+        "from": "invocacoes",
+        "placement": "contextual class/progression link outside existing structural cards"
+      },
+      {
+        "from": "itens",
+        "placement": "contextual class link outside existing structural cards"
+      },
+      {
+        "from": "talentos",
+        "placement": "contextual progression link outside existing structural cards"
+      },
+      {
+        "from": "voldemort",
+        "placement": "existing Guia da classe Bruxo CTA via guarded default resolver"
+      },
+      {
+        "from": "guias",
+        "placement": "one future class card with verified page ID, after publication"
+      }
+    ],
+    "excluded": [
+      "subclasses (draft)",
+      "Home redesign",
+      "changes to existing structural matrices",
+      "duplicate cards",
+      "speculative aliases/301"
+    ],
+    "renderer": "S14 one central slot with maximum three cards; existing square renderer cannot reproduce approved panoramic/compact assets. Require separately approved compatible pillar variant or adapter; preserve existing cards. No slot when zero eligible targets."
+  },
+  "activation": {
+    "gate": "forja_d20_guia_bruxo_public_ready",
+    "strictBoolean": true,
+    "default": false,
+    "required": [
+      "explicit publication authorization",
+      "approved canonical and real page ID",
+      "public unprotected page with registered dedicated shortcode and actual anonymous render",
+      "resolver patch deployed before any production-connected draft",
+      "cache/CDN/Rank Math checks",
+      "normative and rights clearance",
+      "approved S14 compatible adapter and package delta",
+      "real HTTP/canonical/robots verification",
+      "no self/duplicate/hidden targets"
+    ],
+    "gates": {
+      "publicRuntime": false,
+      "cluster": false,
+      "c09": false
+    }
+  },
+  "evidence": "https://github.com/Peruzini/forja-mineira-d20/actions/runs/47332432533",
+  "scope": "Proposal only; not loaded by WordPress, not an executable registry or activation flag. Existing matrix preserved; no source/production changes."
+}
