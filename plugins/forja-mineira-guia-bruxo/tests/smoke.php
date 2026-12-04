@@ -10,6 +10,7 @@ $scenario = $argv[1] ?? 'editor';
 $post = new WP_Post();
 $shortcode_tags = array();
 $actions = array();
+$filters = array();
 $styles = array();
 $scripts = array();
 $checks = 0;
@@ -21,6 +22,7 @@ if ('nopost' === $scenario) { $post = null; }
 function plugin_dir_path($file) { return dirname($file) . '/'; }
 function plugin_dir_url($file) { return 'https://example.invalid/plugins/forja-mineira-guia-bruxo/'; }
 function add_action($hook, $callback, $priority = 10) { $GLOBALS['actions'][$hook][] = $callback; }
+function add_filter($hook, $callback, $priority = 10) { $GLOBALS['filters'][$hook][] = $callback; }
 function shortcode_exists($tag) { return isset($GLOBALS['shortcode_tags'][$tag]); }
 function add_shortcode($tag, $callback) { $GLOBALS['shortcode_tags'][$tag] = $callback; }
 function is_singular($type) { return 'nonsingular' !== $GLOBALS['scenario'] && 'page' === $type; }
@@ -34,13 +36,17 @@ function esc_html($value) { return esc_attr($value); }
 function esc_url($value) { return esc_attr($value); }
 function check($ok, $label) { if (!$ok) { fwrite(STDERR, "FAIL: $label\n"); exit(1); } ++$GLOBALS['checks']; }
 require dirname(__DIR__) . '/forja-mineira-guia-bruxo.php';
-FMWLK_Plugin::boot();
-check(count($actions['init']) === 1 && count($actions['wp_enqueue_scripts']) === 1, 'idempotent hooks');
-check(count($actions) === 2, 'no side-effect hooks');
+FMWLK_Plugin::boot(); FMWLK_Integration::boot();
+check(count($actions['init']) === 1 && count($actions['wp_enqueue_scripts']) === 2 && count($actions['template_redirect']) === 1, 'idempotent hooks');
+check(count($actions) === 3 && count($filters) === 4, 'scoped integration hooks only');
 FMWLK_Plugin::register(); FMWLK_Plugin::register();
 if ('replace' === $scenario) { $shortcode_tags['forja_guia_bruxo_2024'] = 'other_callback'; }
 $editor = 'editor' === $scenario;
 check(FMWLK_Plugin::can_render() === $editor, 'target and capability');
+$target = $editor || 'public' === $scenario;
+check(FMWLK_Plugin::is_target_page() === $target, 'target independent of capability');
+$robots = FMWLK_Integration::robots(array('index'=>true,'follow'=>true));
+check($target ? isset($robots['noindex'],$robots['nofollow'],$robots['noarchive']) && !isset($robots['index'],$robots['follow']) : isset($robots['index'],$robots['follow']) && !isset($robots['noindex']), 'scoped robots');
 if ('collision' === $scenario) { check('existing_callback' === $shortcode_tags['forja_guia_bruxo_2024'], 'collision intact'); }
 elseif ('replace' === $scenario) { check('other_callback' === $shortcode_tags['forja_guia_bruxo_2024'], 'replacement intact'); }
 else { check(array('FMWLK_Renderer','render') === $shortcode_tags['forja_guia_bruxo_2024'], 'shortcode registered'); }
